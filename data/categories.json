@@ -1,0 +1,147 @@
+[
+  {
+    "slug": "3d-print-farms-au",
+    "name": "3D Print Farms",
+    "count": 23
+  },
+  {
+    "slug": "air-compressors-au",
+    "name": "Air Compressors",
+    "count": 23
+  },
+  {
+    "slug": "pet-automation-au",
+    "name": "Automated Pet Care Systems",
+    "count": 16
+  },
+  {
+    "slug": "cnc-lasers-au",
+    "name": "CNC & Laser Systems",
+    "count": 19
+  },
+  {
+    "slug": "scaffolding-au",
+    "name": "Commercial Aluminium Scaffolding",
+    "count": 27
+  },
+  {
+    "slug": "auto-detailing-au",
+    "name": "Commercial Auto Detailing",
+    "count": 18
+  },
+  {
+    "slug": "utility-carts-au",
+    "name": "Commercial Electric Utility Carts",
+    "count": 25
+  },
+  {
+    "slug": "cleanforce",
+    "name": "Commercial Floor Scrubbers",
+    "count": 24
+  },
+  {
+    "slug": "gate-openers-au",
+    "name": "Commercial Gate Automation",
+    "count": 31
+  },
+  {
+    "slug": "hydroponics-au",
+    "name": "Commercial Hydroponics",
+    "count": 22
+  },
+  {
+    "slug": "thermal-printers-au",
+    "name": "Commercial Label Printers",
+    "count": 22
+  },
+  {
+    "slug": "eco-packaging-au",
+    "name": "Commercial Packaging Supply",
+    "count": 20
+  },
+  {
+    "slug": "pos-hardware-au",
+    "name": "Commercial POS Hardware",
+    "count": 17
+  },
+  {
+    "slug": "pressure-washers-au",
+    "name": "Commercial Pressure Washers",
+    "count": 24
+  },
+  {
+    "slug": "vacuum-packers-au",
+    "name": "Commercial Vacuum Packers",
+    "count": 18
+  },
+  {
+    "slug": "standing-desks-au",
+    "name": "Commercial Workstations",
+    "count": 20
+  },
+  {
+    "slug": "concrete-grinders-au",
+    "name": "Concrete Grinders",
+    "count": 27
+  },
+  {
+    "slug": "forklift-chargers-au",
+    "name": "Forklift Chargers",
+    "count": 26
+  },
+  {
+    "slug": "hydraulic-press-au",
+    "name": "Hydraulic Presses",
+    "count": 26
+  },
+  {
+    "slug": "dust-extractors-au",
+    "name": "Industrial Dust Extractors",
+    "count": 17
+  },
+  {
+    "slug": "silicone-molds-au",
+    "name": "Industrial Moulding Supply",
+    "count": 30
+  },
+  {
+    "slug": "process-chillers-au",
+    "name": "Industrial Process Chillers",
+    "count": 17
+  },
+  {
+    "slug": "thermal-cameras-au",
+    "name": "Industrial Thermal Imaging",
+    "count": 19
+  },
+  {
+    "slug": "laser-survey-au",
+    "name": "Laser Survey Equipment",
+    "count": 24
+  },
+  {
+    "slug": "pneumatic-tools-au",
+    "name": "Pneumatic Trade Tools",
+    "count": 23
+  },
+  {
+    "slug": "trailer-parts-au",
+    "name": "Trailer Axles & Parts",
+    "count": 26
+  },
+  {
+    "slug": "ultrasonic-cleaners-au",
+    "name": "Ultrasonic Parts Cleaners",
+    "count": 27
+  },
+  {
+    "slug": "pallet-racking-au",
+    "name": "Warehouse Pallet Racking",
+    "count": 21
+  },
+  {
+    "slug": "tool-cabinets-au",
+    "name": "Workshop Tool Cabinets",
+    "count": 21
+  }
+]

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Factory Business Automation — Industrial Machinery, Automation &amp; Commercial B2B Supply</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<div class="entity">A registered business name of Every Voice Pty Ltd · ABN 37 696 098 218 · ACN 696 098 218 · Not registered for GST — no GST added</div>
+<header><div class="wrap row">
+<a class="brand" href="./"><svg width="42" height="42" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M2 36V15L14 8v10L26 11v8l5-3V4h6v32z"/><path stroke="#0a0f14" stroke-width="6" d="M8 28h5m4 0h5m4 0h5"/></svg><span>Factory Business Automation<small>Industrial B2B Supply</small></span></a>
+<label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" aria-label="Search catalogue" placeholder="Search products, SKUs, divisions or specs…"></label>
+<button id="basket"><svg viewBox="0 0 24 24"><path d="M1 3h3l3 13h12l3-10H5"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Trade Quote Cart <b id="count">0</b><small id="estimate" aria-live="polite">Est. AUD 0.00</small></span></button>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<svg class="arm" viewBox="0 0 500 340" aria-hidden="true">
+<defs>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#194253"/></pattern>
+<g id="joint"><circle r="39"/><circle r="30" fill="#153b49"/><circle r="23" stroke-dasharray="3 6" stroke-width="4"/><circle r="13"/><circle r="6" fill="#22d3ee"/></g>
+</defs>
+<rect width="500" height="340" fill="url(#grid)"/>
+<g stroke="#06b6d4" fill="none" stroke-dasharray="5 6"><circle cx="290" cy="231" r="207"/><path d="M290 0v340M0 231h500M70 0v340M0 70h500"/></g>
+<g fill="#0b2531" stroke="#68e4fa" stroke-width="1.6" stroke-linejoin="round">
+<path d="M177 316h225M204 316v-15l26-12 17-64h86l17 64 26 12v15zM204 301h172M230 289h120"/>
+<path d="M248 207 362 52l48 41-81 163z"/><path d="m300 185 66-100 18 13-51 101z" fill="#116377"/>
+<use href="#joint" transform="translate(290 231) scale(1.32)"/>
+<path d="M386 38H213l-99 46 13 37 100-24 161 6zM350 52H219l-49 23 53-6h127z" fill="#104253"/>
+<path d="M245 38V24h77v14m-63-14v14m49-14v14M231 97v13h104V99"/>
+<use href="#joint" transform="translate(386 70)"/>
+<use href="#joint" transform="translate(122 103) scale(.67)"/>
+<path d="m100 96-47 37v27h35v-17l33-16zM46 160h48v13H46zM51 173v28l14 12-5-19v-21M89 173v28l-14 12 5-19v-21"/>
+</g></svg>
+<div class="intro"><p>Industrial Machinery, Automation &amp; Commercial B2B Supply</p>
+<h1>653 Industrial &amp; Commercial Products Across 29 Divisions</h1>
+<div class="actions"><a class="primary" href="#catalogue">Browse Industrial Catalogue</a><button id="bulk">Request Bulk Trade Quote</button></div></div>
+</div></section>
+<div class="strip"><div class="wrap row"><span>Factory-Direct Bulk Quoting</span><span>Volume Tier Pricing</span><span>Worldwide &amp; AU Freight</span><span>Zero GST Added</span><span>Stripe Invoice / Formal Quote</span></div></div>
+<section id="catalogue" class="wrap">
+<div class="row"><h2>Industrial catalogue</h2><button id="expand" aria-expanded="false" aria-controls="filters">View all divisions</button></div>
+<div id="filters"></div>
+<div class="row controls"><span id="results" role="status">Loading catalogue…</span><select id="sort" aria-label="Sort products"><option>Featured</option><option>Price: Low to High</option><option>Price: High to Low</option><option>Name A-Z</option></select></div>
+<div id="products"></div>
+<div class="actions" id="pages" hidden><button class="primary" id="more">Load More Products</button><button id="all">Show All</button></div>
+</section>
+</main>
+<footer class="wrap">Factory Business Automation — a registered business name of Every Voice Pty Ltd (ABN 37 696 098 218, ACN 696 098 218) · Brisbane, QLD, Australia · Global &amp; Australian B2B Industrial Supply · <a href="mailto:jeremy@everyvoicegroup.com">jeremy@everyvoicegroup.com</a> · <a href="tel:+61439303839">0439 303 839</a> · Not registered for GST — no GST added.</footer>
+<dialog id="detail" aria-label="Product details"></dialog>
+<dialog id="drawer" aria-label="Trade Quote Cart"></dialog>
+<dialog id="quote" aria-label="Request a formal quote">
+<div class="row"><h2>Request Formal Quote / Invoice</h2><button data-close aria-label="Close">×</button></div>
+<div id="summary"></div>
+<form id="fields">
+<label>Company Name<input name="Company Name" autocomplete="organization"></label>
+<label>ABN / Tax ID<input name="ABN / Tax ID"></label>
+<label>Contact Name<input name="Contact Name" autocomplete="name"></label>
+<label>Email<input name="Email" type="email" autocomplete="email"></label>
+<label>Phone<input name="Phone" type="tel" autocomplete="tel"></label>
+<label>Delivery City &amp; Country<input name="Delivery City & Country"></label>
+<label>Notes<textarea name="Notes" rows="3" placeholder="Products, quantities, freight needs or invoice request"></textarea></label>
+</form>
+<p id="notice" role="status"></p>
+<textarea hidden readonly id="manual" aria-label="Full quote summary"></textarea>
+<div class="actions"><button id="email" class="primary">Email Quote Request</button><button id="copy">Copy Quote Summary</button></div>
+</dialog>
+</body></html>
