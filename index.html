@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Factory Business Automation — Industrial Machinery, Automation &amp; Commercial B2B Supply</title>
+<meta name="description" content="Factory Business Automation — Australian B2B industrial supply across 29 specialist divisions. Department hub, live trade catalogue and bulk quote cart. No GST added.">
 <link rel="stylesheet" href="styles.css">
 <script defer src="app.js"></script>
 </head>
@@ -11,8 +12,9 @@
 <div class="entity">A registered business name of Every Voice Pty Ltd · ABN 37 696 098 218 · ACN 696 098 218 · Not registered for GST — no GST added</div>
 <header><div class="wrap row">
 <a class="brand" href="./"><svg width="42" height="42" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M2 36V15L14 8v10L26 11v8l5-3V4h6v32z"/><path stroke="#0a0f14" stroke-width="6" d="M8 28h5m4 0h5m4 0h5"/></svg><span>Factory Business Automation<small>Industrial B2B Supply</small></span></a>
-<label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" aria-label="Search catalogue" placeholder="Search products, SKUs, divisions or specs…"></label>
-<button id="basket"><svg viewBox="0 0 24 24"><path d="M1 3h3l3 13h12l3-10H5"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Trade Quote Cart <b id="count">0</b><small id="estimate" aria-live="polite">Est. AUD 0.00</small></span></button>
+<nav aria-label="Browse catalogue"><a href="#departments">Departments</a><a href="#industries">Industries</a></nav>
+<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" aria-label="Search catalogue" placeholder="Search products, SKUs, divisions or specs…"></label>
+<button id="basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h3l3 13h12l3-10H5"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Trade Quote Cart <b id="count">0</b><small id="estimate" aria-live="polite">Est. AUD 0.00</small></span></button>
 </div></header>
 <main>
 <section class="hero"><div class="wrap">
@@ -34,13 +36,33 @@
 <path d="m100 96-47 37v27h35v-17l33-16zM46 160h48v13H46zM51 173v28l14 12-5-19v-21M89 173v28l-14 12 5-19v-21"/>
 </g></svg>
 <div class="intro"><p>Industrial Machinery, Automation &amp; Commercial B2B Supply</p>
-<h1>653 Industrial &amp; Commercial Products Across 29 Divisions</h1>
+<h1><span id="hero-products">653</span> Industrial &amp; Commercial Products Across <span id="hero-divisions">29</span> Divisions</h1>
 <div class="actions"><a class="primary" href="#catalogue">Browse Industrial Catalogue</a><button id="bulk">Request Bulk Trade Quote</button></div></div>
+</div></section>
+<section class="departments" id="departments" aria-labelledby="departments-heading"><div class="wrap">
+<div class="section-head">
+<p class="eyebrow">Industrial Department Hub</p>
+<h2 id="departments-heading">Browse by department</h2>
+<p class="lead">Five executive departments covering 29 specialist divisions. Select a department to filter the catalogue and reveal only its divisions, or search the full catalogue above.</p>
+</div>
+<div id="departments-grid" class="departments-grid" role="group" aria-label="Industrial departments"></div>
+</div></section>
+<section id="industries" aria-labelledby="industry-heading"><div class="wrap">
+<h2 id="industry-heading">Shop by buyer industry</h2>
+<p class="lead">15 buyer industries · Stock the full Factory Business Automation range in your business</p>
+<div id="industry-grid" role="group" aria-labelledby="industry-heading"></div>
 </div></section>
 <div class="strip"><div class="wrap row"><span>Factory-Direct Bulk Quoting</span><span>Volume Tier Pricing</span><span>Worldwide &amp; AU Freight</span><span>Zero GST Added</span><span>Stripe Invoice / Formal Quote</span></div></div>
 <section id="catalogue" class="wrap">
-<div class="row"><h2>Industrial catalogue</h2><button id="expand" aria-expanded="false" aria-controls="filters">View all divisions</button></div>
-<div id="filters"></div>
+<div class="row catalogue-head"><div><p class="eyebrow">Trade Catalogue</p><h2>Industrial catalogue</h2></div></div>
+<div class="tier2">
+<div id="nicheBanner" hidden>
+<div><strong id="range-name"></strong><div id="range-count"></div></div>
+<button class="primary" id="stockist">Request Full Niche Stockist Quote</button>
+</div>
+<div id="scope-note" class="scope-note" aria-live="polite"><span class="eyebrow">All departments</span><strong>Loading divisions…</strong></div>
+<div id="filters" role="group" aria-label="Filter by division"></div>
+</div>
 <div class="row controls"><span id="results" role="status">Loading catalogue…</span><select id="sort" aria-label="Sort products"><option>Featured</option><option>Price: Low to High</option><option>Price: High to Low</option><option>Name A-Z</option></select></div>
 <div id="products"></div>
 <div class="actions" id="pages" hidden><button class="primary" id="more">Load More Products</button><button id="all">Show All</button></div>

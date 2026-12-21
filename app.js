@@ -30,7 +30,7 @@ function render(limit=24){
 }
 function filter(){
   const words=$('search').value.toLowerCase().trim().split(/\s+/);
-  matches=products.filter(p=>(!division||division===p.division_slug)&&words.every(w=>p.search.includes(w)));
+  matches=products.filter(p=>(!industry||industry.slugs.includes(p.division_slug))&&(!department||department===p.department)&&(!division||division===p.division_slug)&&words.every(w=>p.search.includes(w)));
   const compare=[null,(a,b)=>a.price_num-b.price_num,(a,b)=>b.price_num-a.price_num,(a,b)=>a.name.localeCompare(b.name)][$('sort').selectedIndex];
   if(compare) matches.sort(compare);
   shown=0;
@@ -74,7 +74,7 @@ function drawCart(){
         <div class="actions"><button data-delta="-1" aria-label="Decrease quantity" ${n===1?'disabled':''}>−</button>
         <input type="number" min="1" max="999999" aria-label="Quantity" value="${n}">
         <button data-delta="1" aria-label="Increase quantity">+</button>
-        ${[5,10,25].map(x=>`<button data-set="${x}">${x}x</button>`).join('')}</div>
+        ${[1,5,10,25,50].map(x=>`<button data-set="${x}">${x}x</button>`).join('')}</div>
         <div class="row"><strong>${money(p.price_num*n)}</strong><button class="link" data-remove>Remove</button></div></div>`;
     }).join('')}
     ${cart.size?`<div class="price">Estimated subtotal · ${money(total(cart))}<small>No GST added · Freight confirmed by quote</small></div>
@@ -95,11 +95,17 @@ $('drawer').onchange=e=>{
     $('drawer').querySelector('.price').firstChild.nodeValue='Estimated subtotal · '+money(total(cart));
   }
 };
-function request(list){
+function request(list,range=null){
+  const notes=$('fields').elements.Notes;
+  if(range){
+    const draft=notes.value;
+    notes.value='Factory Business Automation — '+range.name+' Full Range / Stockist Quote Request';
+    $('quote').addEventListener('close',()=>{notes.value=draft},{once:true});
+  }
   quoteItems=new Map(list);
   $('summary').innerHTML=quoteItems.size?`<div class="table"><table><thead><tr><th>SKU</th><th>Qty</th><th>Est. each</th><th>Est. total</th></tr></thead><tbody>
     ${[...quoteItems].map(([sku,n])=>`<tr><td>${esc(sku)}</td><td>${n}</td><td>${money(items.get(sku).price_num)}</td><td>${money(items.get(sku).price_num*n)}</td></tr>`).join('')}
-    </tbody></table></div><p>Estimated subtotal · ${money(total(quoteItems))} · No GST added</p>`:'<p>Include product names or SKUs and quantities in Notes.</p>';
+    </tbody></table></div><p>Estimated subtotal · ${money(total(quoteItems))} · No GST added</p>`:range?'<p>Request pricing for the full industry range. Add stocking quantities or delivery requirements in Notes.</p>':'<p>Include product names or SKUs and quantities in Notes.</p>';
   $('manual').hidden=true;
   $('copy').textContent='Copy Quote Summary';
   openDialog('quote');
@@ -119,7 +125,7 @@ function preview(){
   return prefix+(large?encodeURIComponent('Please provide a formal trade quote.\r\n\r\n[Paste the full quote summary here]'):body);
 }
 $('fields').oninput=()=>{$('manual').hidden=true;preview()};
-$('email').onclick=()=>{location.href=preview()};
+$('email').onclick=()=>{if($('fields').reportValidity())location.href=preview()};
 $('copy').onclick=async()=>{
   const value=summary();
   try{await navigator.clipboard.writeText(value)}
@@ -127,7 +133,7 @@ $('copy').onclick=async()=>{
     $('manual').hidden=false;
     $('manual').value=value;
     $('manual').select();
-    if(!document.execCommand('copy')){
+    if(!document.execCommand?.('copy')){
       $('notice').textContent='Copy the selected summary manually.';
       return;
     }
@@ -155,17 +161,114 @@ $('basket').onclick=drawCart;
 $('more').onclick=()=>render();
 $('all').onclick=()=>render(matches.length);
 $('sort').onchange=filter;
-$('search').oninput=()=>{filter();$('catalogue').scrollIntoView()};
-$('expand').onclick=()=>{
-  const open=$('filters').classList.toggle('open');
-  $('expand').setAttribute('aria-expanded',open);
-  $('expand').textContent=open?'Collapse divisions':'View all divisions';
-  if(!open)$('filters').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+const departments = [
+  ['manufacturing', 'Manufacturing', '3d-print-farms-au cnc-lasers-au hydraulic-press-au silicone-molds-au process-chillers-au hydroponics-au',
+    'M2 21V10l7-4v6l7-4v5l2-1V3h4v18z M6 17h2m3 0h2m3 0h2'],
+  ['warehouse', 'Warehouse & Logistics', 'pallet-racking-au forklift-chargers-au utility-carts-au scaffolding-au trailer-parts-au thermal-printers-au',
+    'M2 21V7l10-5 10 5v14H2z M6 21V10h12v11M6 14h12M6 17h12'],
+  ['workshop', 'Workshop & Tools', 'air-compressors-au pneumatic-tools-au tool-cabinets-au concrete-grinders-au dust-extractors-au ultrasonic-cleaners-au',
+    'M14 3a6 6 0 0 0-4 8L3 18a2.2 2.2 0 0 0 3 3l7-7a6 6 0 0 0 8-8l-4 4-3-1-1-3 3-3z'],
+  ['cleaning', 'Cleaning & Packaging', 'cleanforce pressure-washers-au auto-detailing-au eco-packaging-au vacuum-packers-au',
+    'M10 3Q3 12 3 15a7 7 0 0 0 14 0Q17 12 10 3z M7 15q0 3 3 3M19 2v6m-3-3h6'],
+  ['automation', 'Automation & Technology', 'gate-openers-au laser-survey-au thermal-cameras-au pos-hardware-au standing-desks-au pet-automation-au',
+    'M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3']
+];
+const groups = new Map(departments.flatMap(([id,,slugs]) =>
+  slugs.split(' ').map(slug => [slug,id])));
+const groupFor = slug => groups.get(slug) || 'Other';
+let department = '', divisions = [];
+
+let industry=null;
+const industries=[
+  ['warehouses-3pl','3PL Warehouses & Freight Depots','pallet-racking-au forklift-chargers-au utility-carts-au thermal-printers-au eco-packaging-au cleanforce gate-openers-au tool-cabinets-au'],
+  ['metal-cnc-fab','Metal Fabrication & CNC Machine Shops','cnc-lasers-au hydraulic-press-au air-compressors-au pneumatic-tools-au dust-extractors-au process-chillers-au ultrasonic-cleaners-au tool-cabinets-au thermal-cameras-au'],
+  ['3d-print-prototyping','3D Print Farms & Prototyping Labs','3d-print-farms-au cnc-lasers-au silicone-molds-au dust-extractors-au process-chillers-au standing-desks-au eco-packaging-au thermal-printers-au ultrasonic-cleaners-au'],
+  ['auto-workshops-detail','Auto Workshops, Fleets & Detailers','auto-detailing-au pressure-washers-au air-compressors-au pneumatic-tools-au tool-cabinets-au ultrasonic-cleaners-au hydraulic-press-au cleanforce thermal-cameras-au'],
+  ['concrete-flooring','Concreters, Flooring & Surface Prep','concrete-grinders-au dust-extractors-au pressure-washers-au scaffolding-au laser-survey-au air-compressors-au pneumatic-tools-au utility-carts-au'],
+  ['facilities-cleaning','Facilities & Cleaning Contractors','cleanforce pressure-washers-au dust-extractors-au utility-carts-au auto-detailing-au eco-packaging-au thermal-cameras-au gate-openers-au'],
+  ['food-packing-hospo','Food Processors & Packaging Plants','vacuum-packers-au eco-packaging-au thermal-printers-au pressure-washers-au cleanforce process-chillers-au utility-carts-au pallet-racking-au pos-hardware-au'],
+  ['ecommerce-fulfilment','E-Commerce & Fulfilment Centres','thermal-printers-au eco-packaging-au pallet-racking-au utility-carts-au pos-hardware-au standing-desks-au vacuum-packers-au forklift-chargers-au'],
+  ['retail-hospitality-pos','Retail Stores, Cafes & Hospitality','pos-hardware-au thermal-printers-au eco-packaging-au vacuum-packers-au cleanforce standing-desks-au gate-openers-au utility-carts-au'],
+  ['civil-survey-builders','Builders, Scaffolders & Surveyors','scaffolding-au laser-survey-au thermal-cameras-au concrete-grinders-au dust-extractors-au trailer-parts-au air-compressors-au gate-openers-au'],
+  ['trailer-transport','Trailer Makers & Transport Fleets','trailer-parts-au pneumatic-tools-au air-compressors-au hydraulic-press-au tool-cabinets-au pressure-washers-au auto-detailing-au forklift-chargers-au gate-openers-au'],
+  ['moulding-plastics','Resin, Silicone & Plastics Moulders','silicone-molds-au hydraulic-press-au process-chillers-au 3d-print-farms-au dust-extractors-au ultrasonic-cleaners-au cnc-lasers-au thermal-cameras-au'],
+  ['hydroponics-agritech','Hydroponics, Nurseries & AgTech','hydroponics-au process-chillers-au pressure-washers-au utility-carts-au eco-packaging-au vacuum-packers-au thermal-cameras-au gate-openers-au'],
+  ['property-gates-security','Strata, Estates & Fencing Contractors','gate-openers-au pressure-washers-au cleanforce thermal-cameras-au laser-survey-au trailer-parts-au utility-carts-au scaffolding-au'],
+  ['pet-care-vets-offices','Pet Care, Vets & Modern Offices','pet-automation-au standing-desks-au pos-hardware-au thermal-printers-au cleanforce ultrasonic-cleaners-au eco-packaging-au gate-openers-au']
+].map(([id,name,slugs])=>({id,name,slugs:slugs.split(' ')}));
+
+function buildHub(categories){
+  const counts = new Map();
+  for(const p of products){
+    counts.set(p.division_slug,(counts.get(p.division_slug)||0)+1);
+  }
+  divisions = categories.map(c=>({...c,department:groupFor(c.slug),count:counts.get(c.slug)||0}));
+  $('hero-products').textContent=products.length;
+  $('hero-divisions').textContent=divisions.length;
+  $('departments-grid').innerHTML=departments.map(([id,name,,path])=>{
+    const list=divisions.filter(c=>c.department===id);
+    const count=products.filter(p=>p.department===id).length;
+    return `<button class="department" data-department="${id}" aria-pressed="false" aria-controls="catalogue">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>
+      <strong>${name}</strong><small>${list.length} divisions · ${count} products</small>
+    </button>`;
+  }).join('');
+  $('industry-grid').innerHTML=industries.map(range=>{
+    range.count=range.slugs.reduce((sum,slug)=>sum+(counts.get(slug)||0),0);
+    return `<button data-industry="${range.id}" aria-controls="catalogue" aria-label="${esc(range.name)}, ${range.count} products">
+      ${esc(range.name)} <span>${range.count}</span></button>`;
+  }).join('');
+  updateScope();
+}
+
+function updateScope(){
+  const active=departments.find(([id])=>id===department);
+  for(const card of $('departments-grid').children){
+    card.setAttribute('aria-pressed',card.dataset.department===department);
+  }
+  for(const tab of $('industry-grid').children){
+    tab.setAttribute('aria-pressed',tab.dataset.industry===industry?.id);
+  }
+  const list=divisions.filter(c=>industry?industry.slugs.includes(c.slug):c.department===department);
+  $('nicheBanner').hidden=!industry;
+  if(industry){
+    $('range-name').textContent=industry.name;
+    $('range-count').textContent=`Full stockist range · ${list.length} divisions · ${industry.count} products`;
+  }
+  $('scope-note').innerHTML=`<span class="eyebrow">${esc(industry?.name || active?.[1] || 'All departments')}</span>
+    <strong>${industry||active?'Filter by division':'Select a department or industry above to narrow the catalogue'}</strong>`;
+  $('filters').innerHTML=`<button data-slug="" aria-pressed="${!department&&!industry}">${industry?'All Industries':`All ${divisions.length} Divisions`}</button>`+
+    list.map(c=>`<button data-slug="${esc(c.slug)}" aria-pressed="false">${esc(c.name)} (${c.count})</button>`).join('');
+}
+
+$('stockist').onclick=()=>request([],industry);
+$('industry-grid').onclick=e=>{
+  const tab=e.target.closest('[data-industry]');
+  if(tab)selectScope('',industries.find(range=>range.id===tab.dataset.industry));
+};
+function selectScope(id,range=null){
+  industry=range;
+  department=id;
+  division='';
+  $('search').value='';
+  updateScope();
+  filter();
+  $('catalogue').scrollIntoView();
+}
+$('departments-grid').onclick=e=>{
+  const card=e.target.closest('[data-department]');
+  if(card)selectScope(card.dataset.department);
+};
+$('search').oninput=()=>{
+  filter();
+  $('catalogue').scrollIntoView();
 };
 $('filters').onclick=e=>{
-  if(!e.target.matches('button'))return;
-  division=e.target.dataset.slug;
-  for(const b of $('filters').children)b.setAttribute('aria-pressed',b===e.target);
+  const pill=e.target.closest('[data-slug]');
+  if(!pill)return;
+  if(!pill.dataset.slug)return selectScope('');
+  division=division===pill.dataset.slug?'':pill.dataset.slug;
+  for(const b of $('filters').children)b.setAttribute('aria-pressed',!!division&&b.dataset.slug===division);
   filter();
 };
 async function init(){
@@ -176,14 +279,14 @@ async function init(){
   }));
   products=data;
   for(const p of data){
+    p.department=groupFor(p.division_slug);
     items.set(p.sku,p);
-    p.search=[p.sku,p.name,p.category,p.blurb,...p.specs].join(' ').toLowerCase();
+    p.search=[p.sku,p.name,p.category,p.division_slug,p.department,p.blurb,...p.specs].join(' ').toLowerCase();
   }
   try{
     for(const [sku,n] of JSON.parse(localStorage.getItem(key)||'[]'))if(items.has(sku))cart.set(sku,qty(n));
   }catch{saved=false}
-  $('filters').innerHTML=[{slug:'',name:'All '+categories.length+' Divisions',count:data.length},...categories]
-    .map(c=>`<button data-slug="${esc(c.slug)}" aria-pressed="${!c.slug}">${esc(c.name)} (${c.count})</button>`).join('');
+  buildHub(categories);
   refresh();
   filter();
 }
