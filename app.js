@@ -24,11 +24,14 @@ const photo = (p,i=0) => {
   return `<img loading="lazy" src="${esc(g[i].src)}" alt="${title(p)} — ${esc(caption(g,i))}">${p.photocap?'<small>Indicative visual</small>':''}`;
 };
 const specs = list => '<ul>'+list.map(s=>`<li>${esc(s)}</li>`).join('')+'</ul>';
-const oemPill = p => p.supply_type?`<span class="oem-pill">${esc(p.supply_type)}</span>`:'';
-const meta = (p,oem=false) => `<div class="meta"><code>${esc(p.sku)}</code><span>${esc(p.category)}</span>${oem?oemPill(p):''}</div>`;
+// Buyer-facing SKU: legacy third-party/brand prefixes are replaced with a neutral house code.
+// p.sku itself is unchanged (it is still the internal key for Maps, localStorage and data-sku).
+const LEGACY_SKU = /FBA|COMAC|HAKO|TENNANT|APURO|AUDION|BAYER|LAZRX|NEXA|PILOT|PUPKUS|SAM4S|SCINTEX|SHARK|SUNMI|TEVERA|WAGGZ|ZEB|NILFISK|BAMBU/i;
+const displaySku = p => LEGACY_SKU.test(p.sku) ? 'IND-' + String(p.idx + 1001) : p.sku;
+const meta = p => `<div class="meta"><code>${esc(displaySku(p))}</code><span>${esc(p.category)}</span></div>`;
 const price = p => `<div class="price">Est. ${money(p.price_num)}<small>Trade price · No GST added</small></div>`;
 const closeButton = '<button data-close aria-label="Close">×</button>';
-const key = 'fba-quote-v1';
+const key = 'quote-cart-v1';
 const items = new Map(), cart = new Map();
 let products=[], matches=[], division='', shown=0, saved=true, quoteItems;
 const qty = n => Math.min(999999,Math.max(1,Math.floor(Number(n))||1));
@@ -45,7 +48,7 @@ function slider(p){
 function card(p){
   return `<article data-sku="${esc(p.sku)}" data-idx="0">
     <div class="frame"><button class="photo" data-detail aria-label="Open details for ${title(p)}">${photo(p)}</button>${slider(p)}</div>
-    <div class="body">${meta(p,true)}<h3><button class="title" data-detail>${title(p)}</button></h3>
+    <div class="body">${meta(p)}<h3><button class="title" data-detail>${title(p)}</button></h3>
     <p>${esc(p.blurb)}</p>${specs(p.specs.slice(0,3))}${price(p)}
     <button class="primary" data-add>+ Add to Quote Cart</button><button data-quick>Quick Quote</button></div></article>`;
 }
@@ -62,7 +65,7 @@ function slideCard(article,to){
 }
 function renderFeatured(){
   const list=products.filter(p=>p.featured).sort((a,b)=>(a.featured_rank||99)-(b.featured_rank||99));
-  $('featured-oem').hidden=!list.length;
+  $('best-sellers').hidden=!list.length;
   $('featured-grid').innerHTML=list.map(card).join('');
 }
 const demand = p => p.badge==='Best seller'||p.badge==='Trade favourite';
@@ -105,9 +108,8 @@ function paintGallery(i){
 }
 function details(p,i=0){
   gallery={p,i:Math.min(Math.max(Number(i)||0,0),p.gallery.length-1)};
-  $('detail').innerHTML=`<div class="row">${meta(p,true)}${closeButton}</div><h2>${title(p)}</h2>
+  $('detail').innerHTML=`<div class="row">${meta(p)}${closeButton}</div><h2>${title(p)}</h2>
     <div class="gallery" id="gallery">${galleryHTML()}</div><p>${esc(p.blurb)}</p>
-    ${p.oem_note?`<div class="oem-note">${oemPill(p)}<span>${esc(p.oem_note)}</span></div>`:''}
     ${specs(p.specs)}${price(p)}
     <div class="actions" data-sku="${esc(p.sku)}"><label>Qty <select id="quantity">${[1,5,10,25,50].map(n=>'<option>'+n+'</option>').join('')}</select></label>
     <button class="primary" data-add>+ Add to Quote Cart</button></div>`;
@@ -168,7 +170,7 @@ function request(list,range=null){
   }
   quoteItems=new Map(list);
   $('summary').innerHTML=quoteItems.size?`<div class="table"><table><thead><tr><th>SKU</th><th>Qty</th><th>Est. each</th><th>Est. total</th></tr></thead><tbody>
-    ${[...quoteItems].map(([sku,n])=>`<tr><td>${esc(sku)}</td><td>${n}</td><td>${money(items.get(sku).price_num)}</td><td>${money(items.get(sku).price_num*n)}</td></tr>`).join('')}
+    ${[...quoteItems].map(([sku,n])=>`<tr><td>${esc(displaySku(items.get(sku)))}</td><td>${n}</td><td>${money(items.get(sku).price_num)}</td><td>${money(items.get(sku).price_num*n)}</td></tr>`).join('')}
     </tbody></table></div><p>Estimated subtotal · ${money(total(quoteItems))} · No GST added</p>`:range?'<p>Request pricing for the full industry range. Add stocking quantities or delivery requirements in Notes.</p>':'<p>Include product names or SKUs and quantities in Notes.</p>';
   $('manual').hidden=true;
   $('copy').textContent='Copy Quote Summary';
@@ -179,7 +181,7 @@ const prefix='mailto:jeremy@everyvoicegroup.com?subject='+encodeURIComponent('Fa
 function summary(){
   return ['Please provide a formal trade quote for the following request.','',
     ...Array.from(new FormData($('fields')),([k,v])=>k+' — '+v.trim()),'',
-    ...Array.from(quoteItems,([sku,n])=>`${sku} | ${items.get(sku).name} | ${n} × ${money(items.get(sku).price_num)} = ${money(n*items.get(sku).price_num)}`),
+    ...Array.from(quoteItems,([sku,n])=>`${displaySku(items.get(sku))} |${items.get(sku).name} | ${n} × ${money(items.get(sku).price_num)} = ${money(n*items.get(sku).price_num)}`),
     quoteItems.size?'Estimated subtotal '+money(total(quoteItems))+' · No GST added':''].join('\r\n');
 }
 function preview(){
@@ -353,11 +355,12 @@ async function init(){
     return r.json();
   }));
   products=data;
-  for(const p of data){
+  for(const [idx,p] of data.entries()){
+    p.idx=idx;
     p.department=groupFor(p.division_slug);
     p.gallery=galleryOf(p);
     items.set(p.sku,p);
-    p.search=[p.sku,p.name,p.category,p.division_slug,p.department,p.blurb,...p.specs].join(' ').toLowerCase();
+    p.search=[p.sku,displaySku(p),p.name,p.category,p.division_slug,p.department,p.blurb,...p.specs].join(' ').toLowerCase();
   }
   try{
     for(const [sku,n] of JSON.parse(localStorage.getItem(key)||'[]'))if(items.has(sku))cart.set(sku,qty(n));
