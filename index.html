@@ -11,7 +11,7 @@
 <body>
 <header><div class="wrap row">
 <a class="brand" href="./"><svg width="42" height="42" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M2 36V15L14 8v10L26 11v8l5-3V4h6v32z"/><path stroke="#0a0f14" stroke-width="6" d="M8 28h5m4 0h5m4 0h5"/></svg><span>Factory Business Automation<small>Industrial B2B Supply</small></span></a>
-<nav aria-label="Browse catalogue"><a href="#best-sellers">Best Sellers</a><a href="#departments">Departments</a><a href="#industries">Industries</a></nav>
+<nav aria-label="Browse catalogue"><a href="#best-sellers">Best Sellers</a><a href="#departments">Departments</a><a href="#industries">Industries</a><a href="#enquiries">Enquiries</a></nav>
 <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" aria-label="Search catalogue" placeholder="Search products, SKUs, divisions or specs…"></label>
 <button id="basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h3l3 13h12l3-10H5"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Trade Quote Cart <b id="count">0</b><small id="estimate" aria-live="polite">Est. AUD 0.00</small></span></button>
 </div></header>
@@ -37,13 +37,13 @@
 <div class="intro"><p>Industrial Machinery, Automation &amp; Commercial B2B Supply</p>
 <h1><span id="hero-products">653</span> Industrial &amp; Commercial Products Across <span id="hero-divisions">29</span> Divisions</h1>
 <p class="hero-lead">Bulk and commercial quoting, volume tier pricing and formal trade quotes &amp; invoices on every product.</p>
-<div class="actions"><a class="primary" href="#best-sellers">View Best Sellers</a><a href="#catalogue" class="ghost">Browse Industrial Catalogue</a><button id="bulk">Request Bulk Trade Quote</button></div></div>
+<div class="actions"><a class="primary" href="#best-sellers">View Best Sellers</a><a href="#catalogue" class="ghost">Browse Industrial Catalogue</a><button id="bulk">Request Bulk Trade Quote</button><a class="primary" href="#enquiries">Send Enquiry</a></div></div>
 </div></section>
 <section class="featured" id="best-sellers" aria-labelledby="featured-heading"><div class="wrap">
 <div class="section-head">
 <p class="eyebrow">Popular Industrial Equipment</p>
 <h2 id="featured-heading">Best Sellers</h2>
-<p class="lead">High-demand machinery and commercial equipment across our core divisions. Flip through photos right on each card or click any item for full specifications and trade pricing.</p>
+<p class="lead">High-demand machinery and commercial equipment across our core divisions. Open any item for the full specification and trade price.</p>
 </div>
 <div id="featured-grid" class="product-grid" aria-live="polite"><p class="muted">Loading best sellers…</p></div>
 </div></section>
@@ -60,7 +60,7 @@
 <p class="lead">15 buyer industries · Stock the full Factory Business Automation range in your business</p>
 <div id="industry-grid" role="group" aria-labelledby="industry-heading"></div>
 </div></section>
-<div class="strip"><div class="wrap row"><span>Bulk &amp; Commercial Quoting</span><span>Volume Tier Pricing</span><span>Australia &amp; Worldwide Freight</span><span>No GST Added</span><span>Formal Trade Quotes &amp; Invoices</span></div></div>
+<div class="strip"><div class="wrap row"><span>Bulk &amp; Commercial Quoting</span><span>Volume Tier Pricing</span><span>Australia &amp; Worldwide Freight</span><span>No GST Added</span><span>Formal Trade Quotes &amp; Invoices</span><a href="#enquiries">Send Enquiry</a></div></div>
 <section id="catalogue" class="wrap">
 <div class="row catalogue-head"><div><p class="eyebrow">Trade Catalogue</p><h2>Industrial catalogue</h2></div></div>
 <div class="tier2">
@@ -75,18 +75,33 @@
 <div id="products"></div>
 <div class="actions" id="pages" hidden><button class="primary" id="more">Load More Products</button><button id="all">Show All</button></div>
 </section>
+<section id="enquiries" class="enquiries" aria-labelledby="enq-heading"><div class="wrap enq-grid">
+<div class="enq-info"><p class="eyebrow">Get in touch</p><h2 id="enq-heading">Trade Enquiries</h2>
+<p class="lead">Tell us what you need and we will respond with pricing, availability and freight.</p>
+<p class="enq-email-label">Email us directly</p>
+<a class="enq-email" href="mailto:admin@everyvoicegroup.com">admin@everyvoicegroup.com</a>
+<p class="muted">Every Voice Pty Ltd · Brisbane, QLD, Australia</p></div>
+<form id="enquiry-form" novalidate>
+<label>Name<input name="Name" autocomplete="name" required></label>
+<label>Company<input name="Company" autocomplete="organization" required></label>
+<label>Email<input name="Email" type="email" autocomplete="email" required></label>
+<label>Message / Product Interest<textarea name="Message" rows="4" required placeholder="Products, quantities, delivery location"></textarea></label>
+<p id="enq-status" role="status" aria-live="polite"></p>
+<textarea hidden readonly id="enq-manual" rows="6" aria-label="Enquiry details to copy"></textarea>
+<div class="actions"><button type="submit" class="primary">Send Enquiry</button><button type="button" id="enq-copy">Copy Enquiry Details</button></div>
+</form></div></section>
 </main>
-<footer class="wrap">Factory Business Automation — a registered business name of Every Voice Pty Ltd (ABN 37 696 098 218, ACN 696 098 218) · Brisbane, QLD, Australia · Global &amp; Australian B2B Industrial Supply · <a href="mailto:jeremy@everyvoicegroup.com">jeremy@everyvoicegroup.com</a> · <a href="tel:+61439303839">0439 303 839</a> · Not registered for GST — no GST added.</footer>
+<footer class="wrap">Factory Business Automation — a registered business name of Every Voice Pty Ltd (ABN 37 696 098 218, ACN 696 098 218) · Brisbane, QLD, Australia · Global &amp; Australian B2B Industrial Supply · <a href="mailto:admin@everyvoicegroup.com">admin@everyvoicegroup.com</a> · Not registered for GST — no GST added.</footer>
 <dialog id="detail" aria-label="Product details"></dialog>
 <dialog id="drawer" aria-label="Trade Quote Cart"></dialog>
 <dialog id="quote" aria-label="Request a formal quote">
 <div class="row"><h2>Request Formal Quote / Invoice</h2><button data-close aria-label="Close">×</button></div>
 <div id="summary"></div>
 <form id="fields">
-<label>Company Name<input name="Company Name" autocomplete="organization"></label>
+<label>Company Name<input name="Company Name" autocomplete="organization" required></label>
 <label>ABN / Tax ID<input name="ABN / Tax ID"></label>
-<label>Contact Name<input name="Contact Name" autocomplete="name"></label>
-<label>Email<input name="Email" type="email" autocomplete="email"></label>
+<label>Contact Name<input name="Contact Name" autocomplete="name" required></label>
+<label>Email<input name="Email" type="email" autocomplete="email" required></label>
 <label>Phone<input name="Phone" type="tel" autocomplete="tel"></label>
 <label>Delivery City &amp; Country<input name="Delivery City & Country"></label>
 <label>Notes<textarea name="Notes" rows="3" placeholder="Products, quantities, freight needs or invoice request"></textarea></label>

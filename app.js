@@ -19,15 +19,14 @@ function galleryOf(p){
   return out;
 }
 const caption = (g,i) => CAPTIONS[i] || g[i].label || 'Product view';
+const pendingPlate = p => `<div class="plate"><b>Photography pending</b><strong>${esc(p.category)}</strong><span>Multi-angle photos of this exact model are sent with your quote.</span></div>`;
 const photo = (p,i=0) => {
   const g=p.gallery||galleryOf(p);
-  return `<img loading="lazy" src="${esc(g[i].src)}" alt="${title(p)} — ${esc(caption(g,i))}">${p.photocap?'<small>Indicative visual</small>':''}`;
+  if(!g.length) return pendingPlate(p);
+  return `<img loading="lazy" src="${esc(g[i].src)}" alt="${title(p)} — ${esc(caption(g,i))}">${p.photocap?`<small>${esc(p.photocap)}</small>`:''}`;
 };
 const specs = list => '<ul>'+list.map(s=>`<li>${esc(s)}</li>`).join('')+'</ul>';
-// Buyer-facing SKU: legacy third-party/brand prefixes are replaced with a neutral house code.
-// p.sku itself is unchanged (it is still the internal key for Maps, localStorage and data-sku).
-const LEGACY_SKU = /FBA|COMAC|HAKO|TENNANT|APURO|AUDION|BAYER|LAZRX|NEXA|PILOT|PUPKUS|SAM4S|SCINTEX|SHARK|SUNMI|TEVERA|WAGGZ|ZEB|NILFISK|BAMBU/i;
-const displaySku = p => LEGACY_SKU.test(p.sku) ? 'IND-' + String(p.idx + 1001) : p.sku;
+const displaySku = p => p.sku;
 const meta = p => `<div class="meta"><code>${esc(displaySku(p))}</code><span>${esc(p.category)}</span></div>`;
 const price = p => `<div class="price">Est. ${money(p.price_num)}<small>Trade price · No GST added</small></div>`;
 const closeButton = '<button data-close aria-label="Close">×</button>';
@@ -95,8 +94,9 @@ function openDialog(id){
 let gallery={p:null,i:0};
 function galleryHTML(){
   const {p,i}=gallery, g=p.gallery, multi=g.length>1;
+  if(!g.length) return pendingPlate(p);
   return `<div class="stage"><img src="${esc(g[i].src)}" alt="${title(p)} — ${esc(caption(g,i))}">
-    ${p.photocap?'<small>Indicative visual</small>':''}
+    ${p.photocap?`<small>${esc(p.photocap)}</small>`:''}
     ${multi?`<button class="slide prev" data-dslide="-1" aria-label="Previous photo">‹</button><button class="slide next" data-dslide="1" aria-label="Next photo">›</button><span class="count" aria-live="polite">${i+1} / ${g.length}</span>`:''}</div>
     ${multi?`<p class="caption">${esc(caption(g,i))}</p><div class="thumbs" role="group" aria-label="Product photos">${g.map((x,k)=>
       `<button class="thumb" data-dthumb="${k}" aria-label="Show photo ${k+1}: ${esc(caption(g,k))}" aria-current="${k===i}"><img src="${esc(x.src)}" alt=""></button>`).join('')}</div>`:''}`;
@@ -106,8 +106,12 @@ function paintGallery(i){
   gallery.i=((i%n)+n)%n;
   $('gallery').innerHTML=galleryHTML();
 }
+function gSafe(p,i){
+  if(!p.gallery.length) return 0;
+  return Math.min(Math.max(Number(i)||0,0),p.gallery.length-1);
+}
 function details(p,i=0){
-  gallery={p,i:Math.min(Math.max(Number(i)||0,0),p.gallery.length-1)};
+  gallery={p,i:gSafe(p,i)};
   $('detail').innerHTML=`<div class="row">${meta(p)}${closeButton}</div><h2>${title(p)}</h2>
     <div class="gallery" id="gallery">${galleryHTML()}</div><p>${esc(p.blurb)}</p>
     ${specs(p.specs)}${price(p)}
@@ -177,7 +181,7 @@ function request(list,range=null){
   openDialog('quote');
   preview();
 }
-const prefix='mailto:jeremy@everyvoicegroup.com?subject='+encodeURIComponent('Factory Business Automation — Trade quote request')+'&body=';
+const prefix='mailto:admin@everyvoicegroup.com?subject='+encodeURIComponent('Factory Business Automation — Trade quote request')+'&body=';
 function summary(){
   return ['Please provide a formal trade quote for the following request.','',
     ...Array.from(new FormData($('fields')),([k,v])=>k+' — '+v.trim()),'',
@@ -187,7 +191,7 @@ function summary(){
 function preview(){
   const body=encodeURIComponent(summary());
   const large=prefix.length+body.length>1800;
-  $('notice').textContent=large?'Large request. Copy the full summary and paste it into the email draft before sending.':'Opens your email app for review. You can also copy the summary and send it to jeremy@everyvoicegroup.com.';
+  $('notice').textContent=large?'Large request. Copy the full summary and paste it into the email draft before sending.':'Opens your email app for review. You can also copy the summary and send it to admin@everyvoicegroup.com.';
   return prefix+(large?encodeURIComponent('Please provide a formal trade quote.\r\n\r\n[Paste the full quote summary here]'):body);
 }
 $('fields').oninput=()=>{$('manual').hidden=true;preview()};
@@ -314,8 +318,9 @@ function updateScope(){
   }
   $('scope-note').innerHTML=`<span class="eyebrow">${esc(industry?.name || active?.[1] || 'All departments')}</span>
     <strong>${industry||active?'Filter by division':'Select a department or industry above to narrow the catalogue'}</strong>`;
-  $('filters').innerHTML=`<button data-slug="" aria-pressed="${!department&&!industry}">${industry?'All Industries':`All ${divisions.length} Divisions`}</button>`+
-    list.map(c=>`<button data-slug="${esc(c.slug)}" aria-pressed="false">${esc(c.name)} (${c.count})</button>`).join('');
+  const scopeLabel=industry?'All in this industry':department?'All in this department':`All ${divisions.length} divisions`;
+  $('filters').innerHTML=`<button data-slug="" aria-pressed="${!division}">${scopeLabel}</button>`+
+    list.map(c=>`<button data-slug="${esc(c.slug)}" aria-pressed="${division===c.slug}">${esc(c.name)} (${c.count})</button>`).join('');
 }
 
 $('stockist').onclick=()=>request([],industry);
@@ -336,10 +341,8 @@ $('departments-grid').onclick=e=>{
   const card=e.target.closest('[data-department]');
   if(card)selectScope(card.dataset.department);
 };
-$('search').oninput=()=>{
-  filter();
-  $('catalogue').scrollIntoView();
-};
+$('search').oninput=()=>filter();
+$('search').addEventListener('keydown',e=>{if(e.key==='Enter'){$('catalogue').scrollIntoView();e.preventDefault();}});
 $('filters').onclick=e=>{
   const pill=e.target.closest('[data-slug]');
   if(!pill)return;
@@ -371,3 +374,35 @@ async function init(){
   filter();
 }
 init().catch(()=>{$('results').innerHTML='Catalogue unavailable. <a href="./">Reload to retry</a>'});
+
+(function(){
+  const f=document.getElementById('enquiry-form');if(!f)return;
+  const st=document.getElementById('enq-status');
+  const say=(m,ok)=>{st.textContent=m;st.className=ok?'ok':'err'};
+  function text(){
+    return ['Trade enquiry for Factory Business Automation','',
+      ...Array.from(new FormData(f),([k,v])=>k+': '+String(v).trim())].join('\r\n');
+  }
+  function valid(){
+    const e=f.elements;
+    if(!e.Name.value.trim()||!e.Company.value.trim()||!e.Message.value.trim()){say('Please fill in your name, company and message.',false);f.reportValidity();return false}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.Email.value.trim())){say('Please enter a valid email address.',false);e.Email.focus();return false}
+    return true;
+  }
+  f.onsubmit=ev=>{
+    ev.preventDefault();
+    if(!valid())return;
+    const url='mailto:admin@everyvoicegroup.com?subject='+encodeURIComponent('Trade enquiry — '+f.elements.Company.value.trim())+'&body='+encodeURIComponent(text());
+    location.href=url;
+    say('Opening your email app. If nothing opens, use "Copy Enquiry Details" and email admin@everyvoicegroup.com.',true);
+  };
+  document.getElementById('enq-copy').onclick=async()=>{
+    if(!valid())return;
+    const v=text();
+    try{await navigator.clipboard.writeText(v);say('Copied. Paste it into an email to admin@everyvoicegroup.com.',true)}
+    catch{
+      const t=document.getElementById('enq-manual');t.value=v;t.hidden=false;t.select();
+      say('Select and copy the text below, then email it to admin@everyvoicegroup.com.',true);
+    }
+  };
+})();
