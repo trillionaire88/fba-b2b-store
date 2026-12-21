@@ -3,9 +3,29 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;').replaceAll('>','&gt;');
 const money = n => 'AUD ' + n.toLocaleString('en-AU',{minimumFractionDigits:2, maximumFractionDigits:2});
 const title = p => esc(p.name.replace(/^Factory Business Automation — /,''));
-const photo = p => `<img loading="lazy" src="${esc(p.img)}" alt="${title(p)}">${p.photocap?'<small>Indicative visual</small>':''}`;
+const CAPTIONS = ['Front studio view','Angle & detail view','Commercial application'];
+function galleryOf(p){
+  const seen=new Set(), out=[];
+  const add=(src,label)=>{
+    if(typeof src!=='string'||!src.trim()||seen.has(src))return;
+    seen.add(src);
+    out.push({src,label:label||'Studio view'});
+  };
+  if(Array.isArray(p.images))for(const im of p.images){
+    if(typeof im==='string')add(im);
+    else if(im&&typeof im==='object')add(im.src,im.label);
+  }
+  if(!out.length)add(p.img,'Studio view');
+  return out;
+}
+const caption = (g,i) => CAPTIONS[i] || g[i].label || 'Product view';
+const photo = (p,i=0) => {
+  const g=p.gallery||galleryOf(p);
+  return `<img loading="lazy" src="${esc(g[i].src)}" alt="${title(p)} — ${esc(caption(g,i))}">${p.photocap?'<small>Indicative visual</small>':''}`;
+};
 const specs = list => '<ul>'+list.map(s=>`<li>${esc(s)}</li>`).join('')+'</ul>';
-const meta = p => `<div class="meta"><code>${esc(p.sku)}</code><span>${esc(p.category)}</span></div>`;
+const oemPill = p => p.supply_type?`<span class="oem-pill">${esc(p.supply_type)}</span>`:'';
+const meta = (p,oem=false) => `<div class="meta"><code>${esc(p.sku)}</code><span>${esc(p.category)}</span>${oem?oemPill(p):''}</div>`;
 const price = p => `<div class="price">Est. ${money(p.price_num)}<small>Trade price · No GST added</small></div>`;
 const closeButton = '<button data-close aria-label="Close">×</button>';
 const key = 'fba-quote-v1';
@@ -14,13 +34,40 @@ let products=[], matches=[], division='', shown=0, saved=true, quoteItems;
 const qty = n => Math.min(999999,Math.max(1,Math.floor(Number(n))||1));
 const total = list => [...list].reduce((sum,[sku,n])=>sum+Math.round(items.get(sku).price_num*100)*n,0)/100;
 
+function slider(p){
+  const g=p.gallery;
+  if(g.length<2)return '';
+  return `<button class="slide prev" data-slide="-1" aria-label="Previous photo">‹</button>
+    <button class="slide next" data-slide="1" aria-label="Next photo">›</button>
+    <span class="count" aria-live="polite">1 / ${g.length}</span>
+    <div class="dots">${g.map((_,i)=>`<button class="dot" data-slide-to="${i}" aria-label="Show photo ${i+1}" aria-current="${i===0}"></button>`).join('')}</div>`;
+}
 function card(p){
-  return `<article data-sku="${esc(p.sku)}">
-    <button class="photo" data-detail>${photo(p)}</button>
-    <div class="body">${meta(p)}<h3><button class="title" data-detail>${title(p)}</button></h3>
+  return `<article data-sku="${esc(p.sku)}" data-idx="0">
+    <div class="frame"><button class="photo" data-detail aria-label="Open details for ${title(p)}">${photo(p)}</button>${slider(p)}</div>
+    <div class="body">${meta(p,true)}<h3><button class="title" data-detail>${title(p)}</button></h3>
     <p>${esc(p.blurb)}</p>${specs(p.specs.slice(0,3))}${price(p)}
     <button class="primary" data-add>+ Add to Quote Cart</button><button data-quick>Quick Quote</button></div></article>`;
 }
+function slideCard(article,to){
+  const p=items.get(article.dataset.sku), n=p.gallery.length;
+  const i=((to%n)+n)%n;
+  article.dataset.idx=i;
+  const img=article.querySelector('.photo img');
+  img.src=p.gallery[i].src;
+  img.alt=`${p.name.replace(/^Factory Business Automation — /,'')} — ${caption(p.gallery,i)}`;
+  const count=article.querySelector('.count');
+  if(count)count.textContent=`${i+1} / ${n}`;
+  article.querySelectorAll('.dot').forEach((d,k)=>d.setAttribute('aria-current',k===i));
+}
+function renderFeatured(){
+  const list=products.filter(p=>p.featured).sort((a,b)=>(a.featured_rank||99)-(b.featured_rank||99));
+  $('featured-oem').hidden=!list.length;
+  $('featured-grid').innerHTML=list.map(card).join('');
+}
+const demand = p => p.badge==='Best seller'||p.badge==='Trade favourite';
+const tier = p => p.featured?0:(p.gallery.length>1&&!p.photocap)?1:demand(p)?2:3;
+const featuredOrder = (a,b) => tier(a)-tier(b) || (tier(a)===0?a.featured_rank-b.featured_rank:0);
 function render(limit=24){
   const next=Math.min(matches.length,shown+limit);
   $('products').insertAdjacentHTML('beforeend',matches.slice(shown,next).map(card).join(''));
@@ -31,7 +78,7 @@ function render(limit=24){
 function filter(){
   const words=$('search').value.toLowerCase().trim().split(/\s+/);
   matches=products.filter(p=>(!industry||industry.slugs.includes(p.division_slug))&&(!department||department===p.department)&&(!division||division===p.division_slug)&&words.every(w=>p.search.includes(w)));
-  const compare=[null,(a,b)=>a.price_num-b.price_num,(a,b)=>b.price_num-a.price_num,(a,b)=>a.name.localeCompare(b.name)][$('sort').selectedIndex];
+  const compare=[featuredOrder,(a,b)=>a.price_num-b.price_num,(a,b)=>b.price_num-a.price_num,(a,b)=>a.name.localeCompare(b.name)][$('sort').selectedIndex];
   if(compare) matches.sort(compare);
   shown=0;
   $('products').replaceChildren();
@@ -42,9 +89,26 @@ function openDialog(id){
   $(id).showModal();
   $(id).scrollTop=0;
 }
-function details(p){
-  $('detail').innerHTML=`<div class="row">${meta(p)}${closeButton}</div><h2>${title(p)}</h2>
-    ${photo(p)}<p>${esc(p.blurb)}</p>${specs(p.specs)}${price(p)}
+let gallery={p:null,i:0};
+function galleryHTML(){
+  const {p,i}=gallery, g=p.gallery, multi=g.length>1;
+  return `<div class="stage"><img src="${esc(g[i].src)}" alt="${title(p)} — ${esc(caption(g,i))}">
+    ${p.photocap?'<small>Indicative visual</small>':''}
+    ${multi?`<button class="slide prev" data-dslide="-1" aria-label="Previous photo">‹</button><button class="slide next" data-dslide="1" aria-label="Next photo">›</button><span class="count" aria-live="polite">${i+1} / ${g.length}</span>`:''}</div>
+    ${multi?`<p class="caption">${esc(caption(g,i))}</p><div class="thumbs" role="group" aria-label="Product photos">${g.map((x,k)=>
+      `<button class="thumb" data-dthumb="${k}" aria-label="Show photo ${k+1}: ${esc(caption(g,k))}" aria-current="${k===i}"><img src="${esc(x.src)}" alt=""></button>`).join('')}</div>`:''}`;
+}
+function paintGallery(i){
+  const n=gallery.p.gallery.length;
+  gallery.i=((i%n)+n)%n;
+  $('gallery').innerHTML=galleryHTML();
+}
+function details(p,i=0){
+  gallery={p,i:Math.min(Math.max(Number(i)||0,0),p.gallery.length-1)};
+  $('detail').innerHTML=`<div class="row">${meta(p,true)}${closeButton}</div><h2>${title(p)}</h2>
+    <div class="gallery" id="gallery">${galleryHTML()}</div><p>${esc(p.blurb)}</p>
+    ${p.oem_note?`<div class="oem-note">${oemPill(p)}<span>${esc(p.oem_note)}</span></div>`:''}
+    ${specs(p.specs)}${price(p)}
     <div class="actions" data-sku="${esc(p.sku)}"><label>Qty <select id="quantity">${[1,5,10,25,50].map(n=>'<option>'+n+'</option>').join('')}</select></label>
     <button class="primary" data-add>+ Add to Quote Cart</button></div>`;
   openDialog('detail');
@@ -147,7 +211,11 @@ document.addEventListener('click',e=>{
   if(!button)return;
   const d=button.dataset, sku=button.closest('[data-sku]')?.dataset.sku;
   if('close' in d)button.closest('dialog').close();
-  if('detail' in d)details(items.get(sku));
+  if('detail' in d)details(items.get(sku),button.closest('article')?.dataset.idx);
+  if('slide' in d)slideCard(button.closest('article'),Number(button.closest('article').dataset.idx)+Number(d.slide));
+  if('slideTo' in d)slideCard(button.closest('article'),Number(d.slideTo));
+  if('dslide' in d)paintGallery(gallery.i+Number(d.dslide));
+  if('dthumb' in d)paintGallery(Number(d.dthumb));
   if('add' in d)change(sku,(cart.get(sku)||0)+(button.closest('dialog')?Number($('quantity').value):1));
   if('quick' in d)request([[sku,1]]);
   if('request' in d)request(cart);
@@ -155,6 +223,13 @@ document.addEventListener('click',e=>{
   if('clear' in d)change();
   if(d.delta)change(sku,cart.get(sku)+Number(d.delta));
   if(d.set)change(sku,d.set);
+});
+document.addEventListener('keydown',e=>{
+  if(!$('detail').open||!gallery.p||gallery.p.gallery.length<2)return;
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+  if(e.target.closest?.('select,input,textarea'))return;
+  e.preventDefault();
+  paintGallery(gallery.i+(e.key==='ArrowRight'?1:-1));
 });
 $('bulk').onclick=()=>request(cart);
 $('basket').onclick=drawCart;
@@ -280,6 +355,7 @@ async function init(){
   products=data;
   for(const p of data){
     p.department=groupFor(p.division_slug);
+    p.gallery=galleryOf(p);
     items.set(p.sku,p);
     p.search=[p.sku,p.name,p.category,p.division_slug,p.department,p.blurb,...p.specs].join(' ').toLowerCase();
   }
@@ -287,6 +363,7 @@ async function init(){
     for(const [sku,n] of JSON.parse(localStorage.getItem(key)||'[]'))if(items.has(sku))cart.set(sku,qty(n));
   }catch{saved=false}
   buildHub(categories);
+  renderFeatured();
   refresh();
   filter();
 }

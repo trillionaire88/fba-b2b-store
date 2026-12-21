@@ -148,3 +148,36 @@ header nav a:hover{text-decoration:underline}
 #range-count{color:var(--muted);font-size:14px;margin-top:4px}
 @media(max-width:1080px){#industry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){#industry-grid{grid-template-columns:1fr}header nav{display:none}}
+
+/* Factory-Direct OEM positioning, featured showcase & multi-photo galleries */
+.oem-flag{display:inline-block;margin-top:12px;padding:5px 13px;border:1px solid var(--green);border-radius:20px;background:#0c282c;color:#6ee7b7;font-size:13px;font-weight:650;position:relative}
+.intro .hero-lead{color:var(--muted);font-weight:400;max-width:62ch;margin:-8px 0 24px}
+.ghost{display:flex;align-items:center;justify-content:center;padding:10px 14px;border:1px solid #33465a;border-radius:7px;color:inherit;font-size:14px;font-weight:600}
+.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.featured{border-top:1px solid var(--line);padding:clamp(32px,4vw,64px) 0;background:linear-gradient(180deg,#0b1a22,transparent 70%)}
+.muted{color:var(--muted)}
+.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:1100px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.product-grid{grid-template-columns:1fr}}
+.oem-pill{background:#0c282c;border:1px solid #10b98177;color:#6ee7b7;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:650;white-space:nowrap}
+.frame{position:relative}
+.photo small,.stage small{top:7px;left:7px;bottom:auto;right:auto}
+.slide{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;padding:0;border-radius:50%;background:#090e13cc;border-color:#33465a;color:#fff;font-size:22px;line-height:1}
+.slide.prev{left:8px}.slide.next{right:8px}
+.count{position:absolute;top:8px;right:8px;background:#090e13cc;color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:10px;font-variant-numeric:tabular-nums}
+.dots{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:7px;padding:5px 9px;background:#090e13b8;border-radius:12px}
+.dot{width:10px;height:10px;min-width:10px;padding:0;border-radius:50%;border:1px solid var(--cyan);background:transparent}
+.dot[aria-current=true]{background:var(--cyan)}
+.gallery{margin:12px 0}
+.stage{position:relative;background:#fff;border-radius:8px;overflow:hidden}
+.stage small{position:absolute;background:#090e13cf;padding:3px 7px;color:white;font-size:11px;border-radius:4px;margin:0}
+.gallery img{max-height:none}
+.stage img{max-height:46vh;margin:0;object-fit:contain}
+.caption{margin:8px 0 6px;color:var(--cyan)!important;font-size:13px;font-weight:600}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px}
+.thumb{flex:none;width:78px;padding:0;border:2px solid #33465a;border-radius:6px;overflow:hidden;background:#fff}
+.thumb img{margin:0;aspect-ratio:1.3}
+.thumb[aria-current=true]{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan)}
+.oem-note{display:flex;gap:10px;align-items:flex-start;margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#0c1a22;color:var(--muted);font-size:13px}
+.oem-note .oem-pill{margin-top:2px}
+@media(max-width:680px){.stage img{max-height:36vh}}
