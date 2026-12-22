@@ -3764,6 +3764,14 @@
       {
         "src": "img/products/cleanforce/CF-PAD-PACK-side.jpg",
         "label": "Other side"
+      },
+      {
+        "src": "img/products/cleanforce/CF-PAD-PACK-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/cleanforce/CF-PAD-PACK-use.jpg",
+        "label": "In use"
       }
     ]
   },
@@ -3795,6 +3803,18 @@
       {
         "src": "img/products/cnc-lasers-au/FC-1325-ROUTER-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/FC-1325-ROUTER-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/FC-1325-ROUTER-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/FC-1325-ROUTER-use.jpg",
+        "label": "In use"
       }
     ]
   },
@@ -3827,6 +3847,18 @@
       {
         "src": "img/products/cnc-lasers-au/FC-FIBRE-1K5-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/FC-FIBRE-1K5-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/FC-FIBRE-1K5-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/FC-FIBRE-1K5-use.jpg",
+        "label": "In use"
       }
     ]
   },
@@ -3858,6 +3890,18 @@
       {
         "src": "img/products/cnc-lasers-au/FC-PLASMA-1530-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/FC-PLASMA-1530-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/FC-PLASMA-1530-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/FC-PLASMA-1530-use.jpg",
+        "label": "In use"
       }
     ]
   },
@@ -3889,6 +3933,18 @@
       {
         "src": "img/products/cnc-lasers-au/FC-SPINDLE-6KW-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/FC-SPINDLE-6KW-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/FC-SPINDLE-6KW-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/FC-SPINDLE-6KW-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -3921,6 +3977,18 @@
       {
         "src": "img/products/cnc-lasers-au/FC-DUST-3HP-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/FC-DUST-3HP-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/FC-DUST-3HP-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/FC-DUST-3HP-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -3953,6 +4021,18 @@
       {
         "src": "img/products/cnc-lasers-au/FC-TOOLING-KIT-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/FC-TOOLING-KIT-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/FC-TOOLING-KIT-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/FC-TOOLING-KIT-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -3984,6 +4064,18 @@
       {
         "src": "img/products/cnc-lasers-au/CNC-LA-001-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-001-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-001-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-001-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -4014,6 +4106,18 @@
       {
         "src": "img/products/cnc-lasers-au/CNC-LA-002-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-002-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-002-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-002-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -4044,6 +4148,18 @@
       {
         "src": "img/products/cnc-lasers-au/CNC-LA-003-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-003-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-003-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-003-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -4075,6 +4191,18 @@
       {
         "src": "img/products/cnc-lasers-au/CNC-LA-004-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-004-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-004-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-004-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -4107,6 +4235,18 @@
       {
         "src": "img/products/cnc-lasers-au/CNC-LA-005-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-005-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-005-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-005-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -4138,6 +4278,18 @@
       {
         "src": "img/products/cnc-lasers-au/CNC-LA-006-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-006-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-006-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-006-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -4169,6 +4321,18 @@
       {
         "src": "img/products/cnc-lasers-au/CNC-LA-007-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-007-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-007-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-007-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -4200,6 +4364,18 @@
       {
         "src": "img/products/cnc-lasers-au/CNC-LA-008-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-008-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-008-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-008-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -4230,6 +4406,18 @@
       {
         "src": "img/products/cnc-lasers-au/CNC-LA-009-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-009-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-009-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-009-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -4260,6 +4448,18 @@
       {
         "src": "img/products/cnc-lasers-au/CNC-LA-010-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-010-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-010-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-010-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -4290,6 +4490,18 @@
       {
         "src": "img/products/cnc-lasers-au/CNC-LA-011-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-011-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-011-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-011-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -4321,6 +4533,18 @@
       {
         "src": "img/products/cnc-lasers-au/CNC-LA-012-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-012-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-012-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-LA-012-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -4352,6 +4576,18 @@
       {
         "src": "img/products/cnc-lasers-au/CNC-1325-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-1325-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-1325-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/cnc-lasers-au/CNC-1325-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -4385,6 +4621,10 @@
       {
         "src": "img/products/concrete-grinders-au/SF-750-PLANETARY-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/concrete-grinders-au/SF-750-PLANETARY-side.jpg",
+        "label": "Other side"
       }
     ]
   },
