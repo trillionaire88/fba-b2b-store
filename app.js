@@ -24,7 +24,7 @@ const photo = (p,i=0) => {
   const g=p.gallery||galleryOf(p);
   if(!g.length) return pendingPlate(p);
   if(g.length>1){
-    return `<span class="pair">${g.slice(0,2).map((x,k)=>`<img loading="lazy" src="${esc(x.src)}" alt="${title(p)} — ${esc(caption(g,k))}">`).join('')}</span>${p.photocap?`<small>${esc(p.photocap)}</small>`:''}`;
+    return `<span class="pair">${g.map((x,k)=>`<img loading="lazy" src="${esc(x.src)}" alt="${title(p)} — ${esc(caption(g,k))}">`).join('')}</span>${p.photocap?`<small>${esc(p.photocap)}</small>`:''}`;
   }
   return `<img loading="lazy" src="${esc(g[i].src)}" alt="${title(p)} — ${esc(caption(g,i))}">${p.photocap?`<small>${esc(p.photocap)}</small>`:''}`;
 };
@@ -99,7 +99,7 @@ function galleryHTML(){
   const {p,i}=gallery, g=p.gallery, multi=g.length>1;
   if(!g.length) return pendingPlate(p);
   const pics=multi
-    ? `<div class="pair">${g.slice(0,2).map((x,k)=>`<img src="${esc(x.src)}" alt="${title(p)} — ${esc(caption(g,k))}">`).join('')}</div>`
+    ? `<div class="pair">${g.map((x,k)=>`<img src="${esc(x.src)}" alt="${title(p)} — ${esc(caption(g,k))}">`).join('')}</div>`
     : `<img src="${esc(g[i].src)}" alt="${title(p)} — ${esc(caption(g,i))}">`;
   return `<div class="stage">${pics}
     ${p.photocap?`<small>${esc(p.photocap)}</small>`:''}
