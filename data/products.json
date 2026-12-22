@@ -6377,6 +6377,10 @@
       {
         "src": "img/products/dust-extractors-au/CV-TIV1000-side.jpg",
         "label": "Other side"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-TIV1000-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -6409,6 +6413,18 @@
       {
         "src": "img/products/dust-extractors-au/CV-RP350YDH-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-RP350YDH-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-RP350YDH-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-RP350YDH-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -6441,6 +6457,18 @@
       {
         "src": "img/products/dust-extractors-au/CV-CDC850P-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-CDC850P-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-CDC850P-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-CDC850P-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -6472,6 +6500,18 @@
       {
         "src": "img/products/dust-extractors-au/CV-HEPA-3M-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-HEPA-3M-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-HEPA-3M-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-HEPA-3M-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -6504,6 +6544,18 @@
       {
         "src": "img/products/eco-packaging-au/GP-CONTAINER-500-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GP-CONTAINER-500-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GP-CONTAINER-500-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GP-CONTAINER-500-use.jpg",
+        "label": "In use"
       }
     ]
   },
@@ -6535,6 +6587,18 @@
       {
         "src": "img/products/eco-packaging-au/GP-CUP-12OZ-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GP-CUP-12OZ-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GP-CUP-12OZ-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GP-CUP-12OZ-use.jpg",
+        "label": "In use"
       }
     ]
   },
@@ -6566,6 +6630,18 @@
       {
         "src": "img/products/eco-packaging-au/GP-CUTLERY-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GP-CUTLERY-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GP-CUTLERY-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GP-CUTLERY-use.jpg",
+        "label": "In use"
       }
     ]
   },
@@ -6597,6 +6673,18 @@
       {
         "src": "img/products/eco-packaging-au/GP-BAG-CUSTOM-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GP-BAG-CUSTOM-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GP-BAG-CUSTOM-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GP-BAG-CUSTOM-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -6629,6 +6717,18 @@
       {
         "src": "img/products/eco-packaging-au/GP-BOWL-750-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GP-BOWL-750-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GP-BOWL-750-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GP-BOWL-750-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -6661,6 +6761,18 @@
       {
         "src": "img/products/eco-packaging-au/GP-BIN-LINER-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GP-BIN-LINER-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GP-BIN-LINER-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GP-BIN-LINER-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -6693,6 +6805,18 @@
       {
         "src": "img/products/eco-packaging-au/SW-98S-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/eco-packaging-au/SW-98S-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/eco-packaging-au/SW-98S-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/eco-packaging-au/SW-98S-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -6725,6 +6849,18 @@
       {
         "src": "img/products/eco-packaging-au/GP-AUTOMATIC-CUP-SEALING-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GP-AUTOMATIC-CUP-SEALING-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GP-AUTOMATIC-CUP-SEALING-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GP-AUTOMATIC-CUP-SEALING-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -6757,6 +6893,18 @@
       {
         "src": "img/products/eco-packaging-au/GR-DS4MINI-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GR-DS4MINI-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GR-DS4MINI-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GR-DS4MINI-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -6789,6 +6937,18 @@
       {
         "src": "img/products/eco-packaging-au/TPP-300CFN-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/eco-packaging-au/TPP-300CFN-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/eco-packaging-au/TPP-300CFN-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/eco-packaging-au/TPP-300CFN-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -6821,6 +6981,18 @@
       {
         "src": "img/products/eco-packaging-au/VEN-VH882VC-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/eco-packaging-au/VEN-VH882VC-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/eco-packaging-au/VEN-VH882VC-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/eco-packaging-au/VEN-VH882VC-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -6853,6 +7025,18 @@
       {
         "src": "img/products/eco-packaging-au/VEN-VH881HC-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/eco-packaging-au/VEN-VH881HC-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/eco-packaging-au/VEN-VH881HC-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/eco-packaging-au/VEN-VH881HC-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -6885,6 +7069,18 @@
       {
         "src": "img/products/eco-packaging-au/GP-ALL-IN-VERTICAL-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GP-ALL-IN-VERTICAL-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GP-ALL-IN-VERTICAL-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GP-ALL-IN-VERTICAL-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -6916,6 +7112,18 @@
       {
         "src": "img/products/eco-packaging-au/MJ-M6-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/eco-packaging-au/MJ-M6-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/eco-packaging-au/MJ-M6-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/eco-packaging-au/MJ-M6-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -6948,6 +7156,18 @@
       {
         "src": "img/products/eco-packaging-au/SW-YSFPL-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/eco-packaging-au/SW-YSFPL-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/eco-packaging-au/SW-YSFPL-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/eco-packaging-au/SW-YSFPL-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -6979,6 +7199,18 @@
       {
         "src": "img/products/eco-packaging-au/GP-BOX-5000-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GP-BOX-5000-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GP-BOX-5000-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/eco-packaging-au/GP-BOX-5000-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -7010,6 +7242,18 @@
       {
         "src": "img/products/eco-packaging-au/ECO-CUP-300-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/eco-packaging-au/ECO-CUP-300-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/eco-packaging-au/ECO-CUP-300-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/eco-packaging-au/ECO-CUP-300-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
