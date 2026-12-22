@@ -5504,6 +5504,10 @@
       {
         "src": "img/products/concrete-grinders-au/UDT-TY-H1ARROW-side.jpg",
         "label": "Other side"
+      },
+      {
+        "src": "img/products/concrete-grinders-au/UDT-TY-H1ARROW-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -5536,6 +5540,18 @@
       {
         "src": "img/products/concrete-grinders-au/UDT-TY-SINGLE-25-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/concrete-grinders-au/UDT-TY-SINGLE-25-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/concrete-grinders-au/UDT-TY-SINGLE-25-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/concrete-grinders-au/UDT-TY-SINGLE-25-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -5568,6 +5584,18 @@
       {
         "src": "img/products/concrete-grinders-au/UDT-TY-DOUBLE-35-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/concrete-grinders-au/UDT-TY-DOUBLE-35-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/concrete-grinders-au/UDT-TY-DOUBLE-35-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/concrete-grinders-au/UDT-TY-DOUBLE-35-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -5600,6 +5628,18 @@
       {
         "src": "img/products/concrete-grinders-au/UDT-REDI-PREM-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/concrete-grinders-au/UDT-REDI-PREM-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/concrete-grinders-au/UDT-REDI-PREM-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/concrete-grinders-au/UDT-REDI-PREM-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -5632,6 +5672,18 @@
       {
         "src": "img/products/concrete-grinders-au/UDT-PCD-100-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/concrete-grinders-au/UDT-PCD-100-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/concrete-grinders-au/UDT-PCD-100-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/concrete-grinders-au/UDT-PCD-100-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -5664,6 +5716,18 @@
       {
         "src": "img/products/concrete-grinders-au/UDT-PLATE-250-9-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/concrete-grinders-au/UDT-PLATE-250-9-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/concrete-grinders-au/UDT-PLATE-250-9-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/concrete-grinders-au/UDT-PLATE-250-9-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -5695,6 +5759,18 @@
       {
         "src": "img/products/concrete-grinders-au/SF-500-3HP-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/concrete-grinders-au/SF-500-3HP-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/concrete-grinders-au/SF-500-3HP-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/concrete-grinders-au/SF-500-3HP-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -5727,6 +5803,18 @@
       {
         "src": "img/products/dust-extractors-au/CV-HEPA-2400-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-HEPA-2400-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-HEPA-2400-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-HEPA-2400-use.jpg",
+        "label": "In use"
       }
     ]
   },
@@ -5758,6 +5846,18 @@
       {
         "src": "img/products/dust-extractors-au/CV-CYCLONE-3HP-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-CYCLONE-3HP-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-CYCLONE-3HP-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-CYCLONE-3HP-use.jpg",
+        "label": "In use"
       }
     ]
   },
@@ -5789,6 +5889,18 @@
       {
         "src": "img/products/dust-extractors-au/CV-WELD-FUME-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-WELD-FUME-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-WELD-FUME-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-WELD-FUME-use.jpg",
+        "label": "In use"
       }
     ]
   },
@@ -5820,6 +5932,18 @@
       {
         "src": "img/products/dust-extractors-au/CV-SHROUD-125-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-SHROUD-125-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-SHROUD-125-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-SHROUD-125-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -5852,6 +5976,18 @@
       {
         "src": "img/products/dust-extractors-au/CV-HOSE-KIT-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-HOSE-KIT-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-HOSE-KIT-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-HOSE-KIT-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -5884,6 +6020,18 @@
       {
         "src": "img/products/dust-extractors-au/CV-AIR-SCRUBBER-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-AIR-SCRUBBER-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-AIR-SCRUBBER-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-AIR-SCRUBBER-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -5914,6 +6062,18 @@
       {
         "src": "img/products/dust-extractors-au/CV-T7500-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-T7500-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-T7500-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-T7500-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -5946,6 +6106,18 @@
       {
         "src": "img/products/dust-extractors-au/CV-TIV7500-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-TIV7500-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-TIV7500-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-TIV7500-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -5978,6 +6150,18 @@
       {
         "src": "img/products/dust-extractors-au/CV-CFT34AP-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-CFT34AP-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-CFT34AP-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-CFT34AP-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -6010,6 +6194,18 @@
       {
         "src": "img/products/dust-extractors-au/CV-PFLUX3-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-PFLUX3-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-PFLUX3-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-PFLUX3-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -6042,6 +6238,18 @@
       {
         "src": "img/products/dust-extractors-au/CV-TIV2000-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-TIV2000-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-TIV2000-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-TIV2000-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -6074,6 +6282,18 @@
       {
         "src": "img/products/dust-extractors-au/CV-CFLUX3-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-CFLUX3-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-CFLUX3-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-CFLUX3-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -6105,6 +6325,18 @@
       {
         "src": "img/products/dust-extractors-au/CV-VS3MH-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-VS3MH-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-VS3MH-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-VS3MH-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -6137,6 +6369,14 @@
       {
         "src": "img/products/dust-extractors-au/CV-TIV1000-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-TIV1000-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/dust-extractors-au/CV-TIV1000-side.jpg",
+        "label": "Other side"
       }
     ],
     "photocap": "Reference photo"
