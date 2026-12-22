@@ -76,7 +76,7 @@ export default function middleware(request) {
       return new Response(null, {
         headers: {
           "x-middleware-rewrite": new URL(
-            "/divisions/" + slug + "/index.html",
+            "/divisions/" + slug,
             url.origin
           ).toString(),
         },
