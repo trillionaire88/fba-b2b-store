@@ -27400,6 +27400,18 @@
       {
         "src": "img/products/utility-carts-au/VC-EVO-700-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/utility-carts-au/VC-EVO-700-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/utility-carts-au/VC-EVO-700-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/utility-carts-au/VC-EVO-700-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -27432,6 +27444,18 @@
       {
         "src": "img/products/utility-carts-au/VC-EVO-1000-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/utility-carts-au/VC-EVO-1000-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/utility-carts-au/VC-EVO-1000-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/utility-carts-au/VC-EVO-1000-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -27464,6 +27488,18 @@
       {
         "src": "img/products/utility-carts-au/VC-EDACAR-DUTY2-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/utility-carts-au/VC-EDACAR-DUTY2-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/utility-carts-au/VC-EDACAR-DUTY2-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/utility-carts-au/VC-EDACAR-DUTY2-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -27496,6 +27532,18 @@
       {
         "src": "img/products/utility-carts-au/VC-EDACAR-CARRY2-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/utility-carts-au/VC-EDACAR-CARRY2-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/utility-carts-au/VC-EDACAR-CARRY2-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/utility-carts-au/VC-EDACAR-CARRY2-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -27528,6 +27576,18 @@
       {
         "src": "img/products/utility-carts-au/VC-EDACAR-CARRY2L-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/utility-carts-au/VC-EDACAR-CARRY2L-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/utility-carts-au/VC-EDACAR-CARRY2L-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/utility-carts-au/VC-EDACAR-CARRY2L-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -27560,6 +27620,18 @@
       {
         "src": "img/products/utility-carts-au/VC-LVTONG-A827-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/utility-carts-au/VC-LVTONG-A827-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/utility-carts-au/VC-LVTONG-A827-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/utility-carts-au/VC-LVTONG-A827-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -27591,6 +27663,18 @@
       {
         "src": "img/products/utility-carts-au/VC-48V-CARGO-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/utility-carts-au/VC-48V-CARGO-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/utility-carts-au/VC-48V-CARGO-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/utility-carts-au/VC-48V-CARGO-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -27624,6 +27708,18 @@
       {
         "src": "img/products/vacuum-packers-au/SP-CHAMBER-600-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/SP-CHAMBER-600-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/SP-CHAMBER-600-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/SP-CHAMBER-600-use.jpg",
+        "label": "In use"
       }
     ]
   },
@@ -27655,6 +27751,18 @@
       {
         "src": "img/products/vacuum-packers-au/SP-BAGS-1000-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/SP-BAGS-1000-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/SP-BAGS-1000-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/SP-BAGS-1000-use.jpg",
+        "label": "In use"
       }
     ]
   },
@@ -27686,6 +27794,18 @@
       {
         "src": "img/products/vacuum-packers-au/SP-ROLL-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/SP-ROLL-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/SP-ROLL-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/SP-ROLL-use.jpg",
+        "label": "In use"
       }
     ]
   },
@@ -27717,6 +27837,18 @@
       {
         "src": "img/products/vacuum-packers-au/SP-LABELLER-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/SP-LABELLER-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/SP-LABELLER-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/SP-LABELLER-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -27749,6 +27881,18 @@
       {
         "src": "img/products/vacuum-packers-au/SP-SERVICE-KIT-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/SP-SERVICE-KIT-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/SP-SERVICE-KIT-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/SP-SERVICE-KIT-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -27781,6 +27925,18 @@
       {
         "src": "img/products/vacuum-packers-au/SP-9-L-BENCHTOP-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/SP-9-L-BENCHTOP-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/SP-9-L-BENCHTOP-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/SP-9-L-BENCHTOP-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -27813,6 +27969,18 @@
       {
         "src": "img/products/vacuum-packers-au/PV-REGAL0428-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/PV-REGAL0428-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/PV-REGAL0428-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/PV-REGAL0428-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -27845,6 +28013,18 @@
       {
         "src": "img/products/vacuum-packers-au/PV-REGAL0835-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/PV-REGAL0835-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/PV-REGAL0835-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/PV-REGAL0835-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -27877,6 +28057,18 @@
       {
         "src": "img/products/vacuum-packers-au/PV-REGAL1642-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/PV-REGAL1642-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/PV-REGAL1642-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/PV-REGAL1642-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -27909,6 +28101,18 @@
       {
         "src": "img/products/vacuum-packers-au/PV-PREMIER1635-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/PV-PREMIER1635-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/PV-PREMIER1635-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/PV-PREMIER1635-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -27941,6 +28145,18 @@
       {
         "src": "img/products/vacuum-packers-au/PV-PREMIER2142-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/PV-PREMIER2142-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/PV-PREMIER2142-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/PV-PREMIER2142-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -27973,6 +28189,18 @@
       {
         "src": "img/products/vacuum-packers-au/PV-PREMIER2141-2ACS-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/PV-PREMIER2141-2ACS-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/PV-PREMIER2141-2ACS-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/PV-PREMIER2141-2ACS-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -28005,6 +28233,18 @@
       {
         "src": "img/products/vacuum-packers-au/PVTB1520-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/PVTB1520-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/PVTB1520-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/vacuum-packers-au/PVTB1520-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
