@@ -3,5 +3,36 @@
   "headers": [
     {"source": "/img/(.*)", "headers": [{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
     {"source": "/data/(.*)", "headers": [{"key":"Cache-Control","value":"public, max-age=3600"}]}
+  ],
+  "rewrites": [
+    {"source": "/", "has": [{"type": "host", "value": "^(?:3d-print-farms|3d-print-farms-au)\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/3d-print-farms-au/index.html"},
+    {"source": "/", "has": [{"type": "host", "value": "^(?:air-compressors|air-compressors-au)\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/air-compressors-au/index.html"},
+    {"source": "/", "has": [{"type": "host", "value": "^(?:auto-detailing|auto-detailing-au)\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/auto-detailing-au/index.html"},
+    {"source": "/", "has": [{"type": "host", "value": "^cleanforce\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/cleanforce/index.html"},
+    {"source": "/", "has": [{"type": "host", "value": "^(?:cnc-lasers|cnc-lasers-au)\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/cnc-lasers-au/index.html"},
+    {"source": "/", "has": [{"type": "host", "value": "^(?:concrete-grinders|concrete-grinders-au)\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/concrete-grinders-au/index.html"},
+    {"source": "/", "has": [{"type": "host", "value": "^(?:dust-extractors|dust-extractors-au)\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/dust-extractors-au/index.html"},
+    {"source": "/", "has": [{"type": "host", "value": "^(?:eco-packaging|eco-packaging-au)\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/eco-packaging-au/index.html"},
+    {"source": "/", "has": [{"type": "host", "value": "^(?:forklift-chargers|forklift-chargers-au)\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/forklift-chargers-au/index.html"},
+    {"source": "/", "has": [{"type": "host", "value": "^(?:gate-openers|gate-openers-au)\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/gate-openers-au/index.html"},
+    {"source": "/", "has": [{"type": "host", "value": "^(?:hydraulic-press|hydraulic-press-au)\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/hydraulic-press-au/index.html"},
+    {"source": "/", "has": [{"type": "host", "value": "^(?:hydroponics|hydroponics-au)\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/hydroponics-au/index.html"},
+    {"source": "/", "has": [{"type": "host", "value": "^(?:laser-survey|laser-survey-au)\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/laser-survey-au/index.html"},
+    {"source": "/", "has": [{"type": "host", "value": "^(?:pallet-racking|pallet-racking-au)\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/pallet-racking-au/index.html"},
+    {"source": "/", "has": [{"type": "host", "value": "^(?:pet-automation|pet-automation-au)\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/pet-automation-au/index.html"},
+    {"source": "/", "has": [{"type": "host", "value": "^(?:pneumatic-tools|pneumatic-tools-au)\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/pneumatic-tools-au/index.html"},
+    {"source": "/", "has": [{"type": "host", "value": "^(?:pos-hardware|pos-hardware-au)\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/pos-hardware-au/index.html"},
+    {"source": "/", "has": [{"type": "host", "value": "^(?:pressure-washers|pressure-washers-au)\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/pressure-washers-au/index.html"},
+    {"source": "/", "has": [{"type": "host", "value": "^(?:process-chillers|process-chillers-au)\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/process-chillers-au/index.html"},
+    {"source": "/", "has": [{"type": "host", "value": "^(?:scaffolding|scaffolding-au)\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/scaffolding-au/index.html"},
+    {"source": "/", "has": [{"type": "host", "value": "^(?:silicone-molds|silicone-molds-au)\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/silicone-molds-au/index.html"},
+    {"source": "/", "has": [{"type": "host", "value": "^(?:standing-desks|standing-desks-au)\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/standing-desks-au/index.html"},
+    {"source": "/", "has": [{"type": "host", "value": "^(?:thermal-cameras|thermal-cameras-au)\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/thermal-cameras-au/index.html"},
+    {"source": "/", "has": [{"type": "host", "value": "^(?:thermal-printers|thermal-printers-au)\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/thermal-printers-au/index.html"},
+    {"source": "/", "has": [{"type": "host", "value": "^(?:tool-cabinets|tool-cabinets-au)\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/tool-cabinets-au/index.html"},
+    {"source": "/", "has": [{"type": "host", "value": "^(?:trailer-parts|trailer-parts-au)\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/trailer-parts-au/index.html"},
+    {"source": "/", "has": [{"type": "host", "value": "^(?:ultrasonic-cleaners|ultrasonic-cleaners-au)\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/ultrasonic-cleaners-au/index.html"},
+    {"source": "/", "has": [{"type": "host", "value": "^(?:utility-carts|utility-carts-au)\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/utility-carts-au/index.html"},
+    {"source": "/", "has": [{"type": "host", "value": "^(?:vacuum-packers|vacuum-packers-au)\\.factorybusinessautomation\\.com$"}], "destination": "/divisions/vacuum-packers-au/index.html"}
   ]
 }
