@@ -99,6 +99,8 @@ article,.body{display:flex;flex-direction:column}
 article:hover{border-color:#396073}
 .photo{display:block;padding:0;width:100%;border:0;position:relative;border-radius:0}
 img{display:block;width:100%;aspect-ratio:1.55;object-fit:contain;background:white}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#101820}
+.pair img{aspect-ratio:1;object-fit:cover}
 .photo small{position:absolute;bottom:7px;right:7px;background:#090e13cf;padding:3px 7px;color:white;font-size:11px;border-radius:4px}
 .body{padding:17px;flex:1}
 .meta{display:flex;justify-content:space-between;gap:6px;color:var(--cyan);font-size:12px;flex-wrap:wrap}

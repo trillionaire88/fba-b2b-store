@@ -23,6 +23,9 @@ const pendingPlate = p => `<div class="plate"><b>Photography pending</b><strong>
 const photo = (p,i=0) => {
   const g=p.gallery||galleryOf(p);
   if(!g.length) return pendingPlate(p);
+  if(g.length>1){
+    return `<span class="pair">${g.slice(0,2).map((x,k)=>`<img loading="lazy" src="${esc(x.src)}" alt="${title(p)} — ${esc(caption(g,k))}">`).join('')}</span>${p.photocap?`<small>${esc(p.photocap)}</small>`:''}`;
+  }
   return `<img loading="lazy" src="${esc(g[i].src)}" alt="${title(p)} — ${esc(caption(g,i))}">${p.photocap?`<small>${esc(p.photocap)}</small>`:''}`;
 };
 const specs = list => '<ul>'+list.map(s=>`<li>${esc(s)}</li>`).join('')+'</ul>';
@@ -38,7 +41,7 @@ const total = list => [...list].reduce((sum,[sku,n])=>sum+Math.round(items.get(s
 
 function slider(p){
   const g=p.gallery;
-  if(g.length<2)return '';
+  if(g.length<3)return '';
   return `<button class="slide prev" data-slide="-1" aria-label="Previous photo">‹</button>
     <button class="slide next" data-slide="1" aria-label="Next photo">›</button>
     <span class="count" aria-live="polite">1 / ${g.length}</span>
@@ -95,9 +98,12 @@ let gallery={p:null,i:0};
 function galleryHTML(){
   const {p,i}=gallery, g=p.gallery, multi=g.length>1;
   if(!g.length) return pendingPlate(p);
-  return `<div class="stage"><img src="${esc(g[i].src)}" alt="${title(p)} — ${esc(caption(g,i))}">
+  const pics=multi
+    ? `<div class="pair">${g.slice(0,2).map((x,k)=>`<img src="${esc(x.src)}" alt="${title(p)} — ${esc(caption(g,k))}">`).join('')}</div>`
+    : `<img src="${esc(g[i].src)}" alt="${title(p)} — ${esc(caption(g,i))}">`;
+  return `<div class="stage">${pics}
     ${p.photocap?`<small>${esc(p.photocap)}</small>`:''}
-    ${multi?`<button class="slide prev" data-dslide="-1" aria-label="Previous photo">‹</button><button class="slide next" data-dslide="1" aria-label="Next photo">›</button><span class="count" aria-live="polite">${i+1} / ${g.length}</span>`:''}</div>
+    ${g.length>2?`<button class="slide prev" data-dslide="-1" aria-label="Previous photo">‹</button><button class="slide next" data-dslide="1" aria-label="Next photo">›</button><span class="count" aria-live="polite">${i+1} / ${g.length}</span>`:''}</div>
     ${multi?`<p class="caption">${esc(caption(g,i))}</p><div class="thumbs" role="group" aria-label="Product photos">${g.map((x,k)=>
       `<button class="thumb" data-dthumb="${k}" aria-label="Show photo ${k+1}: ${esc(caption(g,k))}" aria-current="${k===i}"><img src="${esc(x.src)}" alt=""></button>`).join('')}</div>`:''}`;
 }
@@ -181,7 +187,7 @@ function request(list,range=null){
   openDialog('quote');
   preview();
 }
-const prefix='mailto:admin@everyvoicegroup.com?subject='+encodeURIComponent('Factory Business Automation — Trade quote request')+'&body=';
+const prefix='mailto:office@everyvoicegroup.com?subject='+encodeURIComponent('Factory Business Automation — Trade quote request')+'&body=';
 function summary(){
   return ['Please provide a formal trade quote for the following request.','',
     ...Array.from(new FormData($('fields')),([k,v])=>k+' — '+v.trim()),'',
@@ -191,7 +197,7 @@ function summary(){
 function preview(){
   const body=encodeURIComponent(summary());
   const large=prefix.length+body.length>1800;
-  $('notice').textContent=large?'Large request. Copy the full summary and paste it into the email draft before sending.':'Opens your email app for review. You can also copy the summary and send it to admin@everyvoicegroup.com.';
+  $('notice').textContent=large?'Large request. Copy the full summary and paste it into the email draft before sending.':'Opens your email app for review. You can also copy the summary and send it to office@everyvoicegroup.com.';
   return prefix+(large?encodeURIComponent('Please provide a formal trade quote.\r\n\r\n[Paste the full quote summary here]'):body);
 }
 $('fields').oninput=()=>{$('manual').hidden=true;preview()};
@@ -392,17 +398,17 @@ init().catch(()=>{$('results').innerHTML='Catalogue unavailable. <a href="./">Re
   f.onsubmit=ev=>{
     ev.preventDefault();
     if(!valid())return;
-    const url='mailto:admin@everyvoicegroup.com?subject='+encodeURIComponent('Trade enquiry — '+f.elements.Company.value.trim())+'&body='+encodeURIComponent(text());
+    const url='mailto:office@everyvoicegroup.com?subject='+encodeURIComponent('Trade enquiry — '+f.elements.Company.value.trim())+'&body='+encodeURIComponent(text());
     location.href=url;
-    say('Opening your email app. If nothing opens, use "Copy Enquiry Details" and email admin@everyvoicegroup.com.',true);
+    say('Opening your email app. If nothing opens, use "Copy Enquiry Details" and email office@everyvoicegroup.com.',true);
   };
   document.getElementById('enq-copy').onclick=async()=>{
     if(!valid())return;
     const v=text();
-    try{await navigator.clipboard.writeText(v);say('Copied. Paste it into an email to admin@everyvoicegroup.com.',true)}
+    try{await navigator.clipboard.writeText(v);say('Copied. Paste it into an email to office@everyvoicegroup.com.',true)}
     catch{
       const t=document.getElementById('enq-manual');t.value=v;t.hidden=false;t.select();
-      say('Select and copy the text below, then email it to admin@everyvoicegroup.com.',true);
+      say('Select and copy the text below, then email it to office@everyvoicegroup.com.',true);
     }
   };
 })();
