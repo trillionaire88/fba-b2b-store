@@ -16005,6 +16005,10 @@
       {
         "src": "img/products/thermal-cameras-au/TS-SPOT-GUN.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-cameras-au/TS-INFRARED-CAMERA-160-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -16033,6 +16037,10 @@
       {
         "src": "img/products/thermal-cameras-au/TS-CAM-256.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-cameras-au/TS-COMPACT-320-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -16061,6 +16069,10 @@
       {
         "src": "img/products/thermal-cameras-au/TS-CAM-384.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-cameras-au/TS-COMPACT-160-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -16089,6 +16101,10 @@
       {
         "src": "img/products/thermal-cameras-au/TS-SPOT-GUN.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-cameras-au/TS-COMPACT-128-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -16117,6 +16133,10 @@
       {
         "src": "img/products/thermal-cameras-au/TS-CAM-256.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-cameras-au/TS-HM-B20S-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -16145,6 +16165,10 @@
       {
         "src": "img/products/thermal-cameras-au/TS-CAM-384.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-cameras-au/TS-CPI-CTHC256-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -16171,6 +16195,10 @@
       {
         "src": "img/products/thermal-cameras-au/TS-SPOT-GUN.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-cameras-au/TS-IR640-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -16197,6 +16225,10 @@
       {
         "src": "img/products/thermal-cameras-au/TS-CAM-256.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-cameras-au/TS-TRAINING-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -16225,6 +16257,10 @@
       {
         "src": "img/products/thermal-printers-au/LS-PRINTER-300.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-PRINTER-300-extra.jpg",
+        "label": "New photo"
       }
     ]
   },
@@ -16252,6 +16288,10 @@
       {
         "src": "img/products/thermal-printers-au/LS-PRINTER-DESK.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-PRINTER-DESK-extra.jpg",
+        "label": "New photo"
       }
     ]
   },
@@ -16279,6 +16319,10 @@
       {
         "src": "img/products/thermal-printers-au/LS-SCANNER-WIRELESS.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-SCANNER-WIRELESS-extra.jpg",
+        "label": "New photo"
       }
     ]
   },
@@ -16306,6 +16350,10 @@
       {
         "src": "img/products/thermal-printers-au/LS-PRINTER-300.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-LABELS-1000-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -16334,6 +16382,10 @@
       {
         "src": "img/products/thermal-printers-au/LS-PRINTER-DESK.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-RIBBON-4-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -16361,6 +16413,10 @@
       {
         "src": "img/products/thermal-printers-au/LS-SCANNER-WIRELESS.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/TSC-DA210-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -16389,6 +16445,10 @@
       {
         "src": "img/products/thermal-printers-au/LS-PRINTER-300.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-2-INCH-DIRECT-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -16417,6 +16477,10 @@
       {
         "src": "img/products/thermal-printers-au/LS-PRINTER-DESK.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/TSC-TE210-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -16445,6 +16509,10 @@
       {
         "src": "img/products/thermal-printers-au/LS-SCANNER-WIRELESS.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-4-INCH-DIRECT-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -16473,6 +16541,10 @@
       {
         "src": "img/products/thermal-printers-au/LS-PRINTER-300.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-4-INCH-THERMAL-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -16500,6 +16572,10 @@
       {
         "src": "img/products/thermal-printers-au/LS-PRINTER-DESK.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/TSC-DA310-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -16528,6 +16604,10 @@
       {
         "src": "img/products/thermal-printers-au/LS-SCANNER-WIRELESS.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/TSC-TE300-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -16555,6 +16635,10 @@
       {
         "src": "img/products/thermal-printers-au/LS-PRINTER-300.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/BRO-TD4420DN-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -16582,6 +16666,10 @@
       {
         "src": "img/products/thermal-printers-au/LS-PRINTER-DESK.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/BRO-TD4520TN-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -16609,6 +16697,10 @@
       {
         "src": "img/products/thermal-printers-au/LS-SCANNER-WIRELESS.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/TSC-MH241T-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -16637,6 +16729,10 @@
       {
         "src": "img/products/thermal-printers-au/LS-PRINTER-300.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/EPS-T82IV-US-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -16664,6 +16760,10 @@
       {
         "src": "img/products/thermal-printers-au/LS-PRINTER-DESK.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/EPS-T82IV-LAN-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -16691,6 +16791,10 @@
       {
         "src": "img/products/thermal-printers-au/LS-SCANNER-WIRELESS.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-USB-THERMAL-RECEIPT-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -16719,6 +16823,10 @@
       {
         "src": "img/products/thermal-printers-au/LS-PRINTER-300.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/EPS-M30III-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -16747,6 +16855,10 @@
       {
         "src": "img/products/thermal-printers-au/LS-PRINTER-DESK.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/EPS-T88VII-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -16775,6 +16887,10 @@
       {
         "src": "img/products/thermal-printers-au/LS-SCANNER-WIRELESS.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-4X6-10PK-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -16802,6 +16918,10 @@
       {
         "src": "img/products/thermal-printers-au/LS-PRINTER-300.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-SOFTWARE-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
