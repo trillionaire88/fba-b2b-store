@@ -187,7 +187,7 @@ function request(list,range=null){
   openDialog('quote');
   preview();
 }
-const prefix='mailto:office@everyvoicegroup.com?subject='+encodeURIComponent('Factory Business Automation — Trade quote request')+'&body=';
+const prefix='mailto:jeremy@everyvoicegroup.com?subject='+encodeURIComponent('Factory Business Automation — Trade quote request')+'&body=';
 function summary(){
   return ['Please provide a formal trade quote for the following request.','',
     ...Array.from(new FormData($('fields')),([k,v])=>k+' — '+v.trim()),'',
@@ -197,7 +197,7 @@ function summary(){
 function preview(){
   const body=encodeURIComponent(summary());
   const large=prefix.length+body.length>1800;
-  $('notice').textContent=large?'Large request. Copy the full summary and paste it into the email draft before sending.':'Opens your email app for review. You can also copy the summary and send it to office@everyvoicegroup.com.';
+  $('notice').textContent=large?'Large request. Copy the full summary and paste it into the email draft before sending.':'Opens your email app for review. You can also copy the summary and send it to jeremy@everyvoicegroup.com.';
   return prefix+(large?encodeURIComponent('Please provide a formal trade quote.\r\n\r\n[Paste the full quote summary here]'):body);
 }
 $('fields').oninput=()=>{$('manual').hidden=true;preview()};
@@ -398,17 +398,17 @@ init().catch(()=>{$('results').innerHTML='Catalogue unavailable. <a href="./">Re
   f.onsubmit=ev=>{
     ev.preventDefault();
     if(!valid())return;
-    const url='mailto:office@everyvoicegroup.com?subject='+encodeURIComponent('Trade enquiry — '+f.elements.Company.value.trim())+'&body='+encodeURIComponent(text());
+    const url='mailto:jeremy@everyvoicegroup.com?subject='+encodeURIComponent('Trade enquiry — '+f.elements.Company.value.trim())+'&body='+encodeURIComponent(text());
     location.href=url;
-    say('Opening your email app. If nothing opens, use "Copy Enquiry Details" and email office@everyvoicegroup.com.',true);
+    say('Opening your email app. If nothing opens, use "Copy Enquiry Details" and email jeremy@everyvoicegroup.com.',true);
   };
   document.getElementById('enq-copy').onclick=async()=>{
     if(!valid())return;
     const v=text();
-    try{await navigator.clipboard.writeText(v);say('Copied. Paste it into an email to office@everyvoicegroup.com.',true)}
+    try{await navigator.clipboard.writeText(v);say('Copied. Paste it into an email to jeremy@everyvoicegroup.com.',true)}
     catch{
       const t=document.getElementById('enq-manual');t.value=v;t.hidden=false;t.select();
-      say('Select and copy the text below, then email it to office@everyvoicegroup.com.',true);
+      say('Select and copy the text below, then email it to jeremy@everyvoicegroup.com.',true);
     }
   };
 })();
