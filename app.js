@@ -263,6 +263,7 @@ const departments = [
 const groups = new Map(departments.flatMap(([id,,slugs]) =>
   slugs.split(' ').map(slug => [slug,id])));
 const groupFor = slug => groups.get(slug) || 'Other';
+const storefront = slug => `https://${slug === 'cleanforce' ? slug : slug.replace(/-au$/, '')}.factorybusinessautomation.com`;
 let department = '', divisions = [];
 
 let industry=null;
@@ -326,7 +327,10 @@ function updateScope(){
     <strong>${industry||active?'Filter by division':'Select a department or industry above to narrow the catalogue'}</strong>`;
   const scopeLabel=industry?'All in this industry':department?'All in this department':`All ${divisions.length} divisions`;
   $('filters').innerHTML=`<button data-slug="" aria-pressed="${!division}">${scopeLabel}</button>`+
-    list.map(c=>`<button data-slug="${esc(c.slug)}" aria-pressed="${division===c.slug}">${esc(c.name)} (${c.count})</button>`).join('');
+    list.map(c=>{
+      const site=storefront(c.slug);
+      return `<div class="division-card"><button data-slug="${esc(c.slug)}" aria-pressed="${division===c.slug}">${esc(c.name)} (${c.count})</button><a class="division-site" href="${site}" target="_blank" rel="noopener">${esc(site.replace(/^https:\/\//,''))}</a></div>`;
+    }).join('');
 }
 
 $('stockist').onclick=()=>request([],industry);
@@ -350,16 +354,16 @@ $('departments-grid').onclick=e=>{
 $('search').oninput=()=>filter();
 $('search').addEventListener('keydown',e=>{if(e.key==='Enter'){$('catalogue').scrollIntoView();e.preventDefault();}});
 $('filters').onclick=e=>{
-  const pill=e.target.closest('[data-slug]');
+  const pill=e.target.closest('button[data-slug]');
   if(!pill)return;
   if(!pill.dataset.slug)return selectScope('');
   division=division===pill.dataset.slug?'':pill.dataset.slug;
-  for(const b of $('filters').children)b.setAttribute('aria-pressed',!!division&&b.dataset.slug===division);
+  for(const b of $('filters').querySelectorAll('button[data-slug]'))b.setAttribute('aria-pressed',!!division&&b.dataset.slug===division);
   filter();
 };
 async function init(){
   const [data,categories]=await Promise.all(['products','categories'].map(async name=>{
-    const r=await fetch('data/'+name+'.json');
+    const r=await fetch('/data/'+name+'.json');
     if(!r.ok)throw Error(name);
     return r.json();
   }));

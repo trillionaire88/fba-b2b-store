@@ -88,9 +88,13 @@ h1{font-size:clamp(36px,4.2vw,65px);letter-spacing:-.048em;line-height:1.06;marg
 #catalogue{padding:clamp(36px,4vw,64px) 0}
 h2{font-size:clamp(21px,2vw,30px);letter-spacing:-.035em;line-height:1.2}
 .link,button[data-close]{border:0;background:none;color:var(--cyan);padding:7px}
-#filters{display:flex;gap:8px;flex-wrap:wrap}
+#filters{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start}
 
-#filters button{border-radius:24px;white-space:normal;font-size:13px}
+#filters>button,#filters button{border-radius:24px;white-space:normal;font-size:13px}
+.division-card{display:flex;flex-direction:column;gap:4px;max-width:320px}
+.division-card button{text-align:left;width:100%}
+.division-site{font-size:11px;line-height:1.3;color:var(--muted);padding:0 8px;overflow-wrap:anywhere}
+.division-site:hover{color:var(--cyan);text-decoration:underline}
 #filters [aria-pressed=true]{background:#093441;color:var(--cyan);border-color:#06b6d4}
 .controls{margin:12px 0 18px;color:var(--muted);font-size:14px}
 #products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
