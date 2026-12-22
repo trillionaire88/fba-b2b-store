@@ -22129,6 +22129,14 @@
       {
         "src": "img/products/thermal-cameras-au/TS-COMPACT-320-side.jpg",
         "label": "Other side"
+      },
+      {
+        "src": "img/products/thermal-cameras-au/TS-COMPACT-320-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/thermal-cameras-au/TS-COMPACT-320-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -22161,6 +22169,18 @@
       {
         "src": "img/products/thermal-cameras-au/TS-COMPACT-160-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/thermal-cameras-au/TS-COMPACT-160-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/thermal-cameras-au/TS-COMPACT-160-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/thermal-cameras-au/TS-COMPACT-160-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -22193,6 +22213,18 @@
       {
         "src": "img/products/thermal-cameras-au/TS-COMPACT-128-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/thermal-cameras-au/TS-COMPACT-128-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/thermal-cameras-au/TS-COMPACT-128-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/thermal-cameras-au/TS-COMPACT-128-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -22225,6 +22257,18 @@
       {
         "src": "img/products/thermal-cameras-au/TS-HM-B20S-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/thermal-cameras-au/TS-HM-B20S-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/thermal-cameras-au/TS-HM-B20S-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/thermal-cameras-au/TS-HM-B20S-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -22257,6 +22301,18 @@
       {
         "src": "img/products/thermal-cameras-au/TS-CPI-CTHC256-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/thermal-cameras-au/TS-CPI-CTHC256-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/thermal-cameras-au/TS-CPI-CTHC256-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/thermal-cameras-au/TS-CPI-CTHC256-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -22287,6 +22343,18 @@
       {
         "src": "img/products/thermal-cameras-au/TS-IR640-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/thermal-cameras-au/TS-IR640-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/thermal-cameras-au/TS-IR640-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/thermal-cameras-au/TS-IR640-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -22317,6 +22385,18 @@
       {
         "src": "img/products/thermal-cameras-au/TS-TRAINING-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/thermal-cameras-au/TS-TRAINING-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/thermal-cameras-au/TS-TRAINING-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/thermal-cameras-au/TS-TRAINING-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -22349,6 +22429,18 @@
       {
         "src": "img/products/thermal-printers-au/LS-PRINTER-300-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-PRINTER-300-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-PRINTER-300-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-PRINTER-300-use.jpg",
+        "label": "In use"
       }
     ]
   },
@@ -22380,6 +22472,18 @@
       {
         "src": "img/products/thermal-printers-au/LS-PRINTER-DESK-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-PRINTER-DESK-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-PRINTER-DESK-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-PRINTER-DESK-use.jpg",
+        "label": "In use"
       }
     ]
   },
@@ -22411,6 +22515,18 @@
       {
         "src": "img/products/thermal-printers-au/LS-SCANNER-WIRELESS-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-SCANNER-WIRELESS-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-SCANNER-WIRELESS-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-SCANNER-WIRELESS-use.jpg",
+        "label": "In use"
       }
     ]
   },
@@ -22442,6 +22558,18 @@
       {
         "src": "img/products/thermal-printers-au/LS-LABELS-1000-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-LABELS-1000-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-LABELS-1000-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-LABELS-1000-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -22474,6 +22602,18 @@
       {
         "src": "img/products/thermal-printers-au/LS-RIBBON-4-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-RIBBON-4-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-RIBBON-4-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-RIBBON-4-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -22505,6 +22645,18 @@
       {
         "src": "img/products/thermal-printers-au/TSC-DA210-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/thermal-printers-au/TSC-DA210-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/TSC-DA210-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/thermal-printers-au/TSC-DA210-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -22537,6 +22689,18 @@
       {
         "src": "img/products/thermal-printers-au/LS-2-INCH-DIRECT-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-2-INCH-DIRECT-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-2-INCH-DIRECT-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-2-INCH-DIRECT-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -22569,6 +22733,18 @@
       {
         "src": "img/products/thermal-printers-au/TSC-TE210-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/thermal-printers-au/TSC-TE210-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/TSC-TE210-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/thermal-printers-au/TSC-TE210-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -22601,6 +22777,18 @@
       {
         "src": "img/products/thermal-printers-au/LS-4-INCH-DIRECT-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-4-INCH-DIRECT-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-4-INCH-DIRECT-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-4-INCH-DIRECT-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -22633,6 +22821,18 @@
       {
         "src": "img/products/thermal-printers-au/LS-4-INCH-THERMAL-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-4-INCH-THERMAL-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-4-INCH-THERMAL-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/thermal-printers-au/LS-4-INCH-THERMAL-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -22664,6 +22864,18 @@
       {
         "src": "img/products/thermal-printers-au/TSC-DA310-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/thermal-printers-au/TSC-DA310-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/TSC-DA310-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/thermal-printers-au/TSC-DA310-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -22696,6 +22908,18 @@
       {
         "src": "img/products/thermal-printers-au/TSC-TE300-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/thermal-printers-au/TSC-TE300-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/TSC-TE300-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/thermal-printers-au/TSC-TE300-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -22727,6 +22951,18 @@
       {
         "src": "img/products/thermal-printers-au/BRO-TD4420DN-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/thermal-printers-au/BRO-TD4420DN-back.jpg",
+        "label": "Rear view"
+      },
+      {
+        "src": "img/products/thermal-printers-au/BRO-TD4420DN-side.jpg",
+        "label": "Other side"
+      },
+      {
+        "src": "img/products/thermal-printers-au/BRO-TD4420DN-use.jpg",
+        "label": "In use"
       }
     ],
     "photocap": "Reference photo"
@@ -22758,6 +22994,10 @@
       {
         "src": "img/products/thermal-printers-au/BRO-TD4520TN-extra.jpg",
         "label": "New photo"
+      },
+      {
+        "src": "img/products/thermal-printers-au/BRO-TD4520TN-side.jpg",
+        "label": "Other side"
       }
     ],
     "photocap": "Reference photo"
