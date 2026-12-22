@@ -23,6 +23,10 @@
       {
         "src": "img/products/3d-print-farms-au/PF-PETG-PRO.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/3d-print-farms-au/PF-PETG-PRO-extra.jpg",
+        "label": "New photo"
       }
     ]
   },
@@ -50,6 +54,10 @@
       {
         "src": "img/products/3d-print-farms-au/PF-PLA-CARBON.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/3d-print-farms-au/PF-PLA-CARBON-extra.jpg",
+        "label": "New photo"
       }
     ]
   },
@@ -77,6 +85,10 @@
       {
         "src": "img/products/3d-print-farms-au/PF-ABS-GLASS.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/3d-print-farms-au/PF-ABS-GLASS-extra.jpg",
+        "label": "New photo"
       }
     ]
   },
@@ -104,6 +116,10 @@
       {
         "src": "img/products/3d-print-farms-au/PF-ABS-GLASS.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/3d-print-farms-au/PF-HOTEND-KIT-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -130,6 +146,10 @@
       {
         "src": "img/products/3d-print-farms-au/PF-PETG-PRO.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/3d-print-farms-au/PF-LARGE-FORMAT-ENCLOSED-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -156,6 +176,10 @@
       {
         "src": "img/products/3d-print-farms-au/PF-PLA-CARBON.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/3d-print-farms-au/PF-LARGE-FORMAT-PRO-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -182,6 +206,10 @@
       {
         "src": "img/products/3d-print-farms-au/PF-ABS-GLASS.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/3d-print-farms-au/PF-MULTI-MATERIAL-PRODUCTION-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -208,6 +236,10 @@
       {
         "src": "img/products/3d-print-farms-au/PF-PETG-PRO.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/3d-print-farms-au/PF-HIGH-SPEED-MULTI-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -234,6 +266,10 @@
       {
         "src": "img/products/3d-print-farms-au/PF-PLA-CARBON.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/3d-print-farms-au/PF-COMPACT-ENCLOSED-PRODUCTION-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -260,6 +296,10 @@
       {
         "src": "img/products/3d-print-farms-au/PF-ABS-GLASS.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/3d-print-farms-au/3D-PRI-001-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
@@ -286,6 +326,10 @@
       {
         "src": "img/products/3d-print-farms-au/PF-PETG-PRO.jpg",
         "label": "Studio view"
+      },
+      {
+        "src": "img/products/3d-print-farms-au/3D-PRI-002-extra.jpg",
+        "label": "New photo"
       }
     ],
     "photocap": "Reference photo"
