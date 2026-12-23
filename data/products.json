@@ -9010,27 +9010,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/hydraulic-press-au/IP-PRESS-20T.jpg",
+    "img": "img/products/hydraulic-press-au/IP-DIE-KIT.jpg",
     "images": [
       {
-        "src": "img/products/hydraulic-press-au/IP-PRESS-20T.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/hydraulic-press-au/IP-DIE-KIT-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/hydraulic-press-au/IP-DIE-KIT-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/hydraulic-press-au/IP-DIE-KIT-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/hydraulic-press-au/IP-DIE-KIT-use.jpg",
-        "label": "In use"
+        "src": "img/products/hydraulic-press-au/IP-DIE-KIT.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -9054,27 +9038,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/hydraulic-press-au/IP-PRESS-50T.jpg",
+    "img": "img/products/hydraulic-press-au/IP-HOSE-SERVICE.jpg",
     "images": [
       {
-        "src": "img/products/hydraulic-press-au/IP-PRESS-50T.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/hydraulic-press-au/IP-HOSE-SERVICE-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/hydraulic-press-au/IP-HOSE-SERVICE-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/hydraulic-press-au/IP-HOSE-SERVICE-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/hydraulic-press-au/IP-HOSE-SERVICE-use.jpg",
-        "label": "In use"
+        "src": "img/products/hydraulic-press-au/IP-HOSE-SERVICE.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
