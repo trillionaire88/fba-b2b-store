@@ -24920,27 +24920,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/vacuum-packers-au/SP-CHAMBER-600.jpg",
+    "img": "img/products/vacuum-packers-au/PV-PREMIER2142.jpg",
     "images": [
       {
-        "src": "img/products/vacuum-packers-au/SP-CHAMBER-600.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/vacuum-packers-au/PV-PREMIER2142-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/vacuum-packers-au/PV-PREMIER2142-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/vacuum-packers-au/PV-PREMIER2142-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/vacuum-packers-au/PV-PREMIER2142-use.jpg",
-        "label": "In use"
+        "src": "img/products/vacuum-packers-au/PV-PREMIER2142.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -25228,27 +25212,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/vacuum-packers-au/SP-ROLL.jpg",
+    "img": "img/products/vacuum-packers-au/SP-CHAMBER-400.jpg",
     "images": [
       {
-        "src": "img/products/vacuum-packers-au/SP-ROLL.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/vacuum-packers-au/SP-CHAMBER-400-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/vacuum-packers-au/SP-CHAMBER-400-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/vacuum-packers-au/SP-CHAMBER-400-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/vacuum-packers-au/SP-CHAMBER-400-use.jpg",
-        "label": "In use"
+        "src": "img/products/vacuum-packers-au/SP-CHAMBER-400.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
