@@ -2210,27 +2210,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/auto-detailing-au/GL-CERAMIC-9H-4L.jpg",
+    "img": "img/products/auto-detailing-au/AUTO-D-007.jpg",
     "images": [
       {
-        "src": "img/products/auto-detailing-au/GL-CERAMIC-9H-4L.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/auto-detailing-au/AUTO-D-007-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/auto-detailing-au/AUTO-D-007-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/auto-detailing-au/AUTO-D-007-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/auto-detailing-au/AUTO-D-007-use.jpg",
-        "label": "In use"
+        "src": "img/products/auto-detailing-au/AUTO-D-007.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -2295,27 +2279,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/auto-detailing-au/GL-POLISHER-DA21.jpg",
+    "img": "img/products/auto-detailing-au/GTECH-5L-CER.jpg",
     "images": [
       {
-        "src": "img/products/auto-detailing-au/GL-POLISHER-DA21.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/auto-detailing-au/GTECH-5L-CER-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/auto-detailing-au/GTECH-5L-CER-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/auto-detailing-au/GTECH-5L-CER-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/auto-detailing-au/GTECH-5L-CER-use.jpg",
-        "label": "In use"
+        "src": "img/products/auto-detailing-au/GTECH-5L-CER.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -2338,27 +2306,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/auto-detailing-au/GL-CERAMIC-9H-4L.jpg",
+    "img": "img/products/auto-detailing-au/PNS-20L-SHINE.jpg",
     "images": [
       {
-        "src": "img/products/auto-detailing-au/GL-CERAMIC-9H-4L.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/auto-detailing-au/PNS-20L-SHINE-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/auto-detailing-au/PNS-20L-SHINE-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/auto-detailing-au/PNS-20L-SHINE-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/auto-detailing-au/PNS-20L-SHINE-use.jpg",
-        "label": "In use"
+        "src": "img/products/auto-detailing-au/PNS-20L-SHINE.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -2424,27 +2376,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/auto-detailing-au/GL-POLISHER-DA21.jpg",
+    "img": "img/products/auto-detailing-au/ALB-10L-CER.jpg",
     "images": [
       {
-        "src": "img/products/auto-detailing-au/GL-POLISHER-DA21.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/auto-detailing-au/ALB-10L-CER-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/auto-detailing-au/ALB-10L-CER-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/auto-detailing-au/ALB-10L-CER-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/auto-detailing-au/ALB-10L-CER-use.jpg",
-        "label": "In use"
+        "src": "img/products/auto-detailing-au/ALB-10L-CER.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -2559,23 +2495,7 @@
     "images": [
       {
         "src": "img/products/cleanforce/CF-ARIES860.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/cleanforce/CF-ARIES860-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/cleanforce/CF-ARIES860-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/cleanforce/CF-ARIES860-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/cleanforce/CF-ARIES860-use.jpg",
-        "label": "In use"
+        "label": "Front studio view"
       }
     ]
   },
@@ -2685,27 +2605,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/cleanforce/CF-T55PRO.jpg",
+    "img": "img/products/cleanforce/CF-TS1900.jpg",
     "images": [
       {
-        "src": "img/products/cleanforce/CF-T55PRO.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/cleanforce/CF-TS1900-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/cleanforce/CF-TS1900-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/cleanforce/CF-TS1900-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/cleanforce/CF-TS1900-use.jpg",
-        "label": "In use"
+        "src": "img/products/cleanforce/CF-TS1900.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -2727,27 +2631,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/cleanforce/CF-ARIES860.jpg",
+    "img": "img/products/cleanforce/CF-MICRO-RIDE-ON.jpg",
     "images": [
       {
-        "src": "img/products/cleanforce/CF-ARIES860.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/cleanforce/CF-MICRO-RIDE-ON-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/cleanforce/CF-MICRO-RIDE-ON-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/cleanforce/CF-MICRO-RIDE-ON-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/cleanforce/CF-MICRO-RIDE-ON-use.jpg",
-        "label": "In use"
+        "src": "img/products/cleanforce/CF-MICRO-RIDE-ON.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
