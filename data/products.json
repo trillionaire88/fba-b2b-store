@@ -19476,27 +19476,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/thermal-cameras-au/TS-SPOT-GUN.jpg",
+    "img": "img/products/thermal-cameras-au/TS-HM-BX20.jpg",
     "images": [
       {
-        "src": "img/products/thermal-cameras-au/TS-SPOT-GUN.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/thermal-cameras-au/TS-HM-BX20-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/thermal-cameras-au/TS-HM-BX20-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/thermal-cameras-au/TS-HM-BX20-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/thermal-cameras-au/TS-HM-BX20-use.jpg",
-        "label": "In use"
+        "src": "img/products/thermal-cameras-au/TS-HM-BX20.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -19520,27 +19504,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/thermal-cameras-au/TS-CAM-256.jpg",
+    "img": "img/products/thermal-cameras-au/TS-HM-FT31.jpg",
     "images": [
       {
-        "src": "img/products/thermal-cameras-au/TS-CAM-256.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/thermal-cameras-au/TS-HM-FT31-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/thermal-cameras-au/TS-HM-FT31-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/thermal-cameras-au/TS-HM-FT31-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/thermal-cameras-au/TS-HM-FT31-use.jpg",
-        "label": "In use"
+        "src": "img/products/thermal-cameras-au/TS-HM-FT31.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -19652,27 +19620,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/thermal-cameras-au/TS-CAM-256.jpg",
+    "img": "img/products/thermal-cameras-au/TS-COMPACT-320.jpg",
     "images": [
       {
-        "src": "img/products/thermal-cameras-au/TS-CAM-256.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/thermal-cameras-au/TS-COMPACT-320-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/thermal-cameras-au/TS-COMPACT-320-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/thermal-cameras-au/TS-COMPACT-320-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/thermal-cameras-au/TS-COMPACT-320-use.jpg",
-        "label": "In use"
+        "src": "img/products/thermal-cameras-au/TS-COMPACT-320.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -19740,27 +19692,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/thermal-cameras-au/TS-SPOT-GUN.jpg",
+    "img": "img/products/thermal-cameras-au/TS-COMPACT-128.jpg",
     "images": [
       {
-        "src": "img/products/thermal-cameras-au/TS-SPOT-GUN.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/thermal-cameras-au/TS-COMPACT-128-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/thermal-cameras-au/TS-COMPACT-128-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/thermal-cameras-au/TS-COMPACT-128-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/thermal-cameras-au/TS-COMPACT-128-use.jpg",
-        "label": "In use"
+        "src": "img/products/thermal-cameras-au/TS-COMPACT-128.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -19870,27 +19806,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/thermal-cameras-au/TS-SPOT-GUN.jpg",
+    "img": "img/products/thermal-cameras-au/TS-IR640.jpg",
     "images": [
       {
-        "src": "img/products/thermal-cameras-au/TS-SPOT-GUN.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/thermal-cameras-au/TS-IR640-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/thermal-cameras-au/TS-IR640-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/thermal-cameras-au/TS-IR640-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/thermal-cameras-au/TS-IR640-use.jpg",
-        "label": "In use"
+        "src": "img/products/thermal-cameras-au/TS-IR640.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -20046,23 +19966,7 @@
     "images": [
       {
         "src": "img/products/thermal-printers-au/LS-SCANNER-WIRELESS.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/thermal-printers-au/LS-SCANNER-WIRELESS-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/thermal-printers-au/LS-SCANNER-WIRELESS-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/thermal-printers-au/LS-SCANNER-WIRELESS-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/thermal-printers-au/LS-SCANNER-WIRELESS-use.jpg",
-        "label": "In use"
+        "label": "Front studio view"
       }
     ]
   },
@@ -20085,27 +19989,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/thermal-printers-au/LS-PRINTER-300.jpg",
+    "img": "img/products/thermal-printers-au/LS-LABELS-1000.jpg",
     "images": [
       {
-        "src": "img/products/thermal-printers-au/LS-PRINTER-300.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/thermal-printers-au/LS-LABELS-1000-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/thermal-printers-au/LS-LABELS-1000-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/thermal-printers-au/LS-LABELS-1000-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/thermal-printers-au/LS-LABELS-1000-use.jpg",
-        "label": "In use"
+        "src": "img/products/thermal-printers-au/LS-LABELS-1000.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -20172,27 +20060,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/thermal-printers-au/LS-SCANNER-WIRELESS.jpg",
+    "img": "img/products/thermal-printers-au/TSC-DA210.jpg",
     "images": [
       {
-        "src": "img/products/thermal-printers-au/LS-SCANNER-WIRELESS.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/thermal-printers-au/TSC-DA210-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/thermal-printers-au/TSC-DA210-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/thermal-printers-au/TSC-DA210-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/thermal-printers-au/TSC-DA210-use.jpg",
-        "label": "In use"
+        "src": "img/products/thermal-printers-au/TSC-DA210.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
