@@ -267,27 +267,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/3d-print-farms-au/PF-PETG-PRO.jpg",
+    "img": "img/products/3d-print-farms-au/PF-HIGH-SPEED-MULTI.jpg",
     "images": [
       {
-        "src": "img/products/3d-print-farms-au/PF-PETG-PRO.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/3d-print-farms-au/PF-HIGH-SPEED-MULTI-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/3d-print-farms-au/PF-HIGH-SPEED-MULTI-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/3d-print-farms-au/PF-HIGH-SPEED-MULTI-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/3d-print-farms-au/PF-HIGH-SPEED-MULTI-use.jpg",
-        "label": "In use"
+        "src": "img/products/3d-print-farms-au/PF-HIGH-SPEED-MULTI.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -436,27 +420,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/3d-print-farms-au/PF-PLA-CARBON.jpg",
+    "img": "img/products/3d-print-farms-au/3D-PRI-003.jpg",
     "images": [
       {
-        "src": "img/products/3d-print-farms-au/PF-PLA-CARBON.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/3d-print-farms-au/3D-PRI-003-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/3d-print-farms-au/3D-PRI-003-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/3d-print-farms-au/3D-PRI-003-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/3d-print-farms-au/3D-PRI-003-use.jpg",
-        "label": "In use"
+        "src": "img/products/3d-print-farms-au/3D-PRI-003.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -478,27 +446,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/3d-print-farms-au/PF-ABS-GLASS.jpg",
+    "img": "img/products/3d-print-farms-au/3D-PRI-004.jpg",
     "images": [
       {
-        "src": "img/products/3d-print-farms-au/PF-ABS-GLASS.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/3d-print-farms-au/3D-PRI-004-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/3d-print-farms-au/3D-PRI-004-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/3d-print-farms-au/3D-PRI-004-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/3d-print-farms-au/3D-PRI-004-use.jpg",
-        "label": "In use"
+        "src": "img/products/3d-print-farms-au/3D-PRI-004.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -651,27 +603,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/3d-print-farms-au/PF-PETG-PRO.jpg",
+    "img": "img/products/3d-print-farms-au/3D-PRI-008.jpg",
     "images": [
       {
-        "src": "img/products/3d-print-farms-au/PF-PETG-PRO.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/3d-print-farms-au/3D-PRI-008-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/3d-print-farms-au/3D-PRI-008-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/3d-print-farms-au/3D-PRI-008-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/3d-print-farms-au/3D-PRI-008-use.jpg",
-        "label": "In use"
+        "src": "img/products/3d-print-farms-au/3D-PRI-008.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -1048,23 +984,7 @@
     "images": [
       {
         "src": "img/products/air-compressors-au/AC-DRYER-REF.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/air-compressors-au/AC-DRYER-REF-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/air-compressors-au/AC-DRYER-REF-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/air-compressors-au/AC-DRYER-REF-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/air-compressors-au/AC-DRYER-REF-use.jpg",
-        "label": "In use"
+        "label": "Front studio view"
       }
     ]
   },
@@ -1175,27 +1095,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/air-compressors-au/AC-PISTON-3HP.jpg",
+    "img": "img/products/air-compressors-au/AC-7K5KW-VSD-ROTARY.jpg",
     "images": [
       {
-        "src": "img/products/air-compressors-au/AC-PISTON-3HP.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/air-compressors-au/AC-7K5KW-VSD-ROTARY-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/air-compressors-au/AC-7K5KW-VSD-ROTARY-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/air-compressors-au/AC-7K5KW-VSD-ROTARY-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/air-compressors-au/AC-7K5KW-VSD-ROTARY-use.jpg",
-        "label": "In use"
+        "src": "img/products/air-compressors-au/AC-7K5KW-VSD-ROTARY.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
