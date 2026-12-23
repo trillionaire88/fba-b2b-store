@@ -16589,27 +16589,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/scaffolding-au/RS-FRAME-SET.jpg",
+    "img": "img/products/scaffolding-au/RS-S20.jpg",
     "images": [
       {
-        "src": "img/products/scaffolding-au/RS-FRAME-SET.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/scaffolding-au/RS-S20-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/scaffolding-au/RS-S20-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/scaffolding-au/RS-S20-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/scaffolding-au/RS-S20-use.jpg",
-        "label": "In use"
+        "src": "img/products/scaffolding-au/RS-S20.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -16675,27 +16659,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/scaffolding-au/RS-EDGE-GUARD.jpg",
+    "img": "img/products/scaffolding-au/RS-S30.jpg",
     "images": [
       {
-        "src": "img/products/scaffolding-au/RS-EDGE-GUARD.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/scaffolding-au/RS-S30-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/scaffolding-au/RS-S30-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/scaffolding-au/RS-S30-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/scaffolding-au/RS-S30-use.jpg",
-        "label": "In use"
+        "src": "img/products/scaffolding-au/RS-S30.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -16761,27 +16729,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/scaffolding-au/RS-TOWER-6M.jpg",
+    "img": "img/products/scaffolding-au/RS-S40.jpg",
     "images": [
       {
-        "src": "img/products/scaffolding-au/RS-TOWER-6M.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/scaffolding-au/RS-S40-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/scaffolding-au/RS-S40-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/scaffolding-au/RS-S40-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/scaffolding-au/RS-S40-use.jpg",
-        "label": "In use"
+        "src": "img/products/scaffolding-au/RS-S40.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -16804,27 +16756,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/scaffolding-au/RS-EDGE-GUARD.jpg",
+    "img": "img/products/scaffolding-au/RS-F40.jpg",
     "images": [
       {
-        "src": "img/products/scaffolding-au/RS-EDGE-GUARD.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/scaffolding-au/RS-F40-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/scaffolding-au/RS-F40-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/scaffolding-au/RS-F40-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/scaffolding-au/RS-F40-use.jpg",
-        "label": "In use"
+        "src": "img/products/scaffolding-au/RS-F40.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -16848,27 +16784,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/scaffolding-au/RS-FRAME-SET.jpg",
+    "img": "img/products/scaffolding-au/RS-S50.jpg",
     "images": [
       {
-        "src": "img/products/scaffolding-au/RS-FRAME-SET.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/scaffolding-au/RS-S50-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/scaffolding-au/RS-S50-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/scaffolding-au/RS-S50-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/scaffolding-au/RS-S50-use.jpg",
-        "label": "In use"
+        "src": "img/products/scaffolding-au/RS-S50.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
