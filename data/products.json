@@ -12653,23 +12653,7 @@
     "images": [
       {
         "src": "img/products/pet-automation-au/PT-FEEDER-6L.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/pet-automation-au/PT-FEEDER-6L-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/pet-automation-au/PT-FEEDER-6L-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/pet-automation-au/PT-FEEDER-6L-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/pet-automation-au/PT-FEEDER-6L-use.jpg",
-        "label": "In use"
+        "label": "Front studio view"
       }
     ]
   },
@@ -12696,23 +12680,7 @@
     "images": [
       {
         "src": "img/products/pet-automation-au/PT-FOUNTAIN-3L.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/pet-automation-au/PT-FOUNTAIN-3L-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/pet-automation-au/PT-FOUNTAIN-3L-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/pet-automation-au/PT-FOUNTAIN-3L-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/pet-automation-au/PT-FOUNTAIN-3L-use.jpg",
-        "label": "In use"
+        "label": "Front studio view"
       }
     ]
   },
@@ -12778,27 +12746,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/pet-automation-au/PT-DOOR-MICROCHIP.jpg",
+    "img": "img/products/pet-automation-au/PT-CAMERA-TREAT.jpg",
     "images": [
       {
-        "src": "img/products/pet-automation-au/PT-DOOR-MICROCHIP.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/pet-automation-au/PT-CAMERA-TREAT-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/pet-automation-au/PT-CAMERA-TREAT-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/pet-automation-au/PT-CAMERA-TREAT-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/pet-automation-au/PT-CAMERA-TREAT-use.jpg",
-        "label": "In use"
+        "src": "img/products/pet-automation-au/PT-CAMERA-TREAT.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -12822,27 +12774,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/pet-automation-au/PT-FEEDER-6L.jpg",
+    "img": "img/products/pet-automation-au/PT-BED-ORTHO.jpg",
     "images": [
       {
-        "src": "img/products/pet-automation-au/PT-FEEDER-6L.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/pet-automation-au/PT-BED-ORTHO-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/pet-automation-au/PT-BED-ORTHO-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/pet-automation-au/PT-BED-ORTHO-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/pet-automation-au/PT-BED-ORTHO-use.jpg",
-        "label": "In use"
+        "src": "img/products/pet-automation-au/PT-BED-ORTHO.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -12998,27 +12934,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/pet-automation-au/PT-FOUNTAIN-3L.jpg",
+    "img": "img/products/pet-automation-au/PT-DURABLE-LIFTING-DOG.jpg",
     "images": [
       {
-        "src": "img/products/pet-automation-au/PT-FOUNTAIN-3L.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/pet-automation-au/PT-DURABLE-LIFTING-DOG-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/pet-automation-au/PT-DURABLE-LIFTING-DOG-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/pet-automation-au/PT-DURABLE-LIFTING-DOG-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/pet-automation-au/PT-DURABLE-LIFTING-DOG-use.jpg",
-        "label": "In use"
+        "src": "img/products/pet-automation-au/PT-DURABLE-LIFTING-DOG.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -13130,27 +13050,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/pet-automation-au/PT-FOUNTAIN-3L.jpg",
+    "img": "img/products/pet-automation-au/PT-HYDRAULIC-GROOMING-TABLE.jpg",
     "images": [
       {
-        "src": "img/products/pet-automation-au/PT-FOUNTAIN-3L.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/pet-automation-au/PT-HYDRAULIC-GROOMING-TABLE-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/pet-automation-au/PT-HYDRAULIC-GROOMING-TABLE-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/pet-automation-au/PT-HYDRAULIC-GROOMING-TABLE-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/pet-automation-au/PT-HYDRAULIC-GROOMING-TABLE-use.jpg",
-        "label": "In use"
+        "src": "img/products/pet-automation-au/PT-HYDRAULIC-GROOMING-TABLE.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -13305,27 +13209,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/pet-automation-au/PT-DOOR-MICROCHIP.jpg",
+    "img": "img/products/pet-automation-au/PT-LITTER-X1.jpg",
     "images": [
       {
-        "src": "img/products/pet-automation-au/PT-DOOR-MICROCHIP.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/pet-automation-au/PT-LITTER-X1-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/pet-automation-au/PT-LITTER-X1-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/pet-automation-au/PT-LITTER-X1-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/pet-automation-au/PT-LITTER-X1-use.jpg",
-        "label": "In use"
+        "src": "img/products/pet-automation-au/PT-LITTER-X1.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
