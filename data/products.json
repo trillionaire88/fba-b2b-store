@@ -14226,23 +14226,7 @@
     "images": [
       {
         "src": "img/products/pos-hardware-au/TD-DRAWER-CASH.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-DRAWER-CASH-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-DRAWER-CASH-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-DRAWER-CASH-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-DRAWER-CASH-use.jpg",
-        "label": "In use"
+        "label": "Front studio view"
       }
     ]
   },
@@ -14269,23 +14253,7 @@
     "images": [
       {
         "src": "img/products/pos-hardware-au/TD-SCANNER-2D.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-SCANNER-2D-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-SCANNER-2D-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-SCANNER-2D-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-SCANNER-2D-use.jpg",
-        "label": "In use"
+        "label": "Front studio view"
       }
     ]
   },
@@ -14352,27 +14320,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/pos-hardware-au/TD-SCANNER-2D.jpg",
+    "img": "img/products/pos-hardware-au/TD-TABLET-STAND.jpg",
     "images": [
       {
-        "src": "img/products/pos-hardware-au/TD-SCANNER-2D.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-TABLET-STAND-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-TABLET-STAND-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-TABLET-STAND-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-TABLET-STAND-use.jpg",
-        "label": "In use"
+        "src": "img/products/pos-hardware-au/TD-TABLET-STAND.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -14396,27 +14348,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/pos-hardware-au/TD-TERMINAL-15.jpg",
+    "img": "img/products/pos-hardware-au/TD-KIOSK-SETUP.jpg",
     "images": [
       {
-        "src": "img/products/pos-hardware-au/TD-TERMINAL-15.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-KIOSK-SETUP-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-KIOSK-SETUP-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-KIOSK-SETUP-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-KIOSK-SETUP-use.jpg",
-        "label": "In use"
+        "src": "img/products/pos-hardware-au/TD-KIOSK-SETUP.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -14440,27 +14376,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/pos-hardware-au/TD-DRAWER-CASH.jpg",
+    "img": "img/products/pos-hardware-au/EL-CA255W.jpg",
     "images": [
       {
-        "src": "img/products/pos-hardware-au/TD-DRAWER-CASH.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/pos-hardware-au/EL-CA255W-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/pos-hardware-au/EL-CA255W-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/pos-hardware-au/EL-CA255W-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/pos-hardware-au/EL-CA255W-use.jpg",
-        "label": "In use"
+        "src": "img/products/pos-hardware-au/EL-CA255W.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -14484,27 +14404,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/pos-hardware-au/TD-SCANNER-2D.jpg",
+    "img": "img/products/pos-hardware-au/IMIN-SWAN2.jpg",
     "images": [
       {
-        "src": "img/products/pos-hardware-au/TD-SCANNER-2D.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/pos-hardware-au/IMIN-SWAN2-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/pos-hardware-au/IMIN-SWAN2-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/pos-hardware-au/IMIN-SWAN2-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/pos-hardware-au/IMIN-SWAN2-use.jpg",
-        "label": "In use"
+        "src": "img/products/pos-hardware-au/IMIN-SWAN2.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -14528,27 +14432,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/pos-hardware-au/TD-TERMINAL-15.jpg",
+    "img": "img/products/pos-hardware-au/TD-15-6-INCH.jpg",
     "images": [
       {
-        "src": "img/products/pos-hardware-au/TD-TERMINAL-15.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-15-6-INCH-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-15-6-INCH-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-15-6-INCH-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-15-6-INCH-use.jpg",
-        "label": "In use"
+        "src": "img/products/pos-hardware-au/TD-15-6-INCH.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -14572,27 +14460,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/pos-hardware-au/TD-DRAWER-CASH.jpg",
+    "img": "img/products/pos-hardware-au/TD-DUAL-DISPLAY-POS.jpg",
     "images": [
       {
-        "src": "img/products/pos-hardware-au/TD-DRAWER-CASH.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-DUAL-DISPLAY-POS-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-DUAL-DISPLAY-POS-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-DUAL-DISPLAY-POS-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-DUAL-DISPLAY-POS-use.jpg",
-        "label": "In use"
+        "src": "img/products/pos-hardware-au/TD-DUAL-DISPLAY-POS.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -14616,27 +14488,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/pos-hardware-au/TD-SCANNER-2D.jpg",
+    "img": "img/products/pos-hardware-au/TD-15-INCH-POS.jpg",
     "images": [
       {
-        "src": "img/products/pos-hardware-au/TD-SCANNER-2D.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-15-INCH-POS-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-15-INCH-POS-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-15-INCH-POS-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-15-INCH-POS-use.jpg",
-        "label": "In use"
+        "src": "img/products/pos-hardware-au/TD-15-INCH-POS.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -14704,27 +14560,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/pos-hardware-au/TD-DRAWER-CASH.jpg",
+    "img": "img/products/pos-hardware-au/EL-PK156.jpg",
     "images": [
       {
-        "src": "img/products/pos-hardware-au/TD-DRAWER-CASH.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/pos-hardware-au/EL-PK156-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/pos-hardware-au/EL-PK156-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/pos-hardware-au/EL-PK156-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/pos-hardware-au/EL-PK156-use.jpg",
-        "label": "In use"
+        "src": "img/products/pos-hardware-au/EL-PK156.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -14748,27 +14588,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/pos-hardware-au/TD-SCANNER-2D.jpg",
+    "img": "img/products/pos-hardware-au/TD-21-5-INCH.jpg",
     "images": [
       {
-        "src": "img/products/pos-hardware-au/TD-SCANNER-2D.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-21-5-INCH-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-21-5-INCH-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-21-5-INCH-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/pos-hardware-au/TD-21-5-INCH-use.jpg",
-        "label": "In use"
+        "src": "img/products/pos-hardware-au/TD-21-5-INCH.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -14836,27 +14660,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/pos-hardware-au/TD-DRAWER-CASH.jpg",
+    "img": "img/products/pos-hardware-au/PF-TK3250.jpg",
     "images": [
       {
-        "src": "img/products/pos-hardware-au/TD-DRAWER-CASH.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/pos-hardware-au/PF-TK3250-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/pos-hardware-au/PF-TK3250-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/pos-hardware-au/PF-TK3250-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/pos-hardware-au/PF-TK3250-use.jpg",
-        "label": "In use"
+        "src": "img/products/pos-hardware-au/PF-TK3250.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -14971,23 +14779,7 @@
     "images": [
       {
         "src": "img/products/pressure-washers-au/BF-HOT-3000.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/pressure-washers-au/BF-HOT-3000-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/pressure-washers-au/BF-HOT-3000-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/pressure-washers-au/BF-HOT-3000-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/pressure-washers-au/BF-HOT-3000-use.jpg",
-        "label": "In use"
+        "label": "Front studio view"
       }
     ]
   },
