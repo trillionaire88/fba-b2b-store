@@ -20132,27 +20132,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/thermal-printers-au/LS-PRINTER-DESK.jpg",
+    "img": "img/products/thermal-printers-au/TSC-TE210.jpg",
     "images": [
       {
-        "src": "img/products/thermal-printers-au/LS-PRINTER-DESK.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/thermal-printers-au/TSC-TE210-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/thermal-printers-au/TSC-TE210-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/thermal-printers-au/TSC-TE210-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/thermal-printers-au/TSC-TE210-use.jpg",
-        "label": "In use"
+        "src": "img/products/thermal-printers-au/TSC-TE210.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -20220,27 +20204,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/thermal-printers-au/LS-PRINTER-300.jpg",
+    "img": "img/products/thermal-printers-au/LS-4-INCH-THERMAL.jpg",
     "images": [
       {
-        "src": "img/products/thermal-printers-au/LS-PRINTER-300.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/thermal-printers-au/LS-4-INCH-THERMAL-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/thermal-printers-au/LS-4-INCH-THERMAL-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/thermal-printers-au/LS-4-INCH-THERMAL-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/thermal-printers-au/LS-4-INCH-THERMAL-use.jpg",
-        "label": "In use"
+        "src": "img/products/thermal-printers-au/LS-4-INCH-THERMAL.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -20480,27 +20448,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/thermal-printers-au/LS-PRINTER-300.jpg",
+    "img": "img/products/thermal-printers-au/EPS-T82IV-US.jpg",
     "images": [
       {
-        "src": "img/products/thermal-printers-au/LS-PRINTER-300.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/thermal-printers-au/EPS-T82IV-US-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/thermal-printers-au/EPS-T82IV-US-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/thermal-printers-au/EPS-T82IV-US-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/thermal-printers-au/EPS-T82IV-US-use.jpg",
-        "label": "In use"
+        "src": "img/products/thermal-printers-au/EPS-T82IV-US.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -20523,27 +20475,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/thermal-printers-au/LS-PRINTER-DESK.jpg",
+    "img": "img/products/thermal-printers-au/EPS-T82IV-LAN.jpg",
     "images": [
       {
-        "src": "img/products/thermal-printers-au/LS-PRINTER-DESK.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/thermal-printers-au/EPS-T82IV-LAN-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/thermal-printers-au/EPS-T82IV-LAN-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/thermal-printers-au/EPS-T82IV-LAN-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/thermal-printers-au/EPS-T82IV-LAN-use.jpg",
-        "label": "In use"
+        "src": "img/products/thermal-printers-au/EPS-T82IV-LAN.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -20566,27 +20502,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/thermal-printers-au/LS-SCANNER-WIRELESS.jpg",
+    "img": "img/products/thermal-printers-au/LS-USB-THERMAL-RECEIPT.jpg",
     "images": [
       {
-        "src": "img/products/thermal-printers-au/LS-SCANNER-WIRELESS.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/thermal-printers-au/LS-USB-THERMAL-RECEIPT-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/thermal-printers-au/LS-USB-THERMAL-RECEIPT-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/thermal-printers-au/LS-USB-THERMAL-RECEIPT-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/thermal-printers-au/LS-USB-THERMAL-RECEIPT-use.jpg",
-        "label": "In use"
+        "src": "img/products/thermal-printers-au/LS-USB-THERMAL-RECEIPT.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -20610,27 +20530,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/thermal-printers-au/LS-PRINTER-300.jpg",
+    "img": "img/products/thermal-printers-au/EPS-M30III.jpg",
     "images": [
       {
-        "src": "img/products/thermal-printers-au/LS-PRINTER-300.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/thermal-printers-au/EPS-M30III-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/thermal-printers-au/EPS-M30III-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/thermal-printers-au/EPS-M30III-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/thermal-printers-au/EPS-M30III-use.jpg",
-        "label": "In use"
+        "src": "img/products/thermal-printers-au/EPS-M30III.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -20914,27 +20818,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/tool-cabinets-au/VB-CABINET-48.jpg",
+    "img": "img/products/tool-cabinets-au/VB-PEGBOARD.jpg",
     "images": [
       {
-        "src": "img/products/tool-cabinets-au/VB-CABINET-48.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/tool-cabinets-au/VB-PEGBOARD-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/tool-cabinets-au/VB-PEGBOARD-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/tool-cabinets-au/VB-PEGBOARD-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/tool-cabinets-au/VB-PEGBOARD-use.jpg",
-        "label": "In use"
+        "src": "img/products/tool-cabinets-au/VB-PEGBOARD.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
