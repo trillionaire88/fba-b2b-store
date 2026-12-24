@@ -49,6 +49,16 @@
 .seo-specs{list-style:none;border-top:1px solid var(--line)}
 .seo-specs li{padding:10px 0;border-bottom:1px solid var(--line)}
 
+/* Product photo galleries and photo count badges */
+.seo-photo-count{display:inline-flex;align-items:center;padding:2px 9px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--muted);font-size:.75rem;font-weight:600;line-height:1.5;letter-spacing:.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.seo-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:18px}
+.seo-gallery figure{margin:0;min-width:0}
+.seo-gallery a{position:relative;display:block;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:var(--cabinet);text-decoration:none;transition:border-color .18s,box-shadow .18s}
+.seo-gallery a:hover{border-color:var(--line-2);box-shadow:0 6px 14px -10px rgb(6 26 20/.55)}
+.seo-gallery a:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-color:var(--reseda)}
+.seo-gallery img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.seo-gallery figcaption{padding:6px 8px 7px;border-top:1px solid var(--line);background:var(--paper);color:var(--muted);font-size:.75rem;line-height:1.3;text-align:center;overflow-wrap:anywhere}
+
 /* Product cards */
 .seo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
 .seo-card{position:relative;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
@@ -101,6 +111,7 @@ footer>.wrap a{padding-block:5px}
   .navlink[href="/#catalogue"]{padding-inline:9px}
 }
 @media(max-width:520px){
+  .seo-gallery{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
   .seo-dir{columns:1}
   .seo-dir li{padding:7px 0;border-bottom:1px solid var(--line)}
   .seo-actions a{flex:1 1 100%}

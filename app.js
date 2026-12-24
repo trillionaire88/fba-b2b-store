@@ -128,13 +128,18 @@ function mendSpecs(p){
 
 /* ---------- 3 Product markup ---------- */
 // The catalogue labels each photo, so captions follow the label and never the photo's position.
-const VIEWS = {'Studio view':'Front view','Front studio view':'Front view','New photo':'Angle view','Rear view':'Rear view','Other side':'Opposite side','In use':'In use'};
+// Every product can carry up to eight views, in this order; the older labels map to the same readable names.
+const DEFAULT_VIEWS = ['Front studio view','Angle & detail view','Commercial application','Side profile view','Rear & ports view','Close-up detail','Overhead layout','Trade-scale deployment'];
+const VIEWS = {
+  'Studio view':'Front view','Front studio view':'Front view','New photo':'Angle view','Rear view':'Rear view','Other side':'Opposite side','In use':'In use',
+  'Angle & detail view':'Angle & detail view','Commercial application':'Commercial application','Side profile view':'Side profile view','Rear & ports view':'Rear & ports view','Close-up detail':'Close-up detail','Overhead layout':'Overhead layout','Trade-scale deployment':'Trade-scale deployment'
+};
 function galleryOf(p){
   const seen=new Set(), out=[];
   const add=(src,label)=>{
     if(typeof src!=='string'||!src.trim()||seen.has(src))return;
     seen.add(src);
-    out.push({src:/^(https?:)?\//.test(src)?src:'/'+src, view:VIEWS[label]||label||'Product view'});
+    out.push({src:/^(https?:)?\//.test(src)?src:'/'+src, view:VIEWS[label]||label||DEFAULT_VIEWS[out.length]||'Product view'});
   };
   for(const im of Array.isArray(p.images)?p.images:[]) typeof im==='string'?add(im):add(im?.src,im?.label);
   if(!out.length)add(p.img,'Studio view');
@@ -172,11 +177,11 @@ const compareButton = p => {
   return `<button type="button" class="link" data-do="compare" aria-pressed="${on}">${icon(on?'check':'compare')}<span>${on?'Comparing':'Compare'}</span></button>`;
 };
 function card(p){
-  const many=p.gallery.length>1;
+  const g=p.gallery, many=g.length>1, dots=g.length<=8;
   return `<article class="card" data-sku="${esc(p.sku)}" data-idx="0">
     <div class="frame"><button type="button" class="photo" data-do="detail" tabindex="-1" aria-hidden="true">${picture(p)}</button>
       ${p.photocap?`<small class="tag">${esc(p.photocap)}</small>`:''}${p.badge?`<small class="tag badge">${esc(p.badge)}</small>`:''}
-      ${many?`<button type="button" class="slide prev" data-do="slide" data-n="-1" aria-label="Previous photo of ${title(p)}">${icon('left')}</button><button type="button" class="slide next" data-do="slide" data-n="1" aria-label="Next photo of ${title(p)}">${icon('right')}</button><span class="shots">1 of ${p.gallery.length}</span>`:''}</div>
+      ${many?`<button type="button" class="slide prev" data-do="slide" data-n="-1" aria-label="Previous photo of ${title(p)}">${icon('left')}</button><button type="button" class="slide next" data-do="slide" data-n="1" aria-label="Next photo of ${title(p)}">${icon('right')}</button><span class="shots photo-count">${g.length} photos</span>${dots?`<div class="dots" role="group" aria-label="Photos of ${title(p)}">${g.map((_,k)=>`<button type="button" class="dot" data-do="dot" data-n="${k}" aria-label="Show photo ${k+1} of ${g.length}" aria-current="${k===0}"></button>`).join('')}</div>`:''}`:''}</div>
     <div class="body">${meta(p)}<h3><button type="button" class="title" data-do="detail">${title(p)}</button></h3>
       ${specs(p.specs.slice(0,3))}${p.specs.length<2?`<p class="blurb">${esc(p.blurb)}</p>`:''}${price(p)}
       <div class="buy" data-buy>${qtyControl()}<button type="button" class="solid" data-do="add">Add to quote cart</button>
@@ -187,7 +192,7 @@ function slideCard(el,to){
   el.dataset.idx=i;
   im.src=p.gallery[i].src;
   im.alt=altFor(p,i);
-  el.querySelector('.shots').textContent=`${i+1} of ${n}`;
+  for(const d of el.querySelectorAll('.dots .dot')) d.setAttribute('aria-current',Number(d.dataset.n)===i);
   announce(`Photo ${i+1} of ${n}: ${p.gallery[i].view}`,{quiet:true});
 }
 
@@ -1046,6 +1051,7 @@ const actions = {
   close:b=>b.closest('dialog').close(),
   detail:b=>openDetail(near(b,'sku'),near(b,'idx')),
   slide:b=>{const c=b.closest('.card'); slideCard(c,Number(c.dataset.idx)+Number(b.dataset.n))},
+  dot:b=>{const c=b.closest('.card'); slideCard(c,Number(b.dataset.n))},
   turn:b=>turnTo(view.i+Number(b.dataset.n),`.slide.${b.dataset.n<0?'prev':'next'}`),
   photo:b=>turnTo(Number(b.dataset.n),`.thumbs [data-n="${b.dataset.n}"]`),
   zoom:openLightbox,
