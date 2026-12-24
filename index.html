@@ -3,111 +3,212 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12332b">
 <title>Factory Business Automation — Industrial Machinery, Automation &amp; Commercial B2B Supply</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<meta name="description" content="Factory Business Automation — industrial machinery, automation and commercial equipment across 29 specialist divisions. Best sellers, live trade catalogue and bulk quote cart. No GST added.">
+<meta name="description" content="Factory Business Automation supplies industrial machinery and commercial equipment across 29 divisions. Trade quotes, volume pricing and ABN Invoices from Every Voice Pty Ltd. No GST added.">
+<link rel="preload" href="https://fonts.gstatic.com/s/archivo/v25/k3kQo8UDI-1M0wlSfdnoLg.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
+<link rel="preload" href="/data/products.json" as="fetch" fetchpriority="low" crossorigin>
 <script defer src="/app.js"></script>
+<noscript><style>.search,#account-button,#basket,#menu-button,#bulk,.bay,#departments,#best-sellers,#order-desk,#industries,.cat-layout,#enquiry-form,[data-do=account],[href="#departments"],[href="#best-sellers"],[href="#quick-order"],[href="#calculator"],[href="#industries"]{display:none!important}.masthead{padding-block:12px}</style></noscript>
 <!-- seo-layer:head -->
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://factorybusinessautomation.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Factory Business Automation">
 <meta property="og:title" content="Factory Business Automation — Industrial Machinery, Automation &amp; Commercial B2B Supply">
-<meta property="og:description" content="Factory Business Automation — industrial machinery, automation and commercial equipment across 29 specialist divisions. Best sellers, live trade catalogue and bulk quote cart. No GST added.">
+<meta property="og:description" content="Factory Business Automation supplies industrial machinery and commercial equipment across 29 divisions. Trade quotes, volume pricing and ABN Invoices from Every Voice Pty Ltd. No GST added.">
 <meta property="og:url" content="https://factorybusinessautomation.com/">
 <meta property="og:locale" content="en_AU">
 <meta property="og:image" content="https://factorybusinessautomation.com/apple-touch-icon.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Factory Business Automation — Industrial Machinery, Automation &amp; Commercial B2B Supply">
-<meta name="twitter:description" content="Factory Business Automation — industrial machinery, automation and commercial equipment across 29 specialist divisions. Best sellers, live trade catalogue and bulk quote cart. No GST added.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://factorybusinessautomation.com/#organization","name":"Factory Business Automation","url":"https://factorybusinessautomation.com/","logo":"https://factorybusinessautomation.com/apple-touch-icon.png","email":"jeremy@everyvoicegroup.com","legalName":"Every Voice Pty Ltd","address":{"@type":"PostalAddress","addressLocality":"Brisbane","addressRegion":"QLD","addressCountry":"AU"},"areaServed":"Worldwide","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"jeremy@everyvoicegroup.com","areaServed":"Worldwide"}},{"@type":"WebSite","@id":"https://factorybusinessautomation.com/#website","url":"https://factorybusinessautomation.com/","name":"Factory Business Automation","publisher":{"@id":"https://factorybusinessautomation.com/#organization"},"inLanguage":"en-AU"},{"@type":"ItemList","@id":"https://factorybusinessautomation.com/#divisions","name":"Factory Business Automation divisions","numberOfItems":29,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://factorybusinessautomation.com/divisions/3d-print-farms-au/","name":"3D Print Farms"},{"@type":"ListItem","position":2,"url":"https://factorybusinessautomation.com/divisions/air-compressors-au/","name":"Air Compressors"},{"@type":"ListItem","position":3,"url":"https://factorybusinessautomation.com/divisions/pet-automation-au/","name":"Automated Pet Care Systems"},{"@type":"ListItem","position":4,"url":"https://factorybusinessautomation.com/divisions/cnc-lasers-au/","name":"CNC & Laser Systems"},{"@type":"ListItem","position":5,"url":"https://factorybusinessautomation.com/divisions/scaffolding-au/","name":"Commercial Aluminium Scaffolding"},{"@type":"ListItem","position":6,"url":"https://factorybusinessautomation.com/divisions/auto-detailing-au/","name":"Commercial Auto Detailing"},{"@type":"ListItem","position":7,"url":"https://factorybusinessautomation.com/divisions/utility-carts-au/","name":"Commercial Electric Utility Carts"},{"@type":"ListItem","position":8,"url":"https://factorybusinessautomation.com/divisions/cleanforce/","name":"Commercial Floor Scrubbers"},{"@type":"ListItem","position":9,"url":"https://factorybusinessautomation.com/divisions/gate-openers-au/","name":"Commercial Gate Automation"},{"@type":"ListItem","position":10,"url":"https://factorybusinessautomation.com/divisions/hydroponics-au/","name":"Commercial Hydroponics"},{"@type":"ListItem","position":11,"url":"https://factorybusinessautomation.com/divisions/thermal-printers-au/","name":"Commercial Label Printers"},{"@type":"ListItem","position":12,"url":"https://factorybusinessautomation.com/divisions/eco-packaging-au/","name":"Commercial Packaging Supply"},{"@type":"ListItem","position":13,"url":"https://factorybusinessautomation.com/divisions/pos-hardware-au/","name":"Commercial POS Hardware"},{"@type":"ListItem","position":14,"url":"https://factorybusinessautomation.com/divisions/pressure-washers-au/","name":"Commercial Pressure Washers"},{"@type":"ListItem","position":15,"url":"https://factorybusinessautomation.com/divisions/vacuum-packers-au/","name":"Commercial Vacuum Packers"},{"@type":"ListItem","position":16,"url":"https://factorybusinessautomation.com/divisions/standing-desks-au/","name":"Commercial Workstations"},{"@type":"ListItem","position":17,"url":"https://factorybusinessautomation.com/divisions/concrete-grinders-au/","name":"Concrete Grinders"},{"@type":"ListItem","position":18,"url":"https://factorybusinessautomation.com/divisions/forklift-chargers-au/","name":"Forklift Chargers"},{"@type":"ListItem","position":19,"url":"https://factorybusinessautomation.com/divisions/hydraulic-press-au/","name":"Hydraulic Presses"},{"@type":"ListItem","position":20,"url":"https://factorybusinessautomation.com/divisions/dust-extractors-au/","name":"Industrial Dust Extractors"},{"@type":"ListItem","position":21,"url":"https://factorybusinessautomation.com/divisions/silicone-molds-au/","name":"Industrial Moulding Supply"},{"@type":"ListItem","position":22,"url":"https://factorybusinessautomation.com/divisions/process-chillers-au/","name":"Industrial Process Chillers"},{"@type":"ListItem","position":23,"url":"https://factorybusinessautomation.com/divisions/thermal-cameras-au/","name":"Industrial Thermal Imaging"},{"@type":"ListItem","position":24,"url":"https://factorybusinessautomation.com/divisions/laser-survey-au/","name":"Laser Survey Equipment"},{"@type":"ListItem","position":25,"url":"https://factorybusinessautomation.com/divisions/pneumatic-tools-au/","name":"Pneumatic Trade Tools"},{"@type":"ListItem","position":26,"url":"https://factorybusinessautomation.com/divisions/trailer-parts-au/","name":"Trailer Axles & Parts"},{"@type":"ListItem","position":27,"url":"https://factorybusinessautomation.com/divisions/ultrasonic-cleaners-au/","name":"Ultrasonic Parts Cleaners"},{"@type":"ListItem","position":28,"url":"https://factorybusinessautomation.com/divisions/pallet-racking-au/","name":"Warehouse Pallet Racking"},{"@type":"ListItem","position":29,"url":"https://factorybusinessautomation.com/divisions/tool-cabinets-au/","name":"Workshop Tool Cabinets"}]}]}</script>
+<meta name="twitter:description" content="Factory Business Automation supplies industrial machinery and commercial equipment across 29 divisions. Trade quotes, volume pricing and ABN Invoices from Every Voice Pty Ltd. No GST added.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://factorybusinessautomation.com/#organization","name":"Factory Business Automation","url":"https://factorybusinessautomation.com/","logo":"https://factorybusinessautomation.com/apple-touch-icon.png","email":"jeremy@everyvoicegroup.com","legalName":"Every Voice Pty Ltd","taxID":"37 696 098 218","address":{"@type":"PostalAddress","addressLocality":"Brisbane","addressRegion":"QLD","addressCountry":"AU"},"areaServed":"Worldwide","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"jeremy@everyvoicegroup.com","areaServed":"Worldwide"}},{"@type":"WebSite","@id":"https://factorybusinessautomation.com/#website","url":"https://factorybusinessautomation.com/","name":"Factory Business Automation","publisher":{"@id":"https://factorybusinessautomation.com/#organization"},"inLanguage":"en-AU"},{"@type":"ItemList","@id":"https://factorybusinessautomation.com/#divisions","name":"Factory Business Automation divisions","numberOfItems":29,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://factorybusinessautomation.com/divisions/3d-print-farms-au/","name":"3D Print Farms"},{"@type":"ListItem","position":2,"url":"https://factorybusinessautomation.com/divisions/air-compressors-au/","name":"Air Compressors"},{"@type":"ListItem","position":3,"url":"https://factorybusinessautomation.com/divisions/pet-automation-au/","name":"Automated Pet Care Systems"},{"@type":"ListItem","position":4,"url":"https://factorybusinessautomation.com/divisions/cnc-lasers-au/","name":"CNC & Laser Systems"},{"@type":"ListItem","position":5,"url":"https://factorybusinessautomation.com/divisions/scaffolding-au/","name":"Commercial Aluminium Scaffolding"},{"@type":"ListItem","position":6,"url":"https://factorybusinessautomation.com/divisions/auto-detailing-au/","name":"Commercial Auto Detailing"},{"@type":"ListItem","position":7,"url":"https://factorybusinessautomation.com/divisions/utility-carts-au/","name":"Commercial Electric Utility Carts"},{"@type":"ListItem","position":8,"url":"https://factorybusinessautomation.com/divisions/cleanforce/","name":"Commercial Floor Scrubbers"},{"@type":"ListItem","position":9,"url":"https://factorybusinessautomation.com/divisions/gate-openers-au/","name":"Commercial Gate Automation"},{"@type":"ListItem","position":10,"url":"https://factorybusinessautomation.com/divisions/hydroponics-au/","name":"Commercial Hydroponics"},{"@type":"ListItem","position":11,"url":"https://factorybusinessautomation.com/divisions/thermal-printers-au/","name":"Commercial Label Printers"},{"@type":"ListItem","position":12,"url":"https://factorybusinessautomation.com/divisions/eco-packaging-au/","name":"Commercial Packaging Supply"},{"@type":"ListItem","position":13,"url":"https://factorybusinessautomation.com/divisions/pos-hardware-au/","name":"Commercial POS Hardware"},{"@type":"ListItem","position":14,"url":"https://factorybusinessautomation.com/divisions/pressure-washers-au/","name":"Commercial Pressure Washers"},{"@type":"ListItem","position":15,"url":"https://factorybusinessautomation.com/divisions/vacuum-packers-au/","name":"Commercial Vacuum Packers"},{"@type":"ListItem","position":16,"url":"https://factorybusinessautomation.com/divisions/standing-desks-au/","name":"Commercial Workstations"},{"@type":"ListItem","position":17,"url":"https://factorybusinessautomation.com/divisions/concrete-grinders-au/","name":"Concrete Grinders"},{"@type":"ListItem","position":18,"url":"https://factorybusinessautomation.com/divisions/forklift-chargers-au/","name":"Forklift Chargers"},{"@type":"ListItem","position":19,"url":"https://factorybusinessautomation.com/divisions/hydraulic-press-au/","name":"Hydraulic Presses"},{"@type":"ListItem","position":20,"url":"https://factorybusinessautomation.com/divisions/dust-extractors-au/","name":"Industrial Dust Extractors"},{"@type":"ListItem","position":21,"url":"https://factorybusinessautomation.com/divisions/silicone-molds-au/","name":"Industrial Moulding Supply"},{"@type":"ListItem","position":22,"url":"https://factorybusinessautomation.com/divisions/process-chillers-au/","name":"Industrial Process Chillers"},{"@type":"ListItem","position":23,"url":"https://factorybusinessautomation.com/divisions/thermal-cameras-au/","name":"Industrial Thermal Imaging"},{"@type":"ListItem","position":24,"url":"https://factorybusinessautomation.com/divisions/laser-survey-au/","name":"Laser Survey Equipment"},{"@type":"ListItem","position":25,"url":"https://factorybusinessautomation.com/divisions/pneumatic-tools-au/","name":"Pneumatic Trade Tools"},{"@type":"ListItem","position":26,"url":"https://factorybusinessautomation.com/divisions/trailer-parts-au/","name":"Trailer Axles & Parts"},{"@type":"ListItem","position":27,"url":"https://factorybusinessautomation.com/divisions/ultrasonic-cleaners-au/","name":"Ultrasonic Parts Cleaners"},{"@type":"ListItem","position":28,"url":"https://factorybusinessautomation.com/divisions/pallet-racking-au/","name":"Warehouse Pallet Racking"},{"@type":"ListItem","position":29,"url":"https://factorybusinessautomation.com/divisions/tool-cabinets-au/","name":"Workshop Tool Cabinets"}]}]}</script>
 <!-- /seo-layer:head -->
 </head>
 <body>
-<header><div class="wrap row">
-<a class="brand" href="/"><svg width="42" height="42" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M2 36V15L14 8v10L26 11v8l5-3V4h6v32z"/><path stroke="#0a0f14" stroke-width="6" d="M8 28h5m4 0h5m4 0h5"/></svg><span>Factory Business Automation<small>Industrial B2B Supply</small></span></a>
-<nav aria-label="Browse catalogue"><a href="#best-sellers">Best Sellers</a><a href="#departments">Departments</a><a href="#industries">Industries</a><a href="#enquiries">Enquiries</a></nav>
-<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" aria-label="Search catalogue" placeholder="Search products, SKUs, divisions or specs…"></label>
-<button id="basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h3l3 13h12l3-10H5"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Trade Quote Cart <b id="count">0</b><small id="estimate" aria-live="polite">Est. AUD 0.00</small></span></button>
-</div></header>
+<a class="skip" href="#catalogue">Skip to catalogue</a>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+<symbol id="i-mark" viewBox="0 0 40 40"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M2 36V15L14 8v10L26 11v8l5-3V4h6v32zM8 25v6h5v-6zm9 0v6h5v-6zm9 0v6h5v-6z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M2 3h3l2.6 12.5h11L21 7H6"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17.5" cy="19.5" r="1.4"/></symbol>
+<symbol id="i-company" viewBox="0 0 24 24"><path d="M4 21V5l8-2v18M12 9h8v12M2 21h20M7 8.5h2M7 12.5h2M7 16.5h2M15 13h2M15 17h2"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="i-compare" viewBox="0 0 24 24"><path d="M3 4h7v16H3zM14 4h7v16h-7zM3 9h7M14 9h7M3 14h7M14 14h7"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5.5 5.5L20 7"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 6h18M6.5 12h11M10 18h4"/></symbol>
+</svg>
+
+<header id="site-header">
+<div class="utility"><div class="wrap">
+<span>Every Voice Pty Ltd, ABN 37 696 098 218</span>
+<span>Prices in Australian dollars. No GST added.</span>
+<span>Supply to Australia and worldwide</span>
+<a href="mailto:jeremy@everyvoicegroup.com">jeremy@everyvoicegroup.com</a>
+</div></div>
+<div class="wrap masthead">
+<a class="brand" href="/"><svg class="mark" aria-hidden="true"><use href="#i-mark"/></svg><span>Factory Business Automation<small>Industrial supply for trade buyers</small></span></a>
+<div class="search" role="search" data-combo><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="search" type="search" enterkeyhint="search" aria-label="Search products or SKUs" placeholder="Search products or SKUs"><button type="button" id="clear-search" hidden aria-label="Clear search"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+<button type="button" id="account-button" class="head-button" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-company"/></svg><span><b>Trade details</b><small id="account-state">Save once, reuse on quotes</small></span></button>
+<button type="button" id="basket" class="head-button" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg><span><b>Quote cart <i id="count">0</i><span class="sr"> items</span></b><small id="estimate">Est. AUD 0.00 excl. shipping</small></span></button>
+<button type="button" id="menu-button" aria-expanded="false" aria-controls="mega"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><span class="wide">Departments</span><span class="narrow">Menu</span><svg class="icon chev" aria-hidden="true"><use href="#i-down"/></svg></button>
+<div id="mega" class="mega" hidden>
+<div class="wrap">
+<div id="mega-cols" class="mega-cols"><p>Loading departments…</p></div>
+<div class="mega-foot"><div id="mega-readout" class="mega-readout" aria-hidden="true"></div><a href="/products/">Open the full product list</a></div>
+<nav class="mega-links" aria-label="Page sections"><a href="#best-sellers">Best sellers</a><a href="#quick-order">Quick order by SKU</a><a href="#calculator">Volume and pallet calculator</a><a href="#how-it-works">How ordering works</a><a href="#industries">Industries</a><a href="#catalogue">Catalogue</a><a href="#enquiries">Enquiries</a><button type="button" data-do="account">Trade account details</button></nav>
+</div>
+</div>
+<nav class="mainnav" aria-label="Main"><a href="#best-sellers">Best sellers</a><a href="#quick-order">Quick order</a><a href="#calculator">Volume calculator</a><a href="#how-it-works">How ordering works</a><a href="#industries">Industries</a><a href="#catalogue">Catalogue</a><a href="#enquiries">Enquiries</a></nav>
+</div>
+</header>
+
 <main>
-<section class="hero"><div class="wrap">
-<svg class="arm" viewBox="0 0 500 340" aria-hidden="true">
-<defs>
-<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#194253"/></pattern>
-<g id="joint"><circle r="39"/><circle r="30" fill="#153b49"/><circle r="23" stroke-dasharray="3 6" stroke-width="4"/><circle r="13"/><circle r="6" fill="#22d3ee"/></g>
-</defs>
-<rect width="500" height="340" fill="url(#grid)"/>
-<g stroke="#06b6d4" fill="none" stroke-dasharray="5 6"><circle cx="290" cy="231" r="207"/><path d="M290 0v340M0 231h500M70 0v340M0 70h500"/></g>
-<g fill="#0b2531" stroke="#68e4fa" stroke-width="1.6" stroke-linejoin="round">
-<path d="M177 316h225M204 316v-15l26-12 17-64h86l17 64 26 12v15zM204 301h172M230 289h120"/>
-<path d="M248 207 362 52l48 41-81 163z"/><path d="m300 185 66-100 18 13-51 101z" fill="#116377"/>
-<use href="#joint" transform="translate(290 231) scale(1.32)"/>
-<path d="M386 38H213l-99 46 13 37 100-24 161 6zM350 52H219l-49 23 53-6h127z" fill="#104253"/>
-<path d="M245 38V24h77v14m-63-14v14m49-14v14M231 97v13h104V99"/>
-<use href="#joint" transform="translate(386 70)"/>
-<use href="#joint" transform="translate(122 103) scale(.67)"/>
-<path d="m100 96-47 37v27h35v-17l33-16zM46 160h48v13H46zM51 173v28l14 12-5-19v-21M89 173v28l-14 12 5-19v-21"/>
-</g></svg>
-<div class="intro"><p>Industrial Machinery, Automation &amp; Commercial B2B Supply</p>
-<h1><span id="hero-products">653</span> Industrial &amp; Commercial Products Across <span id="hero-divisions">29</span> Divisions</h1>
-<p class="hero-lead">Bulk and commercial quoting, volume tier pricing and formal trade quotes &amp; invoices on every product.</p>
-<div class="actions"><a class="primary" href="#best-sellers">View Best Sellers</a><a href="#catalogue" class="ghost">Browse Industrial Catalogue</a><button id="bulk">Request Bulk Trade Quote</button><a class="primary" href="#enquiries">Send Enquiry</a></div></div>
-</div></section>
-<section class="featured" id="best-sellers" aria-labelledby="featured-heading"><div class="wrap">
-<div class="section-head">
-<p class="eyebrow">Popular Industrial Equipment</p>
-<h2 id="featured-heading">Best Sellers</h2>
-<p class="lead">High-demand machinery and commercial equipment across our core divisions. Open any item for the full specification and trade price.</p>
+<section class="hero" aria-labelledby="hero-heading"><div class="wrap hero-grid">
+<div class="intro">
+<h1 id="hero-heading">Industrial machinery and automation on one trade quote</h1>
+<p class="hero-lead"><span id="hero-products">653</span> products across <span id="hero-divisions">29</span> divisions, from pallet racking and air compressors to fibre laser cutters. List what you need and print a quote sheet for approval. We then confirm volume pricing, stock, lead time and freight in writing.</p>
+<div class="actions"><a href="#catalogue" class="button primary">Browse the catalogue</a><a href="#quick-order" class="button">Quick order by SKU</a><button type="button" id="bulk" class="link">Request a bulk trade quote</button></div>
+<dl class="plate">
+<div><dt>Supplier</dt><dd>Every Voice Pty Ltd, Brisbane</dd></div>
+<div><dt>ABN</dt><dd>37 696 098 218</dd></div>
+<div><dt>GST</dt><dd>No GST added</dd></div>
+<div><dt>Bulk orders</dt><dd>Volume pricing confirmed on the quote</dd></div>
+<div><dt>You receive</dt><dd>An ABN Invoice once you accept</dd></div>
+<div><dt>Freight</dt><dd>Excludes shipping — AU sea/air freight quoted per order</dd></div>
+</dl>
 </div>
-<div id="featured-grid" class="product-grid" aria-live="polite"><p class="muted">Loading best sellers…</p></div>
+<div class="bay">
+<svg class="arm" viewBox="0 0 640 560" width="640" height="560" aria-hidden="true" focusable="false">
+<g class="arm-axis"><path d="M252 0v112M0 66h640M556 0v560M474 430h166"/><circle cx="556" cy="430" r="82"/></g>
+<g class="arm-body">
+<path d="M500 560l12-62h88l12 62z"/>
+<path d="M508 86 604 86 622 424 490 424z"/><path class="arm-shade" d="M530 128h50l12 236h-74z"/>
+<circle cx="556" cy="430" r="62"/><circle cx="556" cy="430" r="46" class="arm-shade"/><circle cx="556" cy="430" r="33" class="arm-bolts"/><circle cx="556" cy="430" r="17"/>
+<path d="M560 22H436l-150 16-38 6-8 40 42 10 158 26h120z"/><path class="arm-shade" d="M536 42h-98l-112 14v12l112 22h98z"/>
+<path d="M440 22V8h64v14"/>
+<circle cx="556" cy="72" r="50"/><circle cx="556" cy="72" r="37" class="arm-shade"/><circle cx="556" cy="72" r="26" class="arm-bolts"/><circle cx="556" cy="72" r="13"/>
+<circle cx="252" cy="66" r="30"/><circle cx="252" cy="66" r="20" class="arm-shade"/><circle cx="252" cy="66" r="9"/>
+<path d="M234 94h36v16h-36z"/><path d="M128 110h248v18H128z"/>
+<path d="M146 128h44v36q0 7-7 7h-30q-7 0-7-7zM314 128h44v36q0 7-7 7h-30q-7 0-7-7z"/>
+</g>
+<g class="arm-pin"><circle cx="556" cy="430" r="6"/><circle cx="556" cy="72" r="5"/><circle cx="252" cy="66" r="4"/><path d="M154 151h28M154 158h28M322 151h28M322 158h28"/></g>
+</svg>
+<div id="hero-sheet" class="mini" aria-label="Quote sheet" role="group" tabindex="-1"><div class="mini-wait"></div></div>
+</div>
 </div></section>
+
 <section class="departments" id="departments" aria-labelledby="departments-heading"><div class="wrap">
-<div class="section-head">
-<p class="eyebrow">Industrial Department Hub</p>
-<h2 id="departments-heading">Browse by department</h2>
-<p class="lead">Five executive departments covering 29 specialist divisions. Select a department to filter the catalogue and reveal only its divisions, or search the full catalogue above.</p>
-</div>
-<div id="departments-grid" class="departments-grid" role="group" aria-label="Industrial departments"></div>
+<div class="section-head"><h2 id="departments-heading">Shop by department</h2><p class="lead">Choose a department to see only its divisions in the catalogue. Choose it again to go back to everything.</p></div>
+<div id="departments-grid" class="departments-grid" role="group" aria-label="Departments"></div>
 </div></section>
+
+<section class="featured" id="best-sellers" aria-labelledby="featured-heading"><div class="wrap">
+<div class="section-head with-tools"><div><h2 id="featured-heading">Best sellers</h2><p class="lead">Set a quantity on the card, then add it to the quote cart or send that quantity as its own quote.</p></div>
+<div class="rail-tools"><button type="button" data-do="rail" data-dir="-1" aria-label="Previous best sellers"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button><button type="button" data-do="rail" data-dir="1" aria-label="Next best sellers"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button></div></div>
+<div id="featured-grid" class="rail"><p class="muted">Loading best sellers…</p></div>
+</div></section>
+
+<section class="desk" id="order-desk" aria-labelledby="desk-heading"><div class="wrap">
+<div class="section-head"><h2 id="desk-heading">Order desk</h2><p class="lead">Already know the SKUs? Enter them here. Pricing a bulk order? Work it out by units or pallets first.</p></div>
+<div class="desk-grid">
+<form id="quick-order" class="pad" novalidate aria-labelledby="pad-heading" tabindex="-1">
+<h3 id="pad-heading">Quick order by SKU</h3>
+<p class="hint">Type a SKU or a product name. You can also copy two columns, SKU and quantity, from a spreadsheet and paste them into the first box.</p>
+<table class="pad-table"><thead><tr><th scope="col">SKU</th><th scope="col">Product</th><th scope="col">Quantity</th><th scope="col">Est. total</th><th scope="col"><span class="sr">Remove</span></th></tr></thead><tbody id="pad-rows"></tbody></table>
+<div class="pad-tools"><button type="button" id="pad-add" class="link">Add a line</button><button type="button" id="pad-clear" class="link">Clear the pad</button></div>
+<details class="pad-paste" id="pad-paste"><summary>Paste a list instead</summary>
+<p id="pad-note" class="notice" hidden></p>
+<label>One product per line, SKU then quantity<textarea id="pad-text" rows="5" placeholder="AC-7KW-SCR, 2&#10;RP-SELECTIVE-BAY, 10"></textarea></label>
+<button type="button" id="pad-load">Fill the pad from this list</button></details>
+<div class="pad-foot"><p id="pad-total" role="status"></p><button type="submit" class="solid">Add all to quote cart</button></div>
+</form>
+<form id="calculator" class="calc" novalidate aria-labelledby="calc-heading">
+<h3 id="calc-heading">Volume and pallet calculator</h3>
+<div class="field" data-combo><label for="calc-product">Product</label><input id="calc-product" type="text" placeholder="Type a product name or SKU"></div>
+<div id="calc-picked" class="picked"></div>
+<fieldset class="segments"><legend>Order by</legend><label><input type="radio" name="calc-mode" value="units" checked><span>Units</span></label><label><input type="radio" name="calc-mode" value="pallets"><span>Pallets</span></label></fieldset>
+<div id="calc-units"></div>
+<div id="calc-pallets" class="two" hidden><label>Pallets<input id="calc-pallet-count" type="number" min="1" max="9999" step="1" inputmode="numeric" value="1"></label><label>Units on each pallet<input id="calc-per-pallet" type="number" min="1" max="99999" step="1" inputmode="numeric" value="1"></label></div>
+<label for="calc-target">Your target price each, in AUD (optional)<input id="calc-target" type="text" inputmode="decimal" autocomplete="off" placeholder="We quote against it"></label>
+<div id="calc-out" class="calc-out" role="status"></div>
+<button type="submit" class="solid" id="calc-add">Add to quote cart</button>
+</form>
+</div>
+</div></section>
+
+<section class="how" id="how-it-works" aria-labelledby="how-heading"><div class="wrap">
+<div class="section-head"><h2 id="how-heading">How trade ordering works</h2><p class="lead">You see the full price, freight and lead time in writing before you pay anything.</p></div>
+<ol class="steps">
+<li><h3>Build your list</h3><p>Add products from any of the 29 divisions, or type SKUs into the quick order pad.</p></li>
+<li><h3>Print the quote sheet</h3><p>Give one A4 sheet with every line and estimate to the person who approves the spend.</p></li>
+<li><h3>Send the request</h3><p>Email it from the quote cart with your delivery city and the date you need it.</p></li>
+<li><h3>Get a written quote</h3><p>We confirm price, volume pricing, stock, lead time and freight for your site.</p></li>
+<li><h3>Accept and get invoiced</h3><p>Every Voice Pty Ltd issues your ABN Invoice. No GST is added.</p></li>
+</ol>
+<div class="how-more">
+<div class="ready"><h3>Have these ready for a faster quote</h3><ul><li>Quantities for each product</li><li>Delivery city, and whether the site has a forklift or loading dock</li><li>Power on site: single phase or three phase</li><li>Your purchase order number, if your company uses them</li></ul></div>
+<div class="answers"><h3>Common questions</h3>
+<details><summary>Are the prices on this site final?</summary><p>They are single-unit trade estimates in Australian dollars. Excludes shipping — AU sea/air freight quoted per order. The written quote confirms the price before you accept.</p></details>
+<details><summary>Do you add GST?</summary><p>No. Every Voice Pty Ltd is not registered for GST, so no GST is added. You receive an ABN Invoice, which is not a GST Tax Invoice.</p></details>
+<details><summary>Can one quote cover several divisions?</summary><p>Yes. Put products from any of the 29 divisions in the same quote cart, including mixed pallets and containers.</p></details>
+<details><summary>Do you deliver outside Australia?</summary><p>Yes. We quote delivery across Australia and worldwide from Brisbane. Freight depends on quantity, destination and order size.</p></details>
+</div></div>
+</div></section>
+
 <section id="industries" aria-labelledby="industry-heading"><div class="wrap">
-<h2 id="industry-heading">Shop by buyer industry</h2>
-<p class="lead">15 buyer industries · Stock the full Factory Business Automation range in your business</p>
-<div id="industry-grid" role="group" aria-labelledby="industry-heading"></div>
+<div class="section-head"><h2 id="industry-heading">Shop by the industry you run</h2><p class="lead">Each industry opens the divisions that trade buyers in that line of work usually order together. Quote the whole range, or narrow to one division.</p></div>
+<div id="industry-grid" class="industry-grid" role="group" aria-labelledby="industry-heading"></div>
 </div></section>
-<div class="strip"><div class="wrap row"><span>Bulk &amp; Commercial Quoting</span><span>Volume Tier Pricing</span><span>Australia &amp; Worldwide Freight</span><span>No GST Added</span><span>Formal Trade Quotes &amp; Invoices</span><a href="#enquiries">Send Enquiry</a></div></div>
-<section id="catalogue" class="wrap">
-<div class="row catalogue-head"><div><p class="eyebrow">Trade Catalogue</p><h2>Industrial catalogue</h2></div></div>
-<div class="tier2">
-<div id="nicheBanner" hidden>
-<div><strong id="range-name"></strong><div id="range-count"></div></div>
-<button class="primary" id="stockist">Request Full Niche Stockist Quote</button>
+
+<section id="catalogue" aria-labelledby="catalogue-heading" tabindex="-1"><div class="wrap">
+<div class="section-head"><h2 id="catalogue-heading">Catalogue</h2><p class="lead">Prices are single-unit trade estimates with no GST added. Excludes shipping — AU sea/air freight quoted per order.</p></div>
+<noscript><p class="notice">The interactive catalogue needs JavaScript. You can still open the <a href="/products/">full list of 653 products</a> or email <a href="mailto:jeremy@everyvoicegroup.com">jeremy@everyvoicegroup.com</a>.</p></noscript>
+<div class="cat-layout">
+<aside class="cat-side" aria-label="Filter the catalogue">
+<button type="button" id="filter-toggle" aria-expanded="false" aria-controls="filter-panel"><svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg><span id="filter-label">Filter by division</span><svg class="icon chev" aria-hidden="true"><use href="#i-down"/></svg></button>
+<div id="filter-panel">
+<label class="division-find">Find a division<input id="division-query" type="search" placeholder="For example, laser"></label>
+<p id="division-hint" class="muted" role="status"></p>
+<div id="filters" role="group" aria-label="Departments and divisions"></div>
 </div>
-<div id="scope-note" class="scope-note" aria-live="polite"><span class="eyebrow">All departments</span><strong>Loading divisions…</strong></div>
-<div id="filters" role="group" aria-label="Filter by division"></div>
+</aside>
+<div class="cat-main">
+<div id="scope" class="scope" hidden><div><h3 id="scope-name"></h3><p id="scope-meta"></p><a id="scope-site" target="_blank" rel="noopener" hidden></a></div><button type="button" class="solid" id="scope-quote">Quote this full range</button></div>
+<div class="controls"><p id="results" role="status" tabindex="-1">Loading catalogue…</p><label class="sort">Sort by<select id="sort"><option value="featured">Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="name">Name A-Z</option></select></label></div>
+<div id="active-filters" class="active-filters" hidden></div>
+<div id="products" class="product-grid"></div>
+<div class="actions" id="pages" hidden><button type="button" class="solid" id="more">Load more products</button><button type="button" id="all">Show all</button></div>
 </div>
-<div class="row controls"><span id="results" role="status">Loading catalogue…</span><select id="sort" aria-label="Sort products"><option>Featured</option><option>Price: Low to High</option><option>Price: High to Low</option><option>Name A-Z</option></select></div>
-<div id="products"></div>
-<div class="actions" id="pages" hidden><button class="primary" id="more">Load More Products</button><button id="all">Show All</button></div>
-</section>
+</div>
+</div></section>
+
 <section id="enquiries" class="enquiries" aria-labelledby="enq-heading"><div class="wrap enq-grid">
-<div class="enq-info"><p class="eyebrow">Get in touch</p><h2 id="enq-heading">Trade Enquiries</h2>
-<p class="lead">Tell us what you need and we will respond with pricing, availability and freight.</p>
-<p class="enq-email-label">Email us directly</p>
-<a class="enq-email" href="mailto:jeremy@everyvoicegroup.com">jeremy@everyvoicegroup.com</a>
-<p class="muted">Every Voice Pty Ltd · Brisbane, QLD, Australia</p></div>
-<form id="enquiry-form" novalidate>
+<div class="enq-info"><h2 id="enq-heading">Trade enquiries</h2>
+<p class="lead">Tell us the products, quantities and delivery site. We reply with price, stock, lead time and freight. Excludes shipping — AU sea/air freight quoted per order.</p>
+<ul class="points"><li>Volume pricing when you need more than one</li><li>Freight to an Australian site or a delivery overseas</li><li>An ABN Invoice once you accept the quote</li></ul>
+<p class="invoice-note">Every Voice Pty Ltd (ABN 37 696 098 218) issues ABN Invoices. These are not GST Tax Invoices while the company is not registered for GST. No GST is added.</p>
+<p class="enq-direct">Or email sales directly<a class="enq-email" href="mailto:jeremy@everyvoicegroup.com">jeremy@everyvoicegroup.com</a><span>Every Voice Pty Ltd, Brisbane, QLD, Australia</span></p></div>
+<form id="enquiry-form" class="form" novalidate>
 <label>Name<input name="Name" autocomplete="name" required></label>
 <label>Company<input name="Company" autocomplete="organization" required></label>
-<label>Email<input name="Email" type="email" autocomplete="email" required></label>
-<label>Message / Product Interest<textarea name="Message" rows="4" required placeholder="Products, quantities, delivery location"></textarea></label>
-<p id="enq-status" role="status" aria-live="polite"></p>
-<textarea hidden readonly id="enq-manual" rows="6" aria-label="Enquiry details to copy"></textarea>
-<div class="actions"><button type="submit" class="primary">Send Enquiry</button><button type="button" id="enq-copy">Copy Enquiry Details</button></div>
+<label class="full">Email<input name="Email" type="email" autocomplete="email" required></label>
+<label class="full">Message<textarea name="Message" rows="5" required placeholder="Products, quantities and delivery location"></textarea></label>
+<p id="enq-status" class="full" role="status"></p>
+<textarea class="full" hidden readonly id="enq-manual" rows="6" aria-label="Enquiry details to copy"></textarea>
+<div class="actions full"><button type="submit" class="solid">Send enquiry</button><button type="button" id="enq-copy">Copy enquiry</button></div>
 </form></div></section>
 </main>
 <!-- seo-layer:directory -->
@@ -145,23 +246,63 @@
 </ul></div></nav>
 <style>.seo-directory{padding:30px 0;border-top:1px solid var(--line);font-size:14px}.seo-directory h2{font-size:18px;margin:0 0 8px}.seo-directory .division-intro{color:var(--muted);margin:0 0 16px}.division-cards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px}.division-cards li{margin:0}.division-cards a{display:flex;flex-direction:column;gap:5px;height:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:#f4f8fc;text-decoration:none}.division-cards a:hover{border-color:var(--cyan)}.division-cards strong{font-size:14px;line-height:1.3}.division-cards span{color:var(--cyan);font-size:11px;line-height:1.35;overflow-wrap:anywhere}.division-cards .all-products a{background:#0c282c;border-color:var(--green)}</style>
 <!-- /seo-layer:directory -->
-<footer class="wrap">Factory Business Automation — a registered business name of Every Voice Pty Ltd (ABN 37 696 098 218, ACN 696 098 218) · Brisbane, QLD, Australia · Global &amp; Australian B2B Industrial Supply · <a href="mailto:jeremy@everyvoicegroup.com">jeremy@everyvoicegroup.com</a> · Not registered for GST — no GST added.</footer>
-<dialog id="detail" aria-label="Product details"></dialog>
-<dialog id="drawer" aria-label="Trade Quote Cart"></dialog>
-<dialog id="quote" aria-label="Request a formal quote">
-<div class="row"><h2>Request Formal Quote / Invoice</h2><button data-close aria-label="Close">×</button></div>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="/"><svg class="mark" aria-hidden="true"><use href="#i-mark"/></svg><span>Factory Business Automation</span></a><p>Industrial machinery, automation and commercial supply from Brisbane to Australia and worldwide.</p></div>
+<nav aria-label="Shop"><h2>Shop</h2><a href="/products/">All 653 products</a><a href="#departments">Departments</a><a href="#industries">Industries</a><a href="#best-sellers">Best sellers</a></nav>
+<nav aria-label="Order"><h2>Order</h2><a href="#quick-order">Quick order by SKU</a><a href="#calculator">Volume and pallet calculator</a><a href="#how-it-works">How ordering works</a><button type="button" class="link" data-do="account">Trade account details</button></nav>
+<div><h2>Contact</h2><a href="mailto:jeremy@everyvoicegroup.com">jeremy@everyvoicegroup.com</a><a href="#enquiries">Send an enquiry</a></div>
+</div>
+<p class="legal">Factory Business Automation is a registered business name of Every Voice Pty Ltd (ABN 37 696 098 218, ACN 696 098 218), Brisbane, QLD, Australia. Every Voice Pty Ltd issues ABN Invoices. The company is not registered for GST, so these are not GST Tax Invoices and no GST is added. All product prices: Excludes shipping — AU sea/air freight quoted per order. Supply to Australia and worldwide.</p>
+</div></footer>
+
+<div class="bottom-bar">
+<div id="tray" class="tray" role="group" aria-label="Products to compare" hidden></div>
+<button type="button" id="dock" class="dock" hidden><span><b id="dock-count">0 items</b><small id="dock-est">Est. AUD 0.00 excl. shipping</small></span><span>Review quote cart</span></button>
+</div>
+<div id="toast" class="toast" hidden><span id="toast-text"></span><button type="button" id="toast-action">Review cart</button></div>
+<p id="live" class="sr" role="status"></p>
+
+<dialog id="detail" aria-labelledby="detail-title"></dialog>
+<dialog id="compare" aria-labelledby="compare-title"></dialog>
+<dialog id="drawer" aria-labelledby="drawer-title"></dialog>
+<dialog id="preview" aria-label="Quote sheet preview"></dialog>
+<dialog id="quote" aria-labelledby="quote-title">
+<div class="dlg-head"><h2 id="quote-title">Request an ABN Invoice quote</h2><button type="button" class="x" data-do="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
 <div id="summary"></div>
-<form id="fields">
-<label>Company Name<input name="Company Name" autocomplete="organization" required></label>
-<label>ABN / Tax ID<input name="ABN / Tax ID"></label>
-<label>Contact Name<input name="Contact Name" autocomplete="name" required></label>
+<form id="fields" class="form" novalidate>
+<label>Company name<input name="Company name" autocomplete="organization" required></label>
+<label>Your ABN (optional)<input name="Your ABN" inputmode="numeric" autocomplete="off"></label>
+<label>Contact name<input name="Contact name" autocomplete="name" required></label>
 <label>Email<input name="Email" type="email" autocomplete="email" required></label>
-<label>Phone<input name="Phone" type="tel" autocomplete="tel"></label>
-<label>Delivery City &amp; Country<input name="Delivery City & Country"></label>
-<label>Notes<textarea name="Notes" rows="3" placeholder="Products, quantities, freight needs or invoice request"></textarea></label>
+<label>Phone (optional)<input name="Phone" type="tel" autocomplete="tel"></label>
+<label>Delivery city and country<input name="Delivery city and country" autocomplete="off" placeholder="We need this to quote freight"></label>
+<label>Purchase order (optional)<input name="Purchase order" autocomplete="off"></label>
+<label>Trade account reference (optional)<input name="Trade account reference" autocomplete="off" placeholder="If you already buy from us"></label>
+<label class="full">Needed by (optional)<input name="Needed by" placeholder="A date or a week"></label>
+<label class="full">Notes<textarea name="Notes" rows="3" placeholder="Pallet quantities, site access, or products if the cart is empty"></textarea></label>
+<label class="check full"><input type="checkbox" id="remember"><span>Save my trade details in this browser for next time</span></label>
 </form>
+<p class="invoice-note">Every Voice Pty Ltd (ABN 37 696 098 218) issues an ABN Invoice for this quote. It is not a GST Tax Invoice. No GST is added while the company is not registered for GST. Excludes shipping — AU sea/air freight quoted per order; freight is confirmed before you accept.</p>
 <p id="notice" role="status"></p>
-<textarea hidden readonly id="manual" aria-label="Full quote summary"></textarea>
-<div class="actions"><button id="email" class="primary">Email Quote Request</button><button id="copy">Copy Quote Summary</button></div>
+<textarea hidden readonly id="manual" rows="7" aria-label="Full quote summary"></textarea>
+<div class="actions"><button type="submit" form="fields" id="email" class="primary">Email quote request</button><button type="button" id="quote-print"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print or save as PDF</button><button type="button" id="copy">Copy quote summary</button></div>
 </dialog>
+<dialog id="account" aria-labelledby="account-title">
+<div class="dlg-head"><h2 id="account-title">Trade account details</h2><button type="button" class="x" data-do="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+<p class="lead">Save these once and they fill in every quote, quote sheet and enquiry. They stay in this browser and are only sent to us when you email a quote.</p>
+<form id="account-form" class="form" novalidate>
+<label>Company name<input name="Company name" autocomplete="organization" required></label>
+<label>Your ABN (optional)<input name="Your ABN" inputmode="numeric" autocomplete="off"></label>
+<label>Contact name<input name="Contact name" autocomplete="name" required></label>
+<label>Email<input name="Email" type="email" autocomplete="email" required></label>
+<label>Phone (optional)<input name="Phone" type="tel" autocomplete="tel"></label>
+<label>Delivery city and country<input name="Delivery city and country" autocomplete="off" placeholder="For example, Geelong, Australia"></label>
+<label class="full">Trade account reference (optional)<input name="Trade account reference" autocomplete="off" placeholder="If you already buy from us"></label>
+<p id="account-status" class="full" role="status"></p>
+<div class="actions full"><button type="submit" class="solid">Save trade details</button><button type="button" id="account-forget" class="link" hidden>Remove saved details</button></div>
+</form>
+</dialog>
+<dialog id="lightbox" aria-label="Product photos"></dialog>
+<div id="print-root"></div>
 </body></html>
