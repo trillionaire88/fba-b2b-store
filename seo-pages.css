@@ -42,3 +42,13 @@
 .seo-tags span,.seo-tags a{border:1px solid var(--line);border-radius:999px;padding:3px 10px;text-decoration:none}
 @media (max-width:820px){.seo-product{grid-template-columns:1fr}.seo-dir{columns:2}}
 @media (max-width:520px){.seo-dir{columns:1}}
+/* Static page header (products, divisions, subdomain storefronts) */
+header .bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;padding:14px 0}
+header .bar .brand{flex:0 1 auto;text-decoration:none}
+header .bar .brand span{display:block}
+header .bar .brand small{position:static;display:block;background:none;padding:0;margin:3px 0 0;border-radius:0;font-size:12px;font-weight:500;color:var(--muted)}
+header .nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:14px;font-weight:600}
+header .navlink{display:inline-flex;align-items:center;padding:8px 14px;border-radius:8px;border:1px solid var(--line);text-decoration:none;color:inherit}
+header .navlink:not(.ghost){background:var(--seo-accent);border-color:var(--seo-accent);color:var(--bg)}
+header .navlink:hover{border-color:var(--seo-accent)}
+@media (max-width:620px){header .bar{padding:12px 0}header .nav{width:100%}header .navlink{padding:7px 11px;font-size:13px}}

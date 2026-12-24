@@ -23,7 +23,7 @@ const pendingPlate = p => `<div class="plate"><b>Photography pending</b><strong>
 const photo = (p,i=0) => {
   const g=p.gallery||galleryOf(p);
   if(!g.length) return pendingPlate(p);
-  if(g.length>1){
+  if(g.length===2){
     return `<span class="pair">${g.map((x,k)=>`<img loading="lazy" src="${esc(x.src)}" alt="${title(p)} — ${esc(caption(g,k))}">`).join('')}</span>${p.photocap?`<small>${esc(p.photocap)}</small>`:''}`;
   }
   return `<img loading="lazy" src="${esc(g[i].src)}" alt="${title(p)} — ${esc(caption(g,i))}">${p.photocap?`<small>${esc(p.photocap)}</small>`:''}`;
@@ -98,7 +98,7 @@ let gallery={p:null,i:0};
 function galleryHTML(){
   const {p,i}=gallery, g=p.gallery, multi=g.length>1;
   if(!g.length) return pendingPlate(p);
-  const pics=multi
+  const pics=g.length===2
     ? `<div class="pair">${g.map((x,k)=>`<img src="${esc(x.src)}" alt="${title(p)} — ${esc(caption(g,k))}">`).join('')}</div>`
     : `<img src="${esc(g[i].src)}" alt="${title(p)} — ${esc(caption(g,i))}">`;
   return `<div class="stage">${pics}
