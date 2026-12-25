@@ -3808,23 +3808,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/concrete-grinders-au/XY-CG250-extra.jpg",
+    "img": "img/products/concrete-grinders-au/XY-CG250.jpg",
     "images": [
       {
-        "src": "img/products/concrete-grinders-au/XY-CG250-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/concrete-grinders-au/XY-CG250-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/concrete-grinders-au/XY-CG250-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/concrete-grinders-au/XY-CG250-use.jpg",
-        "label": "In use"
+        "src": "img/products/concrete-grinders-au/XY-CG250.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -4008,23 +3996,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/concrete-grinders-au/SF-250-MM-CONCRETE-2-extra.jpg",
+    "img": "img/products/concrete-grinders-au/SF-250-MM-CONCRETE-2.jpg",
     "images": [
       {
-        "src": "img/products/concrete-grinders-au/SF-250-MM-CONCRETE-2-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/concrete-grinders-au/SF-250-MM-CONCRETE-2-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/concrete-grinders-au/SF-250-MM-CONCRETE-2-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/concrete-grinders-au/SF-250-MM-CONCRETE-2-use.jpg",
-        "label": "In use"
+        "src": "img/products/concrete-grinders-au/SF-250-MM-CONCRETE-2.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
