@@ -3665,23 +3665,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/concrete-grinders-au/SF-VAC-HEPA-extra.jpg",
+    "img": "img/products/concrete-grinders-au/SF-VAC-HEPA.jpg",
     "images": [
       {
-        "src": "img/products/concrete-grinders-au/SF-VAC-HEPA-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/concrete-grinders-au/SF-VAC-HEPA-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/concrete-grinders-au/SF-VAC-HEPA-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/concrete-grinders-au/SF-VAC-HEPA-use.jpg",
-        "label": "In use"
+        "src": "img/products/concrete-grinders-au/SF-VAC-HEPA.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -3933,23 +3921,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/concrete-grinders-au/XY-GX510-extra.jpg",
+    "img": "img/products/concrete-grinders-au/XY-GX510.jpg",
     "images": [
       {
-        "src": "img/products/concrete-grinders-au/XY-GX510-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/concrete-grinders-au/XY-GX510-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/concrete-grinders-au/XY-GX510-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/concrete-grinders-au/XY-GX510-use.jpg",
-        "label": "In use"
+        "src": "img/products/concrete-grinders-au/XY-GX510.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
