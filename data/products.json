@@ -9434,23 +9434,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/hydroponics-au/HYDROP-012-extra.jpg",
+    "img": "img/products/hydroponics-au/HYDROP-012.jpg",
     "images": [
       {
-        "src": "img/products/hydroponics-au/HYDROP-012-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/hydroponics-au/HYDROP-012-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/hydroponics-au/HYDROP-012-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/hydroponics-au/HYDROP-012-use.jpg",
-        "label": "In use"
+        "src": "img/products/hydroponics-au/HYDROP-012.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -9502,23 +9490,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/hydroponics-au/HYDROP-014-extra.jpg",
+    "img": "img/products/hydroponics-au/HYDROP-014.jpg",
     "images": [
       {
-        "src": "img/products/hydroponics-au/HYDROP-014-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/hydroponics-au/HYDROP-014-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/hydroponics-au/HYDROP-014-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/hydroponics-au/HYDROP-014-use.jpg",
-        "label": "In use"
+        "src": "img/products/hydroponics-au/HYDROP-014.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -9787,23 +9763,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/laser-survey-au/SL-PIPE-LASER-extra.jpg",
+    "img": "img/products/laser-survey-au/SL-PIPE-LASER.jpg",
     "images": [
       {
-        "src": "img/products/laser-survey-au/SL-PIPE-LASER-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/laser-survey-au/SL-PIPE-LASER-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/laser-survey-au/SL-PIPE-LASER-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/laser-survey-au/SL-PIPE-LASER-use.jpg",
-        "label": "In use"
+        "src": "img/products/laser-survey-au/SL-PIPE-LASER.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
