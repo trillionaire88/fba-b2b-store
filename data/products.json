@@ -8560,23 +8560,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/hydraulic-press-au/HYDRAU-011-extra.jpg",
+    "img": "img/products/hydraulic-press-au/HYDRAU-011.jpg",
     "images": [
       {
-        "src": "img/products/hydraulic-press-au/HYDRAU-011-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/hydraulic-press-au/HYDRAU-011-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/hydraulic-press-au/HYDRAU-011-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/hydraulic-press-au/HYDRAU-011-use.jpg",
-        "label": "In use"
+        "src": "img/products/hydraulic-press-au/HYDRAU-011.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -8668,23 +8656,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/hydraulic-press-au/HYDRAU-014-extra.jpg",
+    "img": "img/products/hydraulic-press-au/HYDRAU-014.jpg",
     "images": [
       {
-        "src": "img/products/hydraulic-press-au/HYDRAU-014-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/hydraulic-press-au/HYDRAU-014-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/hydraulic-press-au/HYDRAU-014-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/hydraulic-press-au/HYDRAU-014-use.jpg",
-        "label": "In use"
+        "src": "img/products/hydraulic-press-au/HYDRAU-014.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -8843,23 +8819,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/hydraulic-press-au/HP-50T-extra.jpg",
+    "img": "img/products/hydraulic-press-au/HP-50T.jpg",
     "images": [
       {
-        "src": "img/products/hydraulic-press-au/HP-50T-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/hydraulic-press-au/HP-50T-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/hydraulic-press-au/HP-50T-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/hydraulic-press-au/HP-50T-use.jpg",
-        "label": "In use"
+        "src": "img/products/hydraulic-press-au/HP-50T.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -8887,23 +8851,7 @@
     "images": [
       {
         "src": "img/products/hydroponics-au/GG-NFT-4TIER.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/hydroponics-au/GG-NFT-4TIER-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/hydroponics-au/GG-NFT-4TIER-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/hydroponics-au/GG-NFT-4TIER-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/hydroponics-au/GG-NFT-4TIER-use.jpg",
-        "label": "In use"
+        "label": "Front studio view"
       }
     ]
   },
