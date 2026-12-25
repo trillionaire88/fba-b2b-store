@@ -153,23 +153,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/3d-print-farms-au/PF-LARGE-FORMAT-ENCLOSED-extra.jpg",
+    "img": "img/products/3d-print-farms-au/PF-LARGE-FORMAT-ENCLOSED.jpg",
     "images": [
       {
-        "src": "img/products/3d-print-farms-au/PF-LARGE-FORMAT-ENCLOSED-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/3d-print-farms-au/PF-LARGE-FORMAT-ENCLOSED-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/3d-print-farms-au/PF-LARGE-FORMAT-ENCLOSED-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/3d-print-farms-au/PF-LARGE-FORMAT-ENCLOSED-use.jpg",
-        "label": "In use"
+        "src": "img/products/3d-print-farms-au/PF-LARGE-FORMAT-ENCLOSED.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -191,23 +179,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/3d-print-farms-au/PF-LARGE-FORMAT-PRO-extra.jpg",
+    "img": "img/products/3d-print-farms-au/PF-LARGE-FORMAT-PRO.jpg",
     "images": [
       {
-        "src": "img/products/3d-print-farms-au/PF-LARGE-FORMAT-PRO-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/3d-print-farms-au/PF-LARGE-FORMAT-PRO-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/3d-print-farms-au/PF-LARGE-FORMAT-PRO-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/3d-print-farms-au/PF-LARGE-FORMAT-PRO-use.jpg",
-        "label": "In use"
+        "src": "img/products/3d-print-farms-au/PF-LARGE-FORMAT-PRO.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -547,23 +523,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/3d-print-farms-au/3D-PRI-009-extra.jpg",
+    "img": "img/products/3d-print-farms-au/3D-PRI-009.jpg",
     "images": [
       {
-        "src": "img/products/3d-print-farms-au/3D-PRI-009-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/3d-print-farms-au/3D-PRI-009-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/3d-print-farms-au/3D-PRI-009-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/3d-print-farms-au/3D-PRI-009-use.jpg",
-        "label": "In use"
+        "src": "img/products/3d-print-farms-au/3D-PRI-009.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -766,23 +730,7 @@
     "images": [
       {
         "src": "img/products/air-compressors-au/AC-7KW-SCR.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/air-compressors-au/AC-7KW-SCR-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/air-compressors-au/AC-7KW-SCR-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/air-compressors-au/AC-7KW-SCR-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/air-compressors-au/AC-7KW-SCR-use.jpg",
-        "label": "In use"
+        "label": "Front studio view"
       }
     ]
   },
