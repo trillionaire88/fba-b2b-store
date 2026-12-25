@@ -4888,23 +4888,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/dust-extractors-au/CV-RP350YDH-extra.jpg",
+    "img": "img/products/dust-extractors-au/CV-RP350YDH.jpg",
     "images": [
       {
-        "src": "img/products/dust-extractors-au/CV-RP350YDH-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/dust-extractors-au/CV-RP350YDH-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/dust-extractors-au/CV-RP350YDH-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/dust-extractors-au/CV-RP350YDH-use.jpg",
-        "label": "In use"
+        "src": "img/products/dust-extractors-au/CV-RP350YDH.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -5479,23 +5467,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/eco-packaging-au/SW-YSFPL-extra.jpg",
+    "img": "img/products/eco-packaging-au/SW-YSFPL.jpg",
     "images": [
       {
-        "src": "img/products/eco-packaging-au/SW-YSFPL-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/eco-packaging-au/SW-YSFPL-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/eco-packaging-au/SW-YSFPL-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/eco-packaging-au/SW-YSFPL-use.jpg",
-        "label": "In use"
+        "src": "img/products/eco-packaging-au/SW-YSFPL.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
