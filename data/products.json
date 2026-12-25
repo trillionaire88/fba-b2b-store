@@ -7656,23 +7656,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/gate-openers-au/GM-1500KG-extra.jpg",
+    "img": "img/products/gate-openers-au/GM-1500KG.jpg",
     "images": [
       {
-        "src": "img/products/gate-openers-au/GM-1500KG-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/gate-openers-au/GM-1500KG-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/gate-openers-au/GM-1500KG-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/gate-openers-au/GM-1500KG-use.jpg",
-        "label": "In use"
+        "src": "img/products/gate-openers-au/GM-1500KG.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -7744,23 +7732,7 @@
     "images": [
       {
         "src": "img/products/hydraulic-press-au/IP-PRESS-20T.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/hydraulic-press-au/IP-PRESS-20T-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/hydraulic-press-au/IP-PRESS-20T-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/hydraulic-press-au/IP-PRESS-20T-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/hydraulic-press-au/IP-PRESS-20T-use.jpg",
-        "label": "In use"
+        "label": "Front studio view"
       }
     ]
   },
@@ -7948,23 +7920,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/hydraulic-press-au/HYDRAU-001-extra.jpg",
+    "img": "img/products/hydraulic-press-au/HYDRAU-001.jpg",
     "images": [
       {
-        "src": "img/products/hydraulic-press-au/HYDRAU-001-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/hydraulic-press-au/HYDRAU-001-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/hydraulic-press-au/HYDRAU-001-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/hydraulic-press-au/HYDRAU-001-use.jpg",
-        "label": "In use"
+        "src": "img/products/hydraulic-press-au/HYDRAU-001.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
