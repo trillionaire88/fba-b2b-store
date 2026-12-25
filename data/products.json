@@ -3142,23 +3142,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/cnc-lasers-au/CNC-LA-004-extra.jpg",
+    "img": "img/products/cnc-lasers-au/CNC-LA-004.jpg",
     "images": [
       {
-        "src": "img/products/cnc-lasers-au/CNC-LA-004-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/cnc-lasers-au/CNC-LA-004-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/cnc-lasers-au/CNC-LA-004-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/cnc-lasers-au/CNC-LA-004-use.jpg",
-        "label": "In use"
+        "src": "img/products/cnc-lasers-au/CNC-LA-004.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -3182,23 +3170,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/cnc-lasers-au/CNC-LA-005-extra.jpg",
+    "img": "img/products/cnc-lasers-au/CNC-LA-005.jpg",
     "images": [
       {
-        "src": "img/products/cnc-lasers-au/CNC-LA-005-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/cnc-lasers-au/CNC-LA-005-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/cnc-lasers-au/CNC-LA-005-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/cnc-lasers-au/CNC-LA-005-use.jpg",
-        "label": "In use"
+        "src": "img/products/cnc-lasers-au/CNC-LA-005.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -3404,23 +3380,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/cnc-lasers-au/CNC-LA-012-extra.jpg",
+    "img": "img/products/cnc-lasers-au/CNC-LA-012.jpg",
     "images": [
       {
-        "src": "img/products/cnc-lasers-au/CNC-LA-012-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/cnc-lasers-au/CNC-LA-012-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/cnc-lasers-au/CNC-LA-012-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/cnc-lasers-au/CNC-LA-012-use.jpg",
-        "label": "In use"
+        "src": "img/products/cnc-lasers-au/CNC-LA-012.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -3476,23 +3440,7 @@
     "images": [
       {
         "src": "img/products/concrete-grinders-au/SF-750-PLANETARY.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/concrete-grinders-au/SF-750-PLANETARY-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/concrete-grinders-au/SF-750-PLANETARY-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/concrete-grinders-au/SF-750-PLANETARY-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/concrete-grinders-au/SF-750-PLANETARY-use.jpg",
-        "label": "In use"
+        "label": "Front studio view"
       }
     ]
   },
@@ -3629,23 +3577,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/concrete-grinders-au/SF-SEALER-20L-extra.jpg",
+    "img": "img/products/concrete-grinders-au/SF-SEALER-20L.jpg",
     "images": [
       {
-        "src": "img/products/concrete-grinders-au/SF-SEALER-20L-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/concrete-grinders-au/SF-SEALER-20L-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/concrete-grinders-au/SF-SEALER-20L-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/concrete-grinders-au/SF-SEALER-20L-use.jpg",
-        "label": "In use"
+        "src": "img/products/concrete-grinders-au/SF-SEALER-20L.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -3697,23 +3633,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/concrete-grinders-au/HQ-PG280-extra.jpg",
+    "img": "img/products/concrete-grinders-au/HQ-PG280.jpg",
     "images": [
       {
-        "src": "img/products/concrete-grinders-au/HQ-PG280-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/concrete-grinders-au/HQ-PG280-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/concrete-grinders-au/HQ-PG280-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/concrete-grinders-au/HQ-PG280-use.jpg",
-        "label": "In use"
+        "src": "img/products/concrete-grinders-au/HQ-PG280.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
