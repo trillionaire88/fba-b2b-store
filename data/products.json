@@ -15363,23 +15363,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/scaffolding-au/RS-P150-18-extra.jpg",
+    "img": "img/products/scaffolding-au/RS-P150-18.jpg",
     "images": [
       {
-        "src": "img/products/scaffolding-au/RS-P150-18-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/scaffolding-au/RS-P150-18-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/scaffolding-au/RS-P150-18-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/scaffolding-au/RS-P150-18-use.jpg",
-        "label": "In use"
+        "src": "img/products/scaffolding-au/RS-P150-18.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -15768,23 +15756,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/silicone-molds-au/SILICO-001-extra.jpg",
+    "img": "img/products/silicone-molds-au/SILICO-001.jpg",
     "images": [
       {
-        "src": "img/products/silicone-molds-au/SILICO-001-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/silicone-molds-au/SILICO-001-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/silicone-molds-au/SILICO-001-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/silicone-molds-au/SILICO-001-use.jpg",
-        "label": "In use"
+        "src": "img/products/silicone-molds-au/SILICO-001.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
