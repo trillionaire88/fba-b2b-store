@@ -6105,23 +6105,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/forklift-chargers-au/LC-GME-48V-50A-extra.jpg",
+    "img": "img/products/forklift-chargers-au/LC-GME-48V-50A.jpg",
     "images": [
       {
-        "src": "img/products/forklift-chargers-au/LC-GME-48V-50A-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/forklift-chargers-au/LC-GME-48V-50A-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/forklift-chargers-au/LC-GME-48V-50A-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/forklift-chargers-au/LC-GME-48V-50A-use.jpg",
-        "label": "In use"
+        "src": "img/products/forklift-chargers-au/LC-GME-48V-50A.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -6174,23 +6162,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/forklift-chargers-au/LC-GME-3648-80A-extra.jpg",
+    "img": "img/products/forklift-chargers-au/LC-GME-3648-80A.jpg",
     "images": [
       {
-        "src": "img/products/forklift-chargers-au/LC-GME-3648-80A-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/forklift-chargers-au/LC-GME-3648-80A-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/forklift-chargers-au/LC-GME-3648-80A-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/forklift-chargers-au/LC-GME-3648-80A-use.jpg",
-        "label": "In use"
+        "src": "img/products/forklift-chargers-au/LC-GME-3648-80A.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
@@ -6269,23 +6245,11 @@
     "featured": false,
     "photo_status": "replacement_required",
     "photo_note": "Multi-angle photos of this exact model are sent with your quote.",
-    "img": "img/products/forklift-chargers-au/LC-GME-24V-140A-extra.jpg",
+    "img": "img/products/forklift-chargers-au/LC-GME-24V-140A.jpg",
     "images": [
       {
-        "src": "img/products/forklift-chargers-au/LC-GME-24V-140A-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/forklift-chargers-au/LC-GME-24V-140A-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/forklift-chargers-au/LC-GME-24V-140A-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/forklift-chargers-au/LC-GME-24V-140A-use.jpg",
-        "label": "In use"
+        "src": "img/products/forklift-chargers-au/LC-GME-24V-140A.jpg",
+        "label": "Front studio view"
       }
     ],
     "photocap": "Reference photo"
