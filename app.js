@@ -1,77 +1,61 @@
 'use strict';
 /*
-  Factory Business Automation storefront
-
-   1 Helpers              6 Quote cart          11 Photo viewer
-   2 Catalogue data       7 Quote sheet         12 Trade details and forms
-   3 Product markup       8 Quick order pad     13 Menus and page events
-   4 Catalogue filters    9 Calculator          14 Start-up
-   5 Search              10 Comparison
-
-  Buttons say what they do with data-do="name". The matching function is in `actions` (section 13).
+  Factory Business Automation storefront.
+  Settings, catalogue structure, cards, filtering and search, product window, comparison,
+  quote cart, trade account, quick order, quote sheet, start-up.
 */
-
-/* ---------- 1 Helpers ---------- */
 const $ = id => document.getElementById(id);
-const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;').replaceAll('>','&gt;');
-const num = n => n.toLocaleString('en-AU');
-const money = n => 'AUD ' + n.toLocaleString('en-AU',{minimumFractionDigits:2, maximumFractionDigits:2});
-const plural = (n,one,many=one+'s') => `${num(n)} ${n===1?one:many}`;
-const clamp = (n,max) => Math.min(max,Math.max(1,Math.floor(Number(n))||1));
-const qty = n => clamp(n,999999);
-const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
-const media = query => matchMedia(query).matches;
-const glide = () => media('(prefers-reduced-motion: reduce)')?'instant':'smooth';
-// Trips up and down the page. A long product list is only drawn near the screen, so a smooth scroll past it would miss its mark.
-// The page jumps instead, and stays lined up for the few frames it takes to draw the cards near the target.
-const longList = () => $('products').classList.contains('many');
-function travel(el,block='start'){
-  if(!longList()) return el.scrollIntoView({behavior:glide(),block});
-  let frames=8;
-  const settle=()=>{el.scrollIntoView({behavior:'instant',block}); if(--frames) requestAnimationFrame(settle)};
-  settle();
-}
-const later = (fn,ms) => {let t; return (...a)=>{clearTimeout(t); t=setTimeout(()=>fn(...a),ms)}};
-
-const EMAIL = 'jeremy@everyvoicegroup.com';
+const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = cents => 'A$' + (cents / 100).toLocaleString('en-AU', {minimumFractionDigits:2, maximumFractionDigits:2});
+const BRAND = 'Factory Business Automation';
+const SITE = 'factorybusinessautomation.com';
+const SALES = 'jeremy@everyvoicegroup.com';
 const SHIP_NOTE = 'Excludes shipping — AU sea/air freight quoted per order';
-const closeButton = `<button type="button" class="x" data-do="close" aria-label="Close">${icon('close')}</button>`;
+// Every Voice Pty Ltd is not GST-registered, so quotes stay ABN invoices with no GST added.
+const LEGAL = `Invoicing: Every Voice Pty Ltd (ABN 37 696 098 218) issues an ABN invoice. This is not a GST tax invoice. Not registered for GST — no GST added. Prices are estimates in AUD until confirmed on the written quote. ${SHIP_NOTE}. Payment of an approved invoice is through Stripe.`;
 
-// Browsers can block storage (private windows, strict settings), so every read and write is allowed to fail.
-const store = {
-  get(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}},
-  set(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}},
-  drop(key){try{localStorage.removeItem(key)}catch{}}
-};
-const CART_KEY='quote-cart-v1', TARGET_KEY='quote-targets-v1', DETAILS_KEY='trade-details-v1', COMPARE_KEY='compare-v1';
+const CART_KEY = 'quote-cart-v1';
+const COMPARE_KEY = 'compare-v1';
+const ACCOUNT_KEY = 'trade-account-v2';
+const OLD_ACCOUNT_KEY = 'trade-details-v1'; // how the previous version of this site saved the same details
+const VIEW_KEY = 'catalogue-view-v1';
+const COMPARE_MAX = 4;
+const MAIL_LIMIT = 1800; // longer email links are cut short by some mail apps
 
-async function copyText(text){
-  try{await navigator.clipboard.writeText(text);return true}catch{}
-  const box=document.createElement('textarea'), was=document.activeElement;
-  box.value=text; box.className='sr';
-  (document.querySelector('dialog[open]')||document.body).append(box);
-  box.select();
-  let ok=false;
-  try{ok=document.execCommand('copy')}catch{}
-  box.remove();
-  was?.focus({preventScroll:true});
-  return ok;
-}
-
-/* ---------- 2 Catalogue data ---------- */
-const items = new Map(), bySku = new Map(), cart = new Map(), targets = new Map();
-let products=[], divisions=[], matches=[], ready=false;
+let products = [], matches = [], shown = 0, division = '', order = [], timer, toastTimer;
+let active = '', divisions = [], niche = null, ready = false, loadFailed = false;
+let sugIndex = -1, filterKey = '', quoteKind = 'trade', quoteIndustry = null;
+const productGrid = document.querySelector('#catalogue #grid');
+const presets = [1, 5, 10, 25, 50, 100];
+// Approved volume rates as a percentage off list. 0 means "rate confirmed on the written quote".
+// Set these only once a rate is approved: every total on the site, the spreadsheet and the quote sheet follows.
+const VOLUME_RATES = {unit: 0, pallet: 0, c20: 0, c40: 0};
+// Pallets per container are planning figures. Buyers can change them in the calculator.
+const TIERS = [
+  {id: 'unit', name: 'Units', one: 'unit', many: 'Units', load: 0},
+  {id: 'pallet', name: 'Pallet', one: 'pallet', many: 'Pallets', load: 0},
+  {id: 'c20', name: '20 ft container', one: '× 20 ft container', many: '20 ft containers', load: 10},
+  {id: 'c40', name: '40 ft container', one: '× 40 ft container', many: '40 ft containers', load: 20}
+];
+const tierById = id => TIERS.find(t => t.id === id) || TIERS[0];
 
 const departments = [
-  {id:'manufacturing', name:'Manufacturing', photo:'FC-FIBRE-1K5', slugs:'3d-print-farms-au cnc-lasers-au hydraulic-press-au silicone-molds-au process-chillers-au hydroponics-au'},
-  {id:'warehouse', name:'Warehouse & Logistics', photo:'RP-SELECTIVE-BAY', slugs:'pallet-racking-au forklift-chargers-au utility-carts-au scaffolding-au trailer-parts-au thermal-printers-au'},
-  {id:'workshop', name:'Workshop & Tools', photo:'AC-7KW-SCR', slugs:'air-compressors-au pneumatic-tools-au tool-cabinets-au concrete-grinders-au dust-extractors-au ultrasonic-cleaners-au'},
-  {id:'cleaning', name:'Cleaning & Packaging', photo:'CF-T55PRO', slugs:'cleanforce pressure-washers-au auto-detailing-au eco-packaging-au vacuum-packers-au'},
-  {id:'automation', name:'Automation & Technology', photo:'TS-CAM-256', slugs:'gate-openers-au laser-survey-au thermal-cameras-au pos-hardware-au standing-desks-au pet-automation-au'}
-].map(d=>({...d,slugs:d.slugs.split(' ')}));
-const groupFor = slug => departments.find(d=>d.slugs.includes(slug))?.id || 'other';
-const storefront = slug => `https://${slug.replace(/-au$/,'')}.factorybusinessautomation.com`;
-
+  ['manufacturing','Manufacturing','Fibre lasers and CNC, hydraulic presses, 3D print farms, moulding supply, process chillers and hydroponics.',
+    'M3 21V10.5l6 3.5v-3.5l6 3.5V4h4.5v17ZM7.5 17.5h2m3.5 0h2',
+    '3d-print-farms-au cnc-lasers-au hydraulic-press-au silicone-molds-au process-chillers-au hydroponics-au'],
+  ['warehouse','Warehouse & Logistics','Pallet racking, forklift chargers, utility carts, scaffolding, trailer parts and label printers.',
+    'M3 21V8l9-5 9 5v13M7 21V11h10v10M7 16h10M12 11v10',
+    'pallet-racking-au forklift-chargers-au utility-carts-au scaffolding-au trailer-parts-au thermal-printers-au'],
+  ['workshop','Workshop & Tools','Air compressors, pneumatic tools, tool cabinets, concrete grinders, dust extraction and ultrasonic cleaning.',
+    'M20.5 7a5 5 0 0 1-6.8 5.1l-6.9 6.9a2 2 0 0 1-2.8-2.8l6.9-6.9A5 5 0 0 1 17 3.5l-3 3 .7 2.8 2.8.7Z',
+    'air-compressors-au pneumatic-tools-au tool-cabinets-au concrete-grinders-au dust-extractors-au ultrasonic-cleaners-au'],
+  ['cleaning','Cleaning & Packaging','Floor scrubbers, pressure washers, auto detailing, vacuum packers and packaging supply.',
+    'M3 8l9-5 9 5v9l-9 5-9-5ZM3 8l9 5 9-5M12 13v9M7.5 5.5l9 5',
+    'cleanforce pressure-washers-au auto-detailing-au eco-packaging-au vacuum-packers-au'],
+  ['automation','Automation & Technology','Gate automation, laser survey, thermal imaging, POS hardware, sit-stand workstations and pet care systems.',
+    'M7 7h10v10H7ZM10 10h4v4h-4ZM10 7V3m4 4V3m-4 18v-4m4 4v-4M7 10H3m4 4H3m18-4h-4m4 4h-4',
+    'gate-openers-au laser-survey-au thermal-cameras-au pos-hardware-au standing-desks-au pet-automation-au']
+];
 const industries = [
   ['warehouses-3pl','3PL Warehouses & Freight Depots','pallet-racking-au forklift-chargers-au utility-carts-au thermal-printers-au eco-packaging-au cleanforce gate-openers-au tool-cabinets-au'],
   ['metal-cnc-fab','Metal Fabrication & CNC Machine Shops','cnc-lasers-au hydraulic-press-au air-compressors-au pneumatic-tools-au dust-extractors-au process-chillers-au ultrasonic-cleaners-au tool-cabinets-au thermal-cameras-au'],
@@ -88,1278 +72,1642 @@ const industries = [
   ['hydroponics-agritech','Hydroponics, Nurseries & AgTech','hydroponics-au process-chillers-au pressure-washers-au utility-carts-au eco-packaging-au vacuum-packers-au thermal-cameras-au gate-openers-au'],
   ['property-gates-security','Strata, Estates & Fencing Contractors','gate-openers-au pressure-washers-au cleanforce thermal-cameras-au laser-survey-au trailer-parts-au utility-carts-au scaffolding-au'],
   ['pet-care-vets-offices','Pet Care, Vets & Modern Offices','pet-automation-au standing-desks-au pos-hardware-au thermal-printers-au cleanforce ultrasonic-cleaners-au eco-packaging-au gate-openers-au']
-].map(([id,name,slugs])=>({id,name,slugs:slugs.split(' ')}));
-
-const plainName = p => p.name.replace(/^Factory Business Automation — /,'');
-const title = p => esc(plainName(p));
-const keyOf = text => String(text).toUpperCase().replace(/[^A-Z0-9]/g,'');
-const findSku = text => bySku.get(keyOf(text));
-const lineTotal = (p,n) => Math.round(p.price_num*100)*n/100;
-const total = list => [...list].reduce((sum,[sku,n])=>sum+Math.round(items.get(sku).price_num*100)*n,0)/100;
-
-// Some specifications in the data are cut in the middle of a figure or a bracket, so "0.91 kg Trial Unit" arrives as "91 kg Trial Unit".
-// The product name and description still have the full wording, so a cut piece is replaced from there. Everything else is left alone.
-function wholePiece(text,spec){
-  const at=text.toLowerCase().indexOf(spec.toLowerCase());
-  if(at<0) return null;
-  let from=at, to=at+spec.length;
-  const before=text.slice(0,from).match(/[\d.,]*\d[.,]$/), after=text.slice(to).match(/^[.,]\d.*?(?=,\s|;|\s—|\.\s+[A-Z]|\.?$)/);
-  if(before&&/^\d/.test(spec)) from-=before[0].length;
-  if(after&&/\d$/.test(spec)) to+=after[0].length;
-  const piece=text.slice(from,to), open=piece.split('(').length-piece.split(')').length;
-  if(open>0) to=text.indexOf(')',to)+1||to;
-  if(open<0) from=Math.max(0,text.lastIndexOf('(',from));
-  return from===at&&to===at+spec.length?null:{text,from,to};
+].map(([id, name, list]) => ({id, name, slugs: new Set(list.split(' '))}));
+const departmentBySlug = new Map();
+for (const [id,,,, slugs] of departments) {
+  for (const slug of slugs.split(' ')) departmentBySlug.set(slug, id);
 }
-function mendSpecs(p){
-  const out=[];
-  let last=null;
-  for(const spec of p.specs){
-    const piece=wholePiece(plainName(p),spec)||wholePiece(p.blurb,spec);
-    if(!piece){out.push(spec); last=null; continue}
-    // Two halves of the same figure join up again as one line.
-    if(last?.text===piece.text&&piece.from>=last.from&&piece.from<=last.to+1){out.pop(); piece.from=last.from; piece.to=Math.max(piece.to,last.to)}
-    const whole=piece.text.slice(piece.from,piece.to);
-    out.push(whole[0].toUpperCase()+whole.slice(1));
-    last=piece;
+const departmentOf = slug => departmentBySlug.get(slug) || 'Other';
+
+// Browser storage can be blocked or hold anything at all, so every read has a fallback.
+const store = {
+  get(key) { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } },
+  set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } },
+  drop(key) { try { localStorage.removeItem(key); } catch {} }
+};
+const cart = new Map();
+// Pack size a buyer gave us for a product: {per: units per pallet, box: container tier, load: pallets per container}
+const packs = new Map();
+let compare = [], cleared = null;
+const skuIndex = new Map();
+const drafts = new Map();
+let quoteKey = 'trade';
+
+const quantity = n => Math.max(1, Math.min(999999, Math.floor(Number(n)) || 1));
+const lines = () => Array.from(cart, ([p, q]) => ({p, q}));
+const tierOf = (q, pack) => !pack?.per || q < pack.per ? 'unit' : pack.box && q >= pack.per * pack.load ? pack.box : 'pallet';
+const unitCents = (p, q = 1, pack = packs.get(p)) => Math.round(p.cents * (100 - VOLUME_RATES[tierOf(q, pack)]) / 100);
+const lineCents = (p, q, pack = packs.get(p)) => unitCents(p, q, pack) * q;
+const total = rows => money(rows.reduce((sum, {p, q}) => sum + lineCents(p, q), 0)) + (rows.some(({p}) => !p.cents) ? ' + unpriced items' : '');
+const price = (p, q = 1) => p.cents ? money(unitCents(p, q)) : 'On request';
+const lineTotal = (p, q) => p.cents ? money(lineCents(p, q)) : 'On request';
+const plural = (n, one) => `${n.toLocaleString('en-AU')} ${one}${n === 1 ? '' : 's'}`;
+function packText(q, pack) {
+  if (!pack?.per || q < pack.per) return '';
+  const pallets = Math.floor(q / pack.per), rest = q % pack.per;
+  if (pack.box && !rest && pallets % pack.load === 0) {
+    const tier = tierById(pack.box);
+    const boxes = pallets / pack.load;
+    return `${plural(boxes, tier.one)}, ${plural(pack.load, 'pallet')} of ${pack.per}${boxes > 1 ? ' in each' : ''}`;
+  }
+  return `${plural(pallets, 'pallet')} of ${pack.per}${rest ? ` + ${plural(rest, 'unit')}` : ''}`;
+}
+
+/* ---------- Product data ---------- */
+const plainName = name => String(name ?? '').replace(/^Factory Business Automation — /, '');
+// Some specs were cut short when the listing was split up ("5 kW" from "7.5 kW", or a bracket left open).
+// The full wording is still in the name or description, so put the missing piece back.
+function wholePiece(text, spec) {
+  const at = text.toLowerCase().indexOf(spec.toLowerCase());
+  if (at < 0) return null;
+  let from = at, to = at + spec.length;
+  const before = text.slice(0, from).match(/[\d.,]*\d[.,]$/), after = text.slice(to).match(/^[.,]\d.*?(?=,\s|;|\s—|\.\s+[A-Z]|\.?$)/);
+  if (before && /^\d/.test(spec)) from -= before[0].length;
+  if (after && /\d$/.test(spec)) to += after[0].length;
+  const piece = text.slice(from, to), open = piece.split('(').length - piece.split(')').length;
+  if (open > 0) to = text.indexOf(')', to) + 1 || to;
+  if (open < 0) from = Math.max(0, text.lastIndexOf('(', from));
+  return from === at && to === at + spec.length ? null : {text, from, to};
+}
+function mendSpecs(p) {
+  const out = [];
+  let last = null;
+  for (const spec of p.specs) {
+    const piece = wholePiece(p.name, spec) || wholePiece(p.blurb, spec);
+    if (!piece) { out.push(spec); last = null; continue; }
+    if (last?.text === piece.text && piece.from >= last.from && piece.from <= last.to + 1) {
+      out.pop();
+      piece.from = last.from;
+      piece.to = Math.max(piece.to, last.to);
+    }
+    const whole = piece.text.slice(piece.from, piece.to);
+    out.push(whole[0].toUpperCase() + whole.slice(1));
+    last = piece;
   }
   return out;
 }
-
-/* ---------- 3 Product markup ---------- */
-// The catalogue labels each photo, so captions follow the label and never the photo's position.
-// Every product can carry up to eight views, in this order; the older labels map to the same readable names.
-const DEFAULT_VIEWS = ['Front studio view','Angle & detail view','Commercial application','Side profile view','Rear & ports view','Close-up detail','Overhead layout','Trade-scale deployment'];
-const VIEWS = {
-  'Studio view':'Front view','Front studio view':'Front view','New photo':'Angle view','Rear view':'Rear view','Other side':'Opposite side','In use':'In use',
-  'Angle & detail view':'Angle & detail view','Commercial application':'Commercial application','Side profile view':'Side profile view','Rear & ports view':'Rear & ports view','Close-up detail':'Close-up detail','Overhead layout':'Overhead layout','Trade-scale deployment':'Trade-scale deployment'
-};
-function galleryOf(p){
-  const seen=new Set(), out=[];
-  const add=(src,label)=>{
-    if(typeof src!=='string'||!src.trim()||seen.has(src))return;
+const DEFAULT_VIEWS = ['Front studio view', 'Angle & detail view', 'Commercial application', 'Side profile view', 'Rear & ports view', 'Close-up detail', 'Overhead layout', 'Trade-scale deployment'];
+const rootPath = src => /^(?:[a-z]+:)?\/\//i.test(src) || src.startsWith('/') ? src : '/' + src;
+function galleryOf(p) {
+  const out = [], seen = new Set();
+  for (const item of Array.isArray(p.images) ? p.images : []) {
+    const raw = typeof item === 'string' ? item : item && item.src;
+    if (!raw) continue;
+    const src = rootPath(raw);
+    if (seen.has(src)) continue;
     seen.add(src);
-    out.push({src:/^(https?:)?\//.test(src)?src:'/'+src, view:VIEWS[label]||label||DEFAULT_VIEWS[out.length]||'Product view'});
-  };
-  for(const im of Array.isArray(p.images)?p.images:[]) typeof im==='string'?add(im):add(im?.src,im?.label);
-  if(!out.length)add(p.img,'Studio view');
-  return out;
+    out.push({src, label: typeof item === 'string' ? '' : String(item.label || '')});
+  }
+  return out.length ? out.slice(0, 8) : [{src: p.img ? rootPath(p.img) : '/favicon.svg', label: 'Studio view'}];
 }
-const altFor = (p,i) => `${plainName(p)}, ${p.gallery[i].view.toLowerCase()}`;
-const picture = (p,i=0) => p.gallery.length
-  ?`<img src="${esc(p.gallery[i].src)}" alt="${esc(altFor(p,i))}" width="640" height="480" loading="lazy" decoding="async">`
-  :`<span class="no-photo"><b>Photography pending</b>${esc(p.photo_note||'Photos of this exact model are sent with your quote.')}</span>`;
-const thumb = p => p.gallery.length?`<img src="${esc(p.gallery[0].src)}" alt="" width="640" height="480" loading="lazy" decoding="async">`:'<span class="no-thumb"></span>';
-const specs = list => `<ul class="specs">${list.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`;
-const meta = p => `<p class="meta"><code>${esc(p.sku)}</code><span>${esc(p.category)}</span></p>`;
-const price = p => `<div class="price"><p><b>Est. ${money(p.price_num)}</b> each</p><small class="ship-note">${SHIP_NOTE}. No GST added.</small></div>`;
-
-const PRESETS = [1,5,10,25,50];
-const qtyControl = (value=1,{id='',label='Quantity'}={}) => `<div class="qty" data-qty>
-  <div class="presets" role="group" aria-label="Quick quantities">${PRESETS.map(n=>`<button type="button" data-do="preset" data-n="${n}" aria-pressed="${n===value}">${n}</button>`).join('')}</div>
-  <div class="stepper"><button type="button" data-do="step" data-n="-1" aria-label="One fewer"${value<=1?' disabled':''}>−</button><input${id?` id="${id}"`:''} type="number" min="1" max="999999" step="1" inputmode="numeric" value="${value}" aria-label="${label}"><button type="button" data-do="step" data-n="1" aria-label="One more">+</button></div></div>`;
-const addLabel = n => n>1?`Add ${num(n)} to quote cart`:'Add to quote cart';
-function setQty(input,n){
-  input.value=qty(n);
-  for(const type of ['input','change']) input.dispatchEvent(new Event(type,{bubbles:true}));
-}
-// Keeps the quick quantities, the minus button and the add button in step with the number typed.
-function syncQty(box){
-  const n=qty(box.querySelector('input').value);
-  for(const b of box.querySelectorAll('[data-do=preset]')) b.setAttribute('aria-pressed',Number(b.dataset.n)===n);
-  box.querySelector('[data-n="-1"]').disabled=n<=1;
-  const add=box.closest('[data-buy]')?.querySelector('[data-do=add]');
-  if(add) add.textContent=addLabel(n);
-}
-
-const compareButton = p => {
-  const on=picked.includes(p.sku);
-  return `<button type="button" class="link" data-do="compare" aria-pressed="${on}">${icon(on?'check':'compare')}<span>${on?'Comparing':'Compare'}</span></button>`;
+// Captions follow the label on the photo, so a rear view is never called a side view. Position names only fill gaps.
+const viewLabel = (g, i) => {
+  const label = g[i].label;
+  if (!label || label === 'New photo') return DEFAULT_VIEWS[i] || 'Product view';
+  return label === 'Other side' ? 'Opposite side' : label;
 };
-function card(p){
-  const g=p.gallery, many=g.length>1, dots=g.length<=8;
-  return `<article class="card" data-sku="${esc(p.sku)}" data-idx="0">
-    <div class="frame"><button type="button" class="photo" data-do="detail" tabindex="-1" aria-hidden="true">${picture(p)}</button>
-      ${p.photocap?`<small class="tag">${esc(p.photocap)}</small>`:''}${p.badge?`<small class="tag badge">${esc(p.badge)}</small>`:''}
-      ${many?`<button type="button" class="slide prev" data-do="slide" data-n="-1" aria-label="Previous photo of ${title(p)}">${icon('left')}</button><button type="button" class="slide next" data-do="slide" data-n="1" aria-label="Next photo of ${title(p)}">${icon('right')}</button><span class="shots photo-count">${g.length} photos</span>${dots?`<div class="dots" role="group" aria-label="Photos of ${title(p)}">${g.map((_,k)=>`<button type="button" class="dot" data-do="dot" data-n="${k}" aria-label="Show photo ${k+1} of ${g.length}" aria-current="${k===0}"></button>`).join('')}</div>`:''}`:''}</div>
-    <div class="body">${meta(p)}<h3><button type="button" class="title" data-do="detail">${title(p)}</button></h3>
-      ${specs(p.specs.slice(0,3))}${p.specs.length<2?`<p class="blurb">${esc(p.blurb)}</p>`:''}${price(p)}
-      <div class="buy" data-buy>${qtyControl()}<button type="button" class="solid" data-do="add">Add to quote cart</button>
-      <div class="card-links"><button type="button" class="link" data-do="quick">Quote this quantity</button>${compareButton(p)}</div></div></div></article>`;
-}
-function slideCard(el,to){
-  const p=items.get(el.dataset.sku), n=p.gallery.length, i=((to%n)+n)%n, im=el.querySelector('.photo img');
-  el.dataset.idx=i;
-  im.src=p.gallery[i].src;
-  im.alt=altFor(p,i);
-  for(const d of el.querySelectorAll('.dots .dot')) d.setAttribute('aria-current',Number(d.dataset.n)===i);
-  announce(`Photo ${i+1} of ${n}: ${p.gallery[i].view}`,{quiet:true});
-}
-
-/* ---------- 4 Catalogue filters ---------- */
-let department='', industry=null, division='', shown=0, filteredText='';
-const PAGE=24;
-
-const demand = p => p.badge==='Best seller'||p.badge==='Trade favourite';
-const tier = p => p.featured?0:(p.gallery.length>1&&!p.photocap)?1:demand(p)?2:3;
-const ORDER = {
-  featured:(a,b)=>tier(a)-tier(b)||(tier(a)===0?a.featured_rank-b.featured_rank:0)||a.idx-b.idx,
-  low:(a,b)=>a.price_num-b.price_num,
-  high:(a,b)=>b.price_num-a.price_num,
-  name:(a,b)=>plainName(a).localeCompare(plainName(b),'en-AU',{numeric:true})
-};
-const inScope = p => (!industry||industry.slugs.includes(p.division_slug))&&(!department||department===p.department)&&(!division||division===p.division_slug);
-function textMatch(text){
-  const words=text.toLowerCase().trim().split(/\s+/).filter(Boolean), key=keyOf(text);
-  return p=>words.every(w=>p.search.includes(w))||(key.length>2&&p.key.includes(key));
-}
-// One description of the current range, used by the banner, the results line and full-range quotes.
-function scopeInfo(){
-  const d=divisions.find(x=>x.slug===division);
-  if(d) return {name:d.name, detail:`${plural(d.count,'product')} from ${money(d.min)} to ${money(d.max)}`, site:storefront(d.slug)};
-  const group=industry||departments.find(x=>x.id===department);
-  if(!group) return null;
-  const list=divisions.filter(x=>group.slugs.includes(x.slug));
-  return {name:group.name, detail:`${plural(list.length,'division')}, ${plural(list.reduce((s,x)=>s+x.count,0),'product')}`};
-}
-function setScope({dep='',ind=null,div='',text}={},{scroll=true}={}){
-  department=dep; industry=ind; division=div;
-  if(text!==undefined) $('search').value=text;
-  paintScope();
-  filter();
-  if(scroll) toCatalogue();
-}
-// The view and the keyboard focus move together, so the next Tab carries on from the results.
-// The filter list keeps its own focus, because people often try several divisions in a row.
-const toResults = () => $('results').focus({preventScroll:true});
-function toCatalogue(){
-  travel($('catalogue'));
-  if(!$('filters').contains(document.activeElement)) toResults();
-}
-
-function paintScope(){
-  for(const b of document.querySelectorAll('[data-do=department]')) b.setAttribute('aria-pressed',b.dataset.id===department);
-  for(const b of document.querySelectorAll('[data-do=industry]')) b.setAttribute('aria-pressed',b.dataset.id===industry?.id);
-  paintRibbon();
-  const info=scopeInfo();
-  $('scope').hidden=!info;
-  if(info){
-    $('scope-name').textContent=info.name;
-    $('scope-meta').textContent=info.detail+'. Quote the full range, or add single products below.';
-    $('scope-site').hidden=!info.site;
-    if(info.site){$('scope-site').href=info.site; $('scope-site').textContent='Visit '+info.site.replace('https://','')}
-  }
-  $('filter-label').textContent=info?info.name:'Filter by division';
-  const held=$('filters').contains(document.activeElement)?document.activeElement.dataset:null;
-  const row=(d,cls)=>`<button type="button" class="${cls}" data-do="division" data-id="${esc(d.slug)}" aria-pressed="${division===d.slug}"><span>${esc(d.name)}</span><small>${d.count}</small></button>`;
-  $('filters').innerHTML=`<button type="button" class="f-top" data-do="everything" aria-pressed="${!info}"><span>All products</span><small>${products.length}</small></button>`+
-    departments.map(dep=>{
-      const list=divisions.filter(d=>d.department===dep.id&&(!industry||industry.slugs.includes(d.slug)));
-      if(!list.length) return '';
-      const n=list.reduce((s,d)=>s+d.count,0);
-      return `<div class="f-group"><button type="button" class="f-top" data-do="department" data-id="${dep.id}" aria-pressed="${department===dep.id}"><span>${esc(dep.name)}</span><small>${n}</small></button>${list.map(d=>row(d,'f-item')).join('')}</div>`;
-    }).join('');
-  findDivision();
-  if(held) [...$('filters').querySelectorAll('button')].find(b=>b.dataset.do===held.do&&b.dataset.id===held.id)?.focus({preventScroll:true});
-}
-function findDivision(){
-  const q=$('division-query').value.trim().toLowerCase();
-  let hits=0;
-  for(const b of $('filters').querySelectorAll('.f-item')){b.hidden=!!q&&!b.textContent.toLowerCase().includes(q); if(!b.hidden)hits++}
-  for(const g of $('filters').querySelectorAll('.f-group')) g.hidden=!!q&&!g.querySelector('.f-item:not([hidden])');
-  $('division-hint').textContent=!q?'':hits?`${plural(hits,'division')} found`:'No division has that name. Try the main search for products.';
-}
-
-function chips(){
-  const bits=[], q=$('search').value.trim();
-  if(q) bits.push(['search',`Search: ${q}`]);
-  if(department) bits.push(['department',departments.find(d=>d.id===department).name]);
-  if(industry) bits.push(['industry',industry.name]);
-  if(division) bits.push(['division',divisions.find(d=>d.slug===division).name]);
-  $('active-filters').hidden=!bits.length;
-  $('active-filters').innerHTML=bits.map(([kind,label])=>`<button type="button" data-do="unfilter" data-id="${kind}" aria-label="Remove filter: ${esc(label)}">${esc(label)}${icon('close')}</button>`).join('')
-    +(bits.length>1?'<button type="button" class="link" data-do="unfilter" data-id="all">Clear all</button>':'');
-}
-function render(limit=PAGE){
-  const q=$('search').value.trim(), info=scopeInfo(), first=shown;
-  $('clear-search').hidden=!$('search').value;
-  chips();
-  if(!matches.length){
-    const elsewhere=info?products.filter(textMatch(q)).length:0;
-    $('products').innerHTML=elsewhere
-      ?`<div class="empty"><h3>Nothing in ${esc(info.name)} matches “${esc(q)}”</h3><p>${plural(elsewhere,'product')} in the full catalogue ${elsewhere===1?'does':'do'}.</p>
-      <div class="actions"><button type="button" class="solid" data-do="everything">Search every division</button><button type="button" data-do="unfilter" data-id="search">Clear the search</button></div></div>`
-      :`<div class="empty"><h3>Nothing matches${q?` “${esc(q)}”`:''}</h3><p>Check the spelling or SKU, or try fewer words. If you have a specification, send it to us and we will look for a match.</p>
-      <div class="actions"><button type="button" class="solid" data-do="unfilter" data-id="all">Clear filters</button><button type="button" data-do="ask">Ask sales about this</button></div></div>`;
-    $('results').textContent='No products match.';
-    $('pages').hidden=true;
-    return;
-  }
-  shown=Math.min(matches.length,shown+limit);
-  $('products').classList.toggle('many',shown>PAGE*2);
-  $('products').insertAdjacentHTML('beforeend',matches.slice(first,shown).map(card).join(''));
-  $('results').textContent=`Showing ${num(shown)} of ${plural(matches.length,'product')}${info?` in ${info.name}`:''}${q?` matching “${q}”`:''}`;
-  $('pages').hidden=shown===matches.length;
-  $('all').textContent=`Show all ${num(matches.length)}`;
-  if(first) $('products').children[first]?.querySelector('.title').focus({preventScroll:true});
-}
-function filter(){
-  filteredText=$('search').value;
-  matches=products.filter(p=>inScope(p)).filter(textMatch(filteredText)).sort(ORDER[$('sort').value]||ORDER.featured);
-  shown=0;
-  $('products').replaceChildren();
-  render();
-  keepUrl();
-}
-// The address bar follows the filters, so a filtered view can be bookmarked, shared or reloaded.
-const keepUrl = later(()=>{
-  const q=new URLSearchParams(), text=$('search').value.trim();
-  if(text) q.set('q',text);
-  if(department) q.set('department',department);
-  if(industry) q.set('industry',industry.id);
-  if(division) q.set('division',division);
-  if($('sort').value!=='featured') q.set('sort',$('sort').value);
-  const s=q.toString();
-  try{history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash)}catch{}
-},400);
-function readUrl(){
-  const q=new URLSearchParams(location.search);
-  // Someone may already be typing by the time the catalogue arrives.
-  if(!$('search').value) $('search').value=(q.get('q')||'').slice(0,120);
-  if(ORDER[q.get('sort')]) $('sort').value=q.get('sort');
-  department=departments.find(d=>d.id===q.get('department'))?.id||'';
-  industry=industries.find(d=>d.id===q.get('industry'))||null;
-  division=divisions.find(d=>d.slug===q.get('division'))?.slug||'';
-  return !!($('search').value||department||industry||division);
-}
-function unfilter(kind){
-  const all=kind==='all';
-  setScope({dep:all||kind==='department'?'':department, ind:all||kind==='industry'?null:industry, div:all||kind==='division'?'':division,
-    text:all||kind==='search'?'':undefined},{scroll:false});
-}
-
-/* ---------- 5 Search ---------- */
-function rank(query,limit){
-  const q=query.trim().toLowerCase(), key=keyOf(q), hit=textMatch(q), out=[];
-  if(!q) return [];
-  for(const p of products){
-    let score=0;
-    if(key.length>1&&p.key===key) score=100;
-    else if(key.length>1&&p.key.startsWith(key)) score=60;
-    else if(hit(p)){
-      score=10+(p.featured?4:0);
-      for(const w of q.split(/\s+/)) score+=p.lower.startsWith(w)?8:p.lower.includes(' '+w)?6:p.lower.includes(w)?3:0;
-    }
-    if(score) out.push([score,p]);
-  }
-  return out.sort((a,b)=>b[0]-a[0]||a[1].idx-b[1].idx).slice(0,limit).map(x=>x[1]);
-}
-// Closest SKU to a mistyped one: at most two wrong characters, otherwise the best text match.
-function nearest(text){
-  const a=keyOf(text);
-  let best=null, least=3;
-  if(a.length>3) for(const p of products){
-    const b=p.key;
-    if(Math.abs(a.length-b.length)>2) continue;
-    let row=Array.from({length:b.length+1},(_,i)=>i);
-    for(let i=1;i<=a.length;i++){
-      const next=[i];
-      for(let j=1;j<=b.length;j++) next[j]=Math.min(row[j]+1,next[j-1]+1,row[j-1]+(a[i-1]===b[j-1]?0:1));
-      row=next;
-    }
-    if(row[b.length]<least){least=row[b.length]; best=p}
-  }
-  return best||rank(text,1)[0]||null;
-}
-const productOption = p => `${thumb(p)}<span><b>${title(p)}</b><small><code>${esc(p.sku)}</code> Est. ${money(p.price_num)}</small></span>`;
-
-// Suggestion list for any text box: arrow keys move, Enter picks, Escape closes.
-// Without an `enter` action of its own, a box picks its first suggestion on Enter.
-function suggest(input,{find,pick,enter}){
-  const list=document.createElement('ul');
-  Object.assign(list,{id:input.id+'-options',className:'options',hidden:true});
-  list.setAttribute('role','listbox');
-  list.setAttribute('aria-label','Suggestions');
-  input.closest('[data-combo]').append(list);
-  for(const [k,v] of Object.entries({role:'combobox','aria-autocomplete':'list','aria-expanded':'false','aria-controls':list.id,autocomplete:'off',spellcheck:'false'})) input.setAttribute(k,v);
-  let found=[], at=-1;
-  const close=()=>{list.hidden=true; at=-1; input.setAttribute('aria-expanded','false'); input.removeAttribute('aria-activedescendant')};
-  const open=()=>{
-    found=input.value.trim()&&ready?find(input.value):[];
-    if(!found.length) return close();
-    list.innerHTML=found.map((o,i)=>`<li role="option" id="${list.id}-${i}" data-at="${i}" aria-selected="false">${o.html}</li>`).join('');
-    list.hidden=false; list.scrollTop=0; at=-1;
-    input.setAttribute('aria-expanded','true');
-    input.removeAttribute('aria-activedescendant');
-  };
-  const mark=i=>{
-    at=i;
-    [...list.children].forEach((li,k)=>li.setAttribute('aria-selected',k===i));
-    input.setAttribute('aria-activedescendant',list.children[i].id);
-    list.children[i].scrollIntoView({block:'nearest'});
-  };
-  const choose=i=>{const o=found[i]; close(); pick(o)};
-  input.addEventListener('input',open);
-  input.addEventListener('blur',close);
-  input.addEventListener('keydown',e=>{
-    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
-      if(list.hidden) open();
-      if(list.hidden) return;
-      e.preventDefault();
-      mark(e.key==='ArrowDown'?(at+1)%found.length:at<1?found.length-1:at-1);
-    }else if(e.key==='Enter'){
-      e.preventDefault();
-      if(!list.hidden&&(at>=0||!enter)) choose(Math.max(0,at));
-      else{close(); enter?.()}
-    }else if(e.key==='Escape'&&!list.hidden){e.preventDefault(); e.stopPropagation(); close()}
-  });
-  for(const type of ['pointerdown','mousedown']) list.addEventListener(type,e=>e.preventDefault());
-  list.addEventListener('click',e=>{const li=e.target.closest('[data-at]'); if(li) choose(Number(li.dataset.at))});
-}
-const productsFor = text => rank(text,7).map(p=>({p,html:productOption(p)}));
-function searchFor(text){
-  const words=text.toLowerCase().trim().split(/\s+/), all=products.filter(textMatch(text)).length;
-  if(!all) return [{html:`${icon('search')}<span><b>Nothing matches “${esc(text.trim())}”</b><small>Ask sales to find it for you</small></span>`,go:askSales}];
-  return [
-    ...divisions.filter(d=>words.every(w=>(d.name+' '+d.slug).toLowerCase().includes(w))).slice(0,3).map(d=>({
-      html:`${icon('filter')}<span><b>${esc(d.name)}</b><small>Division with ${plural(d.count,'product')}</small></span>`,go:()=>setScope({div:d.slug,text:''})})),
-    ...rank(text,6).map(p=>({html:productOption(p),go:()=>openDetail(p.sku)})),
-    {html:`${icon('search')}<span><b>Show ${all===1?'the 1 result':`all ${num(all)} results`}</b><small>Open them in the catalogue</small></span>`,go:()=>setScope()}
-  ];
-}
-function askSales(){
-  const text=$('search').value.trim(), box=$('enquiry-form').elements.Message;
-  if(text&&!box.value.trim()) box.value=`I am looking for: ${text}\nQuantity: \nDelivery city: `;
-  travel($('enquiries'));
-  box.focus({preventScroll:true});
-}
-
-/* ---------- 6 Quote cart ---------- */
-let saved=true, undo=null;
-
-// Messages go inside the open dialog when there is one, because the page behind it is out of reach.
-function announce(text,{quiet=false,label='Review cart',act=openCart}={}){
-  const live=[...document.querySelectorAll('dialog[open] [data-live]')].pop()||$('live');
-  live.textContent='';
-  requestAnimationFrame(()=>{live.textContent=text});
-  if(quiet||live!==$('live')||(label==='Review cart'&&media('(max-width:760px)'))) return;
-  $('toast-text').textContent=text;
-  $('toast-action').textContent=label;
-  $('toast-action').onclick=()=>{$('toast').hidden=true; act()};
-  $('toast').hidden=false;
-  clearTimeout(announce.timer);
-  announce.timer=setTimeout(()=>{$('toast').hidden=true},5000);
-}
-function saveCart(){
-  saved=store.set(CART_KEY,[...cart]);
-  for(const sku of targets.keys()) if(!cart.has(sku)) targets.delete(sku);
-  targets.size?store.set(TARGET_KEY,[...targets]):store.drop(TARGET_KEY);
-}
-function loadCart(){
-  cart.clear(); targets.clear();
-  const rows=store.get(CART_KEY,[]), wanted=store.get(TARGET_KEY,[]);
-  if(Array.isArray(rows)) for(const [sku,n] of rows) if(items.has(sku)) cart.set(sku,qty(n));
-  if(Array.isArray(wanted)) for(const [sku,n] of wanted) if(cart.has(sku)&&n>0) targets.set(sku,Number(n));
-}
-function change(sku,n){
-  n>0?cart.set(sku,qty(n)):cart.delete(sku);
-  saveCart();
-  refresh();
-}
-function refresh(){
-  const units=[...cart.values()].reduce((a,b)=>a+b,0), est=`Est. ${money(total(cart))} excl. shipping`;
-  $('count').textContent=num(units);
-  $('estimate').textContent=est;
-  $('dock-count').textContent=plural(units,'item');
-  $('dock-est').textContent=est;
-  $('dock').hidden=!units;
-  paintHeroSheet();
-}
-function openDialog(id){
-  menu(false);
-  for(const d of document.querySelectorAll('dialog[open]')) if(d.id!==id) d.close();
-  if(!$(id).open) $(id).showModal();
-  $(id).scrollTop=0;
-}
-function openCart(){drawCart(); openDialog('drawer')}
-function drawCart(){
-  const lines=[...cart].map(([sku,n])=>{
-    const p=items.get(sku), want=targets.get(sku);
-    return `<li class="line" data-sku="${esc(sku)}">${thumb(p)}
-      <div class="line-text"><button type="button" class="title" data-do="detail">${title(p)}</button><p><code>${esc(sku)}</code> ${money(p.price_num)} each</p></div>
-      <button type="button" class="x" data-do="remove" aria-label="Remove ${title(p)}">${icon('bin')}</button>
-      <div class="line-buy">${qtyControl(n,{label:`Quantity of ${title(p)}`})}<strong class="line-total">${money(lineTotal(p,n))}</strong></div>
-      ${want?`<p class="target">Your target price is ${money(want)} each<button type="button" class="link" data-do="untarget">Remove target</button></p>`:''}
-      <small class="ship-note">${SHIP_NOTE}</small></li>`;
-  }).join('');
-  $('drawer').innerHTML=`<div class="dlg-head"><h2 id="drawer-title" tabindex="-1">Quote cart</h2>${closeButton}</div><p class="sr" role="status" data-live></p>
-    ${saved?'':'<p class="notice">This browser is blocking storage, so the cart lasts only while this page is open.</p>'}
-    ${cart.size?`<ul class="lines">${lines}</ul>
-      <div class="cart-foot"><p class="cart-sum"><span>Estimated subtotal</span><b id="cart-total">${money(total(cart))}</b></p>
-      <small class="ship-note">${SHIP_NOTE}. No GST added. Volume pricing is confirmed on the quote.</small>
-      <button type="button" class="primary" data-do="request">Request ABN Invoice quote</button>
-      <button type="button" data-do="print">${icon('print')}Print or save as PDF</button>
-      <div class="card-links"><button type="button" class="link" data-do="preview">Preview quote sheet</button><button type="button" class="link" data-do="clear">Clear cart</button></div></div>`
-    :`<div class="empty"><h3>Your quote cart is empty</h3><p>Add products from the catalogue, or type SKUs into the quick order pad. Everything goes on one ABN Invoice quote.</p>
-      <div class="actions">${undo?'<button type="button" class="solid" data-do="undo">Undo clear</button>':''}<button type="button" data-do="goto" data-id="catalogue">Browse the catalogue</button><button type="button" data-do="goto" data-id="quick-order">Quick order by SKU</button></div></div>`}`;
-}
-function redrawCart(message){
-  const top=$('drawer').scrollTop;
-  drawCart();
-  $('drawer').scrollTop=top;
-  ($('drawer').querySelector('[data-do=undo],[data-do=remove]')||$('drawer-title')).focus({preventScroll:true});
-  announce(message);
-}
-function addToCart(sku,n,button){
-  change(sku,(cart.get(sku)||0)+n);
-  if(button){
-    button.textContent='Added';
-    clearTimeout(button.timer);
-    button.timer=setTimeout(()=>{button.textContent=addLabel(qty(button.closest('[data-buy]')?.querySelector('[data-qty] input')?.value))},1600);
-  }
-  announce(`Added ${num(n)} × ${plainName(items.get(sku))} to the quote cart.`);
-}
-
-/* ---------- 7 Quote sheet, email and copy ---------- */
-let quoteItems=new Map(), printing=null;
-const pageTitle=document.title;
-const today = () => new Date().toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'});
-const buyer = () => Object.fromEntries([...new FormData($('fields'))].map(([k,v])=>[k,String(v).trim()]));
-
-// The same lines on the same day always give the same reference, so the printed sheet and the email agree.
-function quoteRef(list){
-  const d=new Date(), day=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
-  let h=2166136261;
-  for(const c of day+[...list].map(([s,n])=>s+n).join()) h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;
-  let code='';
-  for(let i=0;i<5;i++){code+='23456789CDEGHJKLMNPQRTVWXYZ'[h%27]; h=Math.floor(h/27)}
-  return `TQ-${day}-${code}`;
-}
-function sheetHTML(list){
-  const b=buyer(), sum=total(list);
-  const row=(label,value)=>`<div><dt>${label}</dt><dd>${value?esc(value):''}</dd></div>`;
-  return `<article class="sheet">
-    <div class="sheet-top"><div class="sheet-brand"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true">${$('i-mark').innerHTML}</svg><div><strong>Factory Business Automation</strong><p>A registered business name of Every Voice Pty Ltd<br>ABN 37 696 098 218, ACN 696 098 218<br>Brisbane, QLD, Australia<br>${EMAIL}<br>factorybusinessautomation.com</p></div></div>
-    <div class="sheet-id"><h2>Formal commercial quote sheet</h2><dl>${row('Reference',quoteRef(list))}${row('Date',today())}${row('Currency','Australian dollars (AUD)')}${row('GST','No GST added')}</dl></div></div>
-    <div class="sheet-who"><section><h3>Prepared for</h3><dl>${row('Company',b['Company name'])}${row('ABN',b['Your ABN'])}${row('Contact',b['Contact name'])}${row('Email',b.Email)}${row('Phone',b.Phone)}</dl></section>
-    <section><h3>Order details</h3><dl>${row('Deliver to',b['Delivery city and country'])}${row('Needed by',b['Needed by'])}${row('Purchase order',b['Purchase order'])}${row('Trade account',b['Trade account reference'])}</dl></section></div>
-    <table><thead><tr><th scope="col">Line</th><th scope="col">Product</th><th scope="col">Qty</th><th scope="col">Est. each (AUD)</th><th scope="col">Est. total (AUD)</th></tr></thead><tbody>
-    ${[...list].map(([sku,n],i)=>{
-      const p=items.get(sku), want=targets.get(sku);
-      return `<tr><td>${i+1}</td><td><b>${title(p)}</b><span>${esc(sku)}, ${esc(p.category)}</span>${want?`<span>Buyer's target price: ${money(want)} each</span>`:''}</td><td>${num(n)}</td><td>${money(p.price_num).slice(4)}</td><td>${money(lineTotal(p,n)).slice(4)}</td></tr>`;
-    }).join('')}</tbody></table>
-    <div class="sheet-end"><div>${b.Notes?`<h3>Notes</h3><p class="sheet-notes">${esc(b.Notes)}</p>`:''}</div>
-    <dl class="sheet-sum"><div><dt>Estimated subtotal</dt><dd>${money(sum)}</dd></div><div><dt>GST</dt><dd>No GST added</dd></div><div><dt>Freight</dt><dd>${SHIP_NOTE}</dd></div><div class="grand"><dt>Estimated total before freight</dt><dd>${money(sum)}</dd></div></dl></div>
-    <div class="sheet-terms"><h3>About this quote sheet</h3><p>Prices are single-unit trade estimates from factorybusinessautomation.com on ${today()}. Every Voice Pty Ltd confirms price, volume pricing, stock, lead time and freight in writing before you accept. Every Voice Pty Ltd (ABN 37 696 098 218) then issues an ABN Invoice. The company is not registered for GST, so this is not a GST Tax Invoice and no GST is added.</p></div>
-    <div class="sheet-sign"><h3>Buyer approval</h3><dl>${row('Name')}${row('Signature')}${row('Date')}${row('Purchase order',b['Purchase order'])}</dl></div>
-  </article>`;
-}
-function prepareSheet(list){
-  $('print-root').innerHTML=sheetHTML(list);
-  document.documentElement.classList.add('print-sheet');
-  // Printed at the foot of every page, so the pages of a long quote can be put back in order.
-  document.documentElement.style.setProperty('--sheet-ref',`"${quoteRef(list)}"`);
-  document.title=`${quoteRef(list)} quote sheet, Factory Business Automation`;
-}
-function printSheet(list){
-  if(!list.size) return announce('Add a product to the quote cart first.',{label:'Browse',act:toCatalogue});
-  if(typeof window.print!=='function') return openPreview(list);
-  printing=list;
-  prepareSheet(list);
-  window.print();
-}
-// Ctrl+P prints the quote sheet while a quote is open, and the normal page the rest of the time.
-addEventListener('beforeprint',()=>{
-  const list=printing||($('quote').open?quoteItems:$('drawer').open||$('preview').open?cart:null);
-  if(list?.size) prepareSheet(list);
-  else{document.documentElement.classList.remove('print-sheet'); document.documentElement.style.removeProperty('--sheet-ref')}
-});
-addEventListener('afterprint',()=>{printing=null; setTimeout(()=>{document.title=pageTitle},500)});
-function openPreview(list){
-  $('preview').innerHTML=`<div class="dlg-head"><h2>Quote sheet</h2><button type="button" class="solid" data-do="print">${icon('print')}<span class="wide">Print or save as PDF</span><span class="narrow">Print or PDF</span></button>${closeButton}</div><div class="sheet-view">${sheetHTML(list)}</div>`;
-  openDialog('preview');
-}
-
-function request(list,range=null){
-  const notes=$('fields').elements.Notes;
-  quoteItems=new Map(list);
-  if(range){
-    const draft=notes.value;
-    notes.value=`${range.name}: full range quote. Please confirm stockist or project quantities.`;
-    $('quote').addEventListener('close',()=>{notes.value=draft},{once:true});
-  }
-  $('summary').innerHTML=quoteItems.size
-    ?`<div class="table"><table><thead><tr><th scope="col">Product</th><th scope="col">Qty</th><th scope="col">Est. each</th><th scope="col">Est. total</th></tr></thead><tbody>
-      ${[...quoteItems].map(([sku,n])=>{const p=items.get(sku), want=targets.get(sku); return `<tr><td>${title(p)}<code>${esc(sku)}</code>${want?`<small>Your target price: ${money(want)} each</small>`:''}</td><td>${num(n)}</td><td>${money(p.price_num)}</td><td>${money(lineTotal(p,n))}</td></tr>`}).join('')}</tbody></table></div>
-      <p class="cart-sum"><span>Estimated subtotal</span><b>${money(total(quoteItems))}</b></p><small class="ship-note">${SHIP_NOTE}. No GST added. Volume pricing is confirmed on the quote.</small>`
-    :range?`<p>You are asking for pricing across the full ${esc(range.name)} range. Add quantities and the delivery site in the notes.</p>`
-    :'<p>There are no products in this quote yet. List the products or SKUs and quantities in the notes, or add them from the catalogue first.</p>';
-  $('quote-print').hidden=!quoteItems.size;
-  $('manual').hidden=true;
-  $('copy').textContent='Copy quote summary';
-  $('remember').checked=!!store.get(DETAILS_KEY,null);
-  clearErrors($('fields'));
-  fillDetails();
-  noticeText();
-  openDialog('quote');
-}
-function summary(){
-  const out=['Trade quote request for Factory Business Automation'];
-  if(quoteItems.size) out.push('Reference: '+quoteRef(quoteItems));
-  out.push('');
-  for(const [k,v] of Object.entries(buyer())) if(v) out.push(`${k}: ${v}`);
-  if(quoteItems.size){
-    out.push('');
-    [...quoteItems].forEach(([sku,n],i)=>{
-      const p=items.get(sku), want=targets.get(sku);
-      out.push(`${i+1}. ${sku} | ${plainName(p)} | ${n} × ${money(p.price_num)} = ${money(lineTotal(p,n))}${want?` | Target price ${money(want)} each`:''}`);
-    });
-    out.push('',`Estimated subtotal: ${money(total(quoteItems))}`);
-  }
-  out.push(`${SHIP_NOTE}. No GST added.`,'','Please confirm price, volume pricing, stock, lead time and freight.','Every Voice Pty Ltd (ABN 37 696 098 218) issues an ABN Invoice. This is not a GST Tax Invoice.');
-  return out.join('\r\n');
-}
-// Email links stop working past about 2,000 characters. Longer requests are copied so they can be pasted.
-function mailto(subject,body){
-  const head=`mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=`, full=head+encodeURIComponent(body);
-  return full.length>1800?{long:true,url:head+encodeURIComponent('[Paste the copied details here]')}:{long:false,url:full};
-}
-const quoteMail = () => mailto('Trade quote request: '+(buyer()['Company name']||'Factory Business Automation'),summary());
-function noticeText(){
-  $('notice').className='';
-  $('notice').textContent=quoteMail().long?'This is a long request. We copy the full summary for you, then open your email app so you can paste it in.':'This opens your email app with the request filled in, so you can check it before you send.';
-}
-async function sendQuote(){
-  const form=$('fields'), needNotes=!quoteItems.size&&!form.elements.Notes.value.trim();
-  const ok=checkForm(form);
-  if(needNotes) fieldError(form.elements.Notes,'List the products and quantities you need.');
-  if(!ok||needNotes) return focusError(form);
-  rememberDetails();
-  const {url,long}=quoteMail(), copied=!long||await copyText(summary());
-  $('notice').className='ok';
-  $('notice').textContent=!long?`Your email app is opening. If nothing happens, copy the summary and email it to ${EMAIL}.`
-    :copied?'The full summary is copied. Paste it into the email that is opening, then send it.'
-    :'Copy the summary below into the email that is opening, then send it.';
-  if(!copied){$('manual').hidden=false; $('manual').value=summary()}
-  location.href=url;
-}
-async function copyQuote(){
-  const text=summary();
-  rememberDetails();
-  if(await copyText(text)){
-    $('copy').textContent='Copied';
-    setTimeout(()=>{$('copy').textContent='Copy quote summary'},2000);
-    $('notice').textContent=`Copied. Paste it into an email to ${EMAIL}.`;
-    return;
-  }
-  $('manual').hidden=false; $('manual').value=text; $('manual').select();
-  $('notice').textContent=`Copy the selected text, then email it to ${EMAIL}.`;
-}
-
-// The sheet in the hero: the visitor's own quote, or a labelled example until they add something.
-const EXAMPLE = [['AC-7KW-SCR',1],['RP-SELECTIVE-BAY',4],['LC-48V-100A',2]];
-function paintHeroSheet(){
-  const own=cart.size>0, all=own?[...cart]:EXAMPLE.filter(([sku])=>items.has(sku)), rows=all.slice(own&&all.length>4?-3:-4), rest=all.length-rows.length;
-  if(!all.length) return;
-  $('hero-sheet').classList.toggle('own',own);
-  $('hero-sheet').innerHTML=`<div class="mini-top"><svg class="mark" aria-hidden="true"><use href="#i-mark"/></svg><p><b>${own?'Your quote sheet':'Example quote sheet'}</b><span>${own?quoteRef(all):'Every Voice Pty Ltd, ABN 37 696 098 218'}</span></p></div>
-    <table><thead><tr><th scope="col">Qty</th><th scope="col">Product</th><th scope="col">Est. AUD</th></tr></thead><tbody>
-    ${rows.map(([sku,n])=>{const p=items.get(sku); return `<tr><td>${num(n)}</td><td>${title(p)}<code>${esc(sku)}</code></td><td>${money(lineTotal(p,n)).slice(4)}</td></tr>`}).join('')}</tbody></table>
-    ${rest>0?`<p class="mini-more">and ${plural(rest,'more line')}</p>`:''}
-    <p class="mini-sum"><span>Estimated subtotal</span><b>${money(total(all))}</b></p>
-    <p class="mini-note">${SHIP_NOTE}. No GST added.</p>
-    ${own?`<div class="actions"><button type="button" class="solid" data-do="print">${icon('print')}Print or save as PDF</button><button type="button" data-do="cart">Open cart</button></div>`
-      :'<p class="mini-hint">Add any product and this becomes your own sheet, ready to print.</p>'}`;
-}
-
-/* ---------- 8 Quick order pad ---------- */
-let padCount=0;
-function padRow(sku='',n=''){
-  const id='pad-'+(++padCount), tr=document.createElement('tr');
-  tr.innerHTML=`<td data-combo><input id="${id}" class="pad-sku" type="text" aria-label="SKU or product name" placeholder="SKU or name" value="${esc(sku)}"></td><td class="pad-name"></td>
-    <td><input class="pad-qty" type="number" min="1" max="999999" step="1" inputmode="numeric" placeholder="Qty" aria-label="Quantity" value="${esc(n)}"></td><td class="pad-sum"></td>
-    <td><button type="button" class="x" data-do="pad-remove" aria-label="Remove this line">${icon('close')}</button></td>`;
-  $('pad-rows').append(tr);
-  const input=tr.querySelector('.pad-sku'), toQty=()=>{const q=tr.querySelector('.pad-qty'); q.focus(); q.select()};
-  suggest(input,{find:productsFor,pick:({p})=>{input.value=p.sku; checkRow(tr); toQty()},enter:()=>{
-    const only=findSku(input.value)?[]:rank(input.value,2);
-    if(only.length===1) input.value=only[0].sku;
-    checkRow(tr); toQty();
-  }});
-  checkRow(tr);
-  return tr;
-}
-function checkRow(tr,final=true){
-  const text=tr.querySelector('.pad-sku').value.trim(), amount=tr.querySelector('.pad-qty'), p=findSku(text), name=tr.querySelector('.pad-name');
-  tr.dataset.state=!text?'':p?'ok':final?'bad':'';
-  tr.querySelector('.pad-sku').setAttribute('aria-invalid',tr.dataset.state==='bad');
-  if(p&&!amount.value) amount.value=1;
-  const near=tr.dataset.state==='bad'&&ready?nearest(text):null;
-  const html=p?`${title(p)}<small>${money(p.price_num)} each</small>`
-    :tr.dataset.state!=='bad'?''
-    :!ready?'The catalogue has not loaded yet.'
-    :`No product has this SKU.${near?`<button type="button" class="link" data-do="pad-fix" data-sku="${esc(near.sku)}">Use ${esc(near.sku)}, ${title(near)}</button>`:''}`;
-  // Redrawing the same text would remove the button while it is being clicked.
-  if(tr.shown!==html) name.innerHTML=tr.shown=html;
-  tr.querySelector('.pad-sum').textContent=p?money(lineTotal(p,qty(amount.value))):'';
-  padTotal();
-}
-function padList(){
-  const list=new Map();
-  for(const tr of $('pad-rows').children){
-    const p=findSku(tr.querySelector('.pad-sku').value);
-    if(p) list.set(p.sku,qty((list.get(p.sku)||0)+qty(tr.querySelector('.pad-qty').value)));
-  }
+const photoNote = p => [p.photocap && p.photocap + '.', p.photo_note || 'The exact model is confirmed on your written quote.'].filter(Boolean).join(' ');
+const wrap = (i, n) => ((i % n) + n) % n;
+const keyOf = text => String(text ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+const findSku = text => skuIndex.get(keyOf(text));
+const deptList = () => {
+  const list = departments.map(([id, title]) => ({id, title}));
+  if (divisions.some(d => d.department === 'Other')) list.push({id:'Other', title:'Other'});
   return list;
-}
-function padTotal(){
-  const list=padList(), units=[...list.values()].reduce((a,b)=>a+b,0), bad=$('pad-rows').querySelectorAll('[data-state=bad]').length;
-  $('pad-total').innerHTML=(list.size?`<b>${money(total(list))}</b> for ${plural(units,'item')} on ${plural(list.size,'line')}. ${SHIP_NOTE}.`:'Your estimate appears here as you type.')
-    +(bad?` <span class="bad">${plural(bad,'line needs','lines need')} a valid SKU.</span>`:'');
-}
-// Reads "SKU, 4", "4 x SKU", "SKU 1,200", "SKU (5 pcs)", "SKU<tab>4<tab>description" and similar lines from a pasted list.
-// A number after the SKU wins over one before it, because the first column is often only a line number.
-const COUNT=/^(?:qty|quantity|x|×)?[\s:=]*(\d{1,3}(?:,\d{3})+|\d+)\s*(?:x|×|ea|each|pcs?|pieces?|units?|off)?$/i;
-function parseList(text){
-  const out=[];
-  for(const raw of text.split(/\r?\n/)){
-    const line=raw.replace(/["()[\]]/g,' ').trim();
-    if(!line||(!/\d/.test(line)&&/\b(sku|part|code|item|qty|quantity)\b/i.test(line))) continue;
-    // Thousands separators go first, so splitting at commas cannot turn 1,200 into 1.
-    const cells=(line.includes('\t')?line.split('\t'):line.replace(/(^|\s)(\d{1,3}(?:,\d{3})+)(?=\s|$)/g,(m,gap,n)=>gap+n.replaceAll(',','')).split(/[,;|]+|\s+/)).map(s=>s.trim()).filter(Boolean);
-    const counts=cells.map(c=>c.match(COUNT)), words=cells.filter((c,i)=>!counts[i]&&!/^(x|×|qty|quantity)[:=]?$/i.test(c));
-    const sku=findSku(words.join(''))?.sku||words.map(findSku).find(Boolean)?.sku||words[0];
-    if(!sku) continue;
-    const at=Math.max(cells.findIndex(findSku),cells.indexOf(words[0]));
-    const found=counts.find((m,i)=>m&&i>at)||counts.find(Boolean), amount=found?Number(found[1].replaceAll(',','')):1;
-    // People paste whole price lists with a 0 beside whatever they do not want.
-    if(amount) out.push([sku,qty(amount)]);
+};
+const wordsOf = value => String(value || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+const hasWords = (p, words) => words.every(w => p.search.includes(w));
+// Closest SKU to a mistyped one: at most two wrong characters, otherwise the first product that matches the words.
+function nearest(text) {
+  const a = keyOf(text);
+  let best = null, least = 3;
+  if (a.length > 3) for (const p of products) {
+    const b = p.key;
+    if (Math.abs(a.length - b.length) > 2) continue;
+    let row = Array.from({length: b.length + 1}, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const next = [i];
+      for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      row = next;
+    }
+    if (row[b.length] < least) { least = row[b.length]; best = p; }
   }
-  return out;
+  if (best) return best;
+  const words = wordsOf(text).filter(w => /[a-z]{3}/.test(w));
+  return words.length ? products.find(p => hasWords(p, words)) || null : null;
 }
-const PAD_MAX=300;
-function fillPad(rows){
-  for(const tr of [...$('pad-rows').children]) if(!tr.querySelector('.pad-sku').value.trim()) tr.remove();
-  const room=Math.max(0,PAD_MAX-$('pad-rows').children.length), rest=rows.slice(room), added=rows.length-rest.length;
-  for(const [sku,n] of rows.slice(0,room)) padRow(sku,n);
-  if(!$('pad-rows').children.length) padRow();
-  // Lines that do not fit wait in the paste box, so none of a long order goes missing.
-  $('pad-text').value=rest.map(([sku,n])=>`${sku}, ${n}`).join('\n');
-  $('pad-paste').open=!!rest.length;
-  $('pad-note').hidden=!rest.length;
-  $('pad-note').textContent=rest.length?`The pad holds ${PAD_MAX} lines at a time. ${plural(rest.length,'line is','lines are')} waiting below. Add the pad to your quote cart, then fill it again.`:'';
-  const bad=$('pad-rows').querySelectorAll('[data-state=bad]').length;
-  announce(`${plural(added,'line')} added to the pad${bad?`, ${num(bad)} without a matching SKU`:''}${rest.length?`. ${num(rest.length)} did not fit and are waiting in the paste box`:''}.`,{quiet:true});
+const motion = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+/* ---------- Product cards ---------- */
+function info(p) {
+  return `<div class="tags"><code>${escapeHTML(p.sku)}</code><button type="button" class="tag-btn" data-action="division">${escapeHTML(p.category)}</button></div>`;
 }
-const padSize = () => media('(max-width:760px)')?3:6;
-function clearPad(){$('pad-rows').replaceChildren(); while($('pad-rows').children.length<padSize()) padRow()}
-function sendPad(e){
-  e.preventDefault();
-  for(const tr of $('pad-rows').children) checkRow(tr);
-  const list=padList(), units=[...list.values()].reduce((a,b)=>a+b,0);
-  if(list.size){
-    for(const [sku,n] of list) cart.set(sku,qty((cart.get(sku)||0)+n));
-    saveCart(); refresh();
-    announce(`Added ${plural(units,'item')} on ${plural(list.size,'line')} to the quote cart.`);
-    for(const tr of [...$('pad-rows').children]) if(tr.dataset.state!=='bad') tr.remove();
-    while($('pad-rows').children.length<padSize()) padRow();
-  }
-  const bad=$('pad-rows').querySelector('[data-state=bad] .pad-sku');
-  if(bad) bad.focus();
-  else if(!list.size){$('pad-total').innerHTML='<span class="bad">Enter at least one SKU first.</span>'; $('pad-rows').querySelector('.pad-sku').focus()}
+function description(p) {
+  return `<p>${escapeHTML(p.blurb)}</p><ul>${p.specs.slice(0, 3).map(s => `<li>${escapeHTML(s)}</li>`).join('')}</ul>
+<div class="price">Est. ${price(p)}<small>Confirmed on your quote. No GST added.</small><small class="ship-note">${SHIP_NOTE}</small></div>`;
+}
+const compareBox = p => `<label class="cmp"><input type="checkbox" data-compare="${p.id}"${compare.includes(p.id) ? ' checked' : ''}>Compare<span class="sr-only"> ${escapeHTML(p.name)}</span></label>`;
+function card(p) {
+  const g = p.gallery;
+  const multi = g.length > 1;
+  const badge = p.badge ? `<span class="badge">${escapeHTML(p.badge)}</span>` : '';
+  const cap = p.photocap ? `<span class="indicative">${escapeHTML(p.photocap)}</span>` : '';
+  const controls = multi
+    ? `<button type="button" class="slide prev" data-slide="-1" aria-label="Previous photo">‹</button><button type="button" class="slide next" data-slide="1" aria-label="Next photo">›</button><span class="counter" aria-live="polite">1 / ${g.length}</span>
+<div class="dots">${g.map((_, i) => `<button type="button" data-slide-to="${i}" aria-label="Show photo ${i + 1} of ${g.length}" aria-current="${i === 0}"></button>`).join('')}</div><span class="photo-count" aria-hidden="true">${g.length} photos</span>`
+    : '';
+  return `<article data-id="${p.id}" data-idx="0"><div class="photo-wrap"><button type="button" class="photo" data-action="view" aria-label="View details: ${escapeHTML(p.name)}"><figure><img loading="lazy" decoding="async" src="${escapeHTML(g[0].src)}" alt="${escapeHTML(p.name)} — ${escapeHTML(viewLabel(g, 0))}"></figure></button>${badge}${cap}${controls}</div>
+<div class="body">${info(p)}<h3><button type="button" data-action="view">${escapeHTML(p.name)}</button></h3>${description(p)}
+<div class="buy"><label class="qty">Qty<input type="number" min="1" max="999999" value="1" inputmode="numeric" aria-label="Quantity for ${escapeHTML(p.name)}" data-qty></label><button type="button" class="primary" data-action="add">Add to quote</button></div>
+<div class="card-foot">${compareBox(p)}<button type="button" class="linkish" data-action="view">View specs<span class="sr-only"> for ${escapeHTML(p.name)}</span></button></div></div></article>`;
+}
+function setCardSlide(art, p, i) {
+  const g = p.gallery;
+  i = wrap(i, g.length);
+  art.dataset.idx = i;
+  const img = art.querySelector('.photo img');
+  img.src = g[i].src;
+  img.alt = `${p.name} — ${viewLabel(g, i)}`;
+  const counter = art.querySelector('.counter');
+  if (counter) counter.textContent = `${i + 1} / ${g.length}`;
+  art.querySelectorAll('.dots button').forEach((d, k) => d.setAttribute('aria-current', k === i));
 }
 
-/* ---------- 9 Volume and pallet calculator ---------- */
-let calcSku='';
-const readMoney = text => {const s=text.replace(/aud|[$,\s]/gi,''); return s===''?null:/^\d*\.?\d+$/.test(s)&&Number(s)>0?Math.round(Number(s)*100)/100:NaN};
-function calcState(){
-  const pallets=$('calculator').elements['calc-mode'].value==='pallets', count=clamp($('calc-pallet-count').value,9999);
-  return {p:items.get(calcSku), pallets:pallets?count:0, units:qty(pallets?count*clamp($('calc-per-pallet').value,99999):$('calc-qty')?.value), target:readMoney($('calc-target').value)};
+/* ---------- Filtering and search ---------- */
+function scopeName() {
+  if (division) return divisions.find(d => d.slug === division)?.name || '';
+  if (active) return deptList().find(d => d.id === active)?.title || '';
+  if (niche) return niche.name;
+  return '';
 }
-function paintCalc(){
-  const {p,pallets,units,target}=calcState();
-  $('calc-units').hidden=!!pallets;
-  $('calc-pallets').hidden=!pallets;
-  if(!p) return;
-  const list=lineTotal(p,units), wanted=target>0?Math.round(target*100)*units/100:0, bad=Number.isNaN(target);
-  const row=(a,b,cls='')=>`<div${cls?` class="${cls}"`:''}><dt>${a}</dt><dd>${b}</dd></div>`;
-  $('calc-target').setAttribute('aria-invalid',bad);
-  $('calc-out').innerHTML=`<dl>${row(`${plural(units,'unit')} at ${money(p.price_num)}`,money(list),wanted?'':'big')}
-    ${wanted?row(`At your target of ${money(target)}`,money(wanted),'big')+row('Difference from list',target<p.price_num?`${money(list-wanted)} less, ${((1-target/p.price_num)*100).toFixed(1)}%`:'Your target is not below the list price'):''}</dl>
-    ${bad?'<p class="bad">Enter the target as a number, for example 1250.</p>':''}
-    ${pallets?`<p>Space guide: ${plural(pallets,'pallet space')}, about ${plural(Math.ceil(pallets/22),'semi-trailer')} at 22 pallets each, or ${plural(Math.ceil(pallets/10),'container')} (20 ft) at 10 Australian standard pallets each, one layer high.</p>`:''}
-    <p>${SHIP_NOTE}. No GST added. This uses the list price. We confirm your volume price on the quote.</p>`;
-  $('calc-add').textContent=addLabel(units);
+function resultText() {
+  const scope = scopeName();
+  const q = $('search').value.trim();
+  let text = `Showing ${shown} of ${plural(matches.length, 'product')}`;
+  if (scope) text += ` in ${scope}`;
+  if (q) text += ` for "${q}"`;
+  return text;
 }
-function pickCalc(sku){
-  const p=items.get(sku);
-  if(!p) return;
-  calcSku=sku;
-  $('calc-product').value='';
-  $('calc-picked').innerHTML=`${thumb(p)}<p><b>${title(p)}</b><span><code>${esc(p.sku)}</code> ${money(p.price_num)} each</span></p>`;
+// Phones show one card per row, so they load half as many at a time.
+const pageSize = () => matchMedia('(max-width: 760px)').matches ? 12 : 24;
+function append(size = pageSize()) {
+  const batch = matches.slice(shown, shown + size);
+  productGrid.insertAdjacentHTML('beforeend', batch.map(card).join(''));
+  shown += batch.length;
+  $('results').textContent = resultText();
+  $('pages').hidden = shown >= matches.length || !matches.length;
+  if (!shown) {
+    const q = $('search').value.trim();
+    const scope = scopeName();
+    const near = q && nearest(q);
+    productGrid.innerHTML = `<p class="empty">Nothing matches${q ? ` "${escapeHTML(q)}"` : ''}${scope ? ` in ${escapeHTML(scope)}` : ''}. <button type="button" id="reset">Clear filters</button>${near ? `<br>Closest match: <button type="button" data-near="${near.id}">${escapeHTML(near.sku)}, ${escapeHTML(near.name)}</button>` : ''}</p>`;
+  }
+}
+// How close a product is to a search: its SKU, the start of its name, anywhere in the name, every word in the name, then the rest of the listing.
+function closeness(p, words, code) {
+  const name = p.name.toLowerCase(), q = words.join(' ');
+  return code.length > 1 && p.key.startsWith(code) ? 0 : name.startsWith(q) ? 1 : name.includes(q) ? 2 : words.every(w => name.includes(w)) ? 3 : 4;
+}
+function sortMatches() {
+  const sort = $('sort').value;
+  if (sort === 'name') matches.sort((a, b) => a.name.localeCompare(b.name, 'en'));
+  else if (sort === 'price-asc' || sort === 'price-desc') {
+    const dir = sort === 'price-asc' ? 1 : -1;
+    matches.sort((a, b) => a.cents && b.cents ? dir * (a.cents - b.cents) : b.cents - a.cents);
+  } else {
+    // Products named in the search come first, and featured lines lead inside each group.
+    const words = wordsOf($('search').value), code = keyOf($('search').value);
+    const group = new Map(words.length ? matches.map(p => [p, [0, 1, 1, 1, 2][closeness(p, words, code)]]) : []);
+    matches.sort((a, b) => (group.get(a) || 0) - (group.get(b) || 0) || a.tier - b.tier || a.featured_rank - b.featured_rank);
+  }
+}
+function renderActive() {
+  const chips = [];
+  const q = $('search').value.trim();
+  if (q) chips.push(['q', `Search: ${q}`]);
+  if (niche) chips.push(['industry', niche.name]);
+  if (active) chips.push(['dept', deptList().find(d => d.id === active)?.title || active]);
+  if (division) chips.push(['division', divisions.find(d => d.slug === division)?.name || division]);
+  $('activeFilters').innerHTML = chips.map(([k, v]) => `<button type="button" data-clear="${k}" aria-label="Remove filter: ${escapeHTML(v)}">${escapeHTML(v)} <span aria-hidden="true">×</span></button>`).join('')
+    + (chips.length > 1 ? '<button type="button" data-clear="all">Clear all</button>' : '');
+}
+function syncURL() {
+  const params = new URLSearchParams();
+  const q = $('search').value.trim();
+  if (q) params.set('q', q);
+  if (niche) params.set('industry', niche.id);
+  if (active) params.set('dept', active);
+  if (division) params.set('division', division);
+  if ($('sort').value !== 'featured') params.set('sort', $('sort').value);
+  const qs = params.toString();
+  // Safari refuses rapid address updates while someone types; the next keystroke catches up.
+  try { history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash); } catch {}
+}
+function runFilter() {
+  if (!products.length) return;
+  const text = $('search').value, words = wordsOf(text), code = keyOf(text);
+  matches = products.filter(p =>
+    (!niche || niche.slugs.has(p.division_slug)) &&
+    (!active || p.department === active) &&
+    (!division || division === p.division_slug) &&
+    (hasWords(p, words) || (code.length > 3 && p.key.startsWith(code))));
+  sortMatches();
+  shown = 0;
+  productGrid.replaceChildren();
+  append();
+  renderActive();
+  syncURL();
+  toggleClear();
+}
+function hideSuggest() {
+  $('suggest').hidden = true;
+  $('suggest').innerHTML = '';
+  $('search').setAttribute('aria-expanded', 'false');
+  $('search').removeAttribute('aria-activedescendant');
+  sugIndex = -1;
+}
+function paintSug() {
+  const items = [...$('suggest').children];
+  items.forEach((li, i) => {
+    li.setAttribute('aria-selected', i === sugIndex);
+    if (i === sugIndex) {
+      $('search').setAttribute('aria-activedescendant', li.id);
+      li.scrollIntoView({block:'nearest'});
+    }
+  });
+  if (sugIndex < 0) $('search').removeAttribute('aria-activedescendant');
+}
+function renderSuggest() {
+  const words = wordsOf($('search').value);
+  if (!words.length || document.activeElement !== $('search')) return hideSuggest();
+  const code = keyOf(words.join(''));
+  const source = matches.length ? matches : products.filter(p => hasWords(p, words));
+  const score = new Map(source.map(p => [p, closeness(p, words, code)]));
+  const rows = source.slice().sort((a, b) => score.get(a) - score.get(b) || a.name.localeCompare(b.name, 'en')).slice(0, 8);
+  if (!rows.length) return hideSuggest();
+  sugIndex = -1;
+  $('suggest').innerHTML = rows.map((p, i) => `<li role="option" id="sug-${i}" data-id="${p.id}" aria-selected="false"><span class="sug-name">${escapeHTML(p.name)}</span><span class="sug-meta"><code>${escapeHTML(p.sku)}</code><span>${escapeHTML(p.category)}</span></span></li>`).join('');
+  $('suggest').hidden = false;
+  $('search').setAttribute('aria-expanded', 'true');
+}
+function chooseSuggest(p) {
+  $('search').value = p.name;
+  hideSuggest();
+  const hidden = (active && p.department !== active) || (division && p.division_slug !== division) || (niche && !niche.slugs.has(p.division_slug));
+  if (hidden) apply({dept:'', industry:null, slug:'', scroll:true});
+  else {
+    runFilter();
+    toCatalogue();
+  }
+}
+const toCatalogue = () => $('catalogue').scrollIntoView({block:'start', behavior:motion()});
+function toggleClear() {
+  $('searchClear').hidden = !$('search').value;
+}
+function paintPressed() {
+  for (const card of $('deptGrid').children) card.setAttribute('aria-pressed', card.dataset.dept === active && !niche);
+  for (const button of $('deptChips').children) button.setAttribute('aria-pressed', (button.dataset.dept || '') === active && !niche);
+  for (const button of $('industryGrid').children) button.setAttribute('aria-pressed', button.dataset.industry === niche?.id);
+  $('allIndustries').setAttribute('aria-pressed', !niche);
+  for (const button of $('filters').children) {
+    if (button.tagName === 'BUTTON') button.setAttribute('aria-pressed', (button.dataset.slug || '') === division);
+  }
+}
+function applyDivFind() {
+  const q = $('divFind').value.trim().toLowerCase();
+  let found = 0;
+  for (const button of $('filters').querySelectorAll('button')) {
+    if (!button.dataset.slug) { button.hidden = false; continue; }
+    button.hidden = !!q && !button.textContent.toLowerCase().includes(q);
+    if (!button.hidden) found++;
+  }
+  $('divNone').hidden = !q || found > 0;
+}
+function renderDivisionChips() {
+  const group = niche ? niche.group : active ? divisions.filter(d => d.department === active) : divisions;
+  const key = `${niche?.id || ''}|${active}|${group.map(d => d.slug).join(',')}`;
+  const label = niche ? 'All in this industry' : active ? 'All in this department' : 'All divisions';
+  if (key !== filterKey) {
+    filterKey = key;
+    $('filters').innerHTML = `<button type="button" data-slug="">${label}</button>` + group.map(d =>
+      `<button type="button" data-slug="${escapeHTML(d.slug)}">${escapeHTML(d.name)} <b>${d.count}</b></button>`).join('');
+    $('filters').hidden = !group.length;
+    $('filters').scrollLeft = 0;
+  }
+  applyDivFind();
+  paintPressed();
+  if (division) {
+    // Bring the chosen chip into view inside its own row, without moving the page.
+    const row = $('filters'), chip = row.querySelector(`[data-slug="${CSS.escape(division)}"]`);
+    if (chip) row.scrollLeft = Math.max(0, chip.offsetLeft - row.offsetLeft - 60);
+  }
+}
+function apply({dept = '', industry = null, slug = '', scroll = false, clearSearch = false} = {}) {
+  if (clearSearch) $('search').value = '';
+  if (industry) dept = '';
+  if (slug) {
+    const found = divisions.find(d => d.slug === slug);
+    if (!found) slug = '';
+    else if (industry && !industry.slugs.has(slug)) slug = '';
+    else if (dept && found.department !== dept) slug = '';
+  }
+  niche = industry;
+  active = dept;
+  division = slug;
+  $('nicheBanner').hidden = !niche;
+  if (niche) {
+    $('nicheName').textContent = niche.name;
+    $('nicheRange').textContent = `${niche.group.length} divisions · ${niche.count} products in this industry`;
+  }
+  renderDivisionChips();
+  runFilter();
+  if (scroll) {
+    toCatalogue();
+    if (ready && !$('catalogue').contains(document.activeElement)) $('catTitle').focus({preventScroll:true});
+  }
+}
+function renderHub() {
+  const cards = departments.slice();
+  if (divisions.some(d => d.department === 'Other')) {
+    cards.push(['Other', 'Other', 'Additional industrial divisions.', 'M4 4h16v16H4ZM4 12h16M12 4v16']);
+  }
+  $('deptGrid').innerHTML = cards.map(([id, title, desc, path]) => {
+    const group = divisions.filter(d => d.department === id);
+    const count = group.reduce((sum, d) => sum + d.count, 0);
+    return `<button type="button" class="dept-card" data-dept="${id}" aria-pressed="false" aria-controls="catalogue">
+      <span class="dept-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${path}"/></svg></span>
+      <span class="dept-title">${escapeHTML(title)}</span>
+      <span class="dept-desc">${escapeHTML(desc)}</span>
+      <span class="dept-meta"><b>${group.length}</b> divisions · <b>${count}</b> products</span>
+      <span class="dept-go">Show this department</span></button>`;
+  }).join('');
+}
+function renderIndustries() {
+  $('industryGrid').innerHTML = industries.map(item => {
+    item.group = divisions.filter(d => item.slugs.has(d.slug));
+    item.count = item.group.reduce((sum, d) => sum + d.count, 0);
+    return `<button type="button" data-industry="${item.id}" aria-pressed="false" aria-controls="catalogue">${escapeHTML(item.name)} <b aria-label="${item.count} products">${item.count}</b></button>`;
+  }).join('');
+}
+function renderDeptChips() {
+  const rest = deptList().map(({id, title}) => {
+    const count = divisions.filter(d => d.department === id).reduce((sum, d) => sum + d.count, 0);
+    return `<button type="button" data-dept="${escapeHTML(id)}">${escapeHTML(title)} <b>${count}</b></button>`;
+  }).join('');
+  $('deptChips').innerHTML = '<button type="button" data-dept="">All departments</button>' + rest;
+}
+function renderBrowse() {
+  const chunks = [];
+  for (const {id, title} of deptList()) {
+    const group = divisions.filter(d => d.department === id);
+    if (!group.length) continue;
+    chunks.push(`<section class="bm-dept"><h3>${escapeHTML(title)}</h3><div class="bm-divs">${group.map(d =>
+      `<button type="button" data-dept="${escapeHTML(id)}" data-slug="${escapeHTML(d.slug)}">${escapeHTML(d.name)} <b>${d.count}</b></button>`).join('')}</div></section>`);
+  }
+  $('browseGrid').innerHTML = chunks.join('') || '<p>No divisions loaded.</p>';
+}
+function setBrowse(open) {
+  $('browseMenu').hidden = !open;
+  $('browseBtn').setAttribute('aria-expanded', String(open));
+  if (open) hideSuggest();
+}
+function setView(mode) {
+  const list = mode === 'list';
+  document.body.classList.toggle('view-list', list);
+  $('viewGrid').setAttribute('aria-pressed', String(!list));
+  $('viewList').setAttribute('aria-pressed', String(list));
+  store.set(VIEW_KEY, list ? 'list' : 'grid');
+}
+function measureHeader() {
+  document.documentElement.style.setProperty('--header-h', $('siteHeader').offsetHeight + 'px');
+}
+
+/* ---------- Messages ---------- */
+const VIEW_CART = {label: 'View quote cart', run: () => drawer()};
+// Dialogs sit in the browser's top layer, so messages have to live inside whichever one is open.
+const topHost = () => $('lightbox').open ? $('lightbox') : $('panel').open ? $('panel') : document.body;
+function toast(message, action = null) {
+  if ($('toast').parentNode !== topHost()) topHost().append($('toast'));
+  $('toastMsg').textContent = message;
+  $('toastView').hidden = !action;
+  if (action) $('toastView').textContent = action.label;
+  $('toastView').onclick = () => { $('toast').hidden = true; action?.run(); };
+  $('toast').hidden = false;
+  say(message);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $('toast').hidden = true; }, 5000);
+}
+function say(message) {
+  if ($('live').parentNode !== topHost()) topHost().append($('live'));
+  $('live').textContent = '';
+  setTimeout(() => { $('live').textContent = message; }, 80); // screen readers need a beat to notice a moved live region
+}
+const notReady = () => toast(loadFailed ? 'The catalogue did not load. Refresh the page.' : 'The catalogue is still loading.');
+function updateCardTotal(input) {
+  const art = input.closest('article');
+  const p = products[art?.dataset.id];
+  const n = Math.floor(Number(input.value));
+  if (!art || !p || !n || n < 1) return;
+  const priceEl = art.querySelector('.price');
+  if (!priceEl?.firstChild) return;
+  priceEl.firstChild.nodeValue = n > 1 ? `Est. ${lineTotal(p, quantity(n))}` : `Est. ${price(p)}`;
+  priceEl.querySelector('small').textContent = n > 1 ? `Estimate for ${quantity(n).toLocaleString('en-AU')}. Confirmed on your quote. No GST added.` : 'Confirmed on your quote. No GST added.';
+}
+
+/* ---------- The panel: product, cart, compare, quote, account and quick order share one dialog ---------- */
+let detail = null;
+const mode = () => $('panel').open ? $('panel').className : '';
+function openPanel(title, html, kind) {
+  detail = null;
+  $('toast').hidden = true;
+  setBrowse(false);
+  hideSuggest();
+  $('heading').textContent = title;
+  $('content').innerHTML = html;
+  $('request').hidden = !(kind === 'quote' || (kind === 'drawer' && cart.size));
+  $('foot').hidden = !(kind === 'drawer' && cart.size);
+  $('panel').className = kind;
+  if (!$('panel').open) $('panel').showModal();
+  $('panel').scrollTop = 0;
+  if (kind === 'quote') (firstMissing() || $('request').elements.notes).focus({preventScroll:true});
+  else $('close').focus();
+}
+function thumbs(p, i, attr) {
+  const g = p.gallery;
+  return g.map((x, k) => `<button type="button" ${attr}="${k}" aria-label="Photo ${k + 1}: ${escapeHTML(viewLabel(g, k))}" aria-current="${k === i}"><img src="${escapeHTML(x.src)}" alt="" loading="lazy"></button>`).join('');
+}
+function viewer(p, i) {
+  const g = p.gallery;
+  const n = g.length;
+  return `<div class="viewer"><div class="vmain"><button type="button" class="vopen" id="vopen" aria-label="Enlarge photos of ${escapeHTML(p.name)}"><img id="vimg" src="${escapeHTML(g[i].src)}" alt="${escapeHTML(p.name)} — ${escapeHTML(viewLabel(g, i))}"><span class="vhint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>Enlarge</span></button>`
+    + (n > 1 ? `<button type="button" class="slide prev" data-vslide="-1" aria-label="Previous photo">‹</button><button type="button" class="slide next" data-vslide="1" aria-label="Next photo">›</button><span class="counter" id="vcount">${i + 1} / ${n}</span>` : '')
+    + `</div><p class="vcap" id="vcap">${escapeHTML(viewLabel(g, i))}</p>`
+    + (n > 1 ? `<div class="thumbs" role="group" aria-label="Product photos">${thumbs(p, i, 'data-vthumb')}</div>` : '')
+    + `<p class="photo-note">${escapeHTML(photoNote(p))}</p></div>`;
+}
+function setDetailSlide(i) {
+  if (!detail) return;
+  const {p} = detail;
+  const g = p.gallery;
+  i = wrap(i, g.length);
+  detail.i = i;
+  const img = $('vimg');
+  img.src = g[i].src;
+  img.alt = `${p.name} — ${viewLabel(g, i)}`;
+  $('vcap').textContent = viewLabel(g, i);
+  if ($('vcount')) $('vcount').textContent = `${i + 1} / ${g.length}`;
+  for (const thumb of $('content').querySelectorAll('[data-vthumb]')) {
+    const on = +thumb.dataset.vthumb === i;
+    thumb.setAttribute('aria-current', on);
+    if (on) thumb.scrollIntoView({block:'nearest', inline:'nearest'});
+  }
+}
+function openDetail(p, i = 0) {
+  i = Math.min(Math.max(0, i), p.gallery.length - 1);
+  const pack = packs.get(p);
+  calc = {p, tier: 'unit', n: 1, per: pack?.per || 0, load: Object.fromEntries(TIERS.map(t => [t.id, pack?.box === t.id ? pack.load : t.load]))};
+  openPanel(p.name, `<div class="pd"><div class="pd-media">${viewer(p, i)}</div>
+  <div class="pd-info">${info(p)}<p class="pd-blurb">${escapeHTML(p.blurb)}</p>
+  <ul class="pd-specs">${p.specs.map(s => `<li>${escapeHTML(s)}</li>`).join('')}</ul>
+  <div class="price">Est. ${price(p)} <span class="per">each</span><small>Confirmed on your quote. No GST added.</small><small class="ship-note">${SHIP_NOTE}</small></div>
+  ${calcHTML()}
+  <div class="card-foot">${compareBox(p)}<button type="button" class="linkish" id="oneQuote">Quote this item only</button></div></div></div>`, 'detail');
+  detail = {p, i};
   paintCalc();
 }
-function addCalc(e){
-  e.preventDefault();
-  const {p,units,target}=calcState();
-  if(!p||Number.isNaN(target)) return $(p?'calc-target':'calc-product').focus();
-  if(target&&target<p.price_num) targets.set(p.sku,target);
-  change(p.sku,(cart.get(p.sku)||0)+units);
-  announce(`Added ${num(units)} × ${plainName(p)}${target&&target<p.price_num?' with your target price':''}.`);
+
+// Volume calculator. Uses the list estimate unless a rate has been approved in VOLUME_RATES.
+let calc = null;
+const tierUnits = id => id === 'unit' ? 1 : id === 'pallet' ? calc.per : calc.per * calc.load[id];
+const tierPack = id => id === 'unit' || !calc.per ? undefined : id === 'pallet' ? {per: calc.per} : {per: calc.per, box: id, load: calc.load[id]};
+const presetHTML = tier => (tierById(tier).load ? [1, 2, 3, 4, 5, 10] : presets).map(n => `<button type="button" data-preset="${n}">${n}</button>`).join('');
+function calcHTML() {
+  return `<form class="calc" id="calc" novalidate>
+  <h3 id="calcTitle">Volume, pallet and container estimate</h3>
+  <div class="tiers" role="radiogroup" aria-labelledby="calcTitle">${TIERS.map(t => `<label class="tier"><input type="radio" name="tier" value="${t.id}"${t.id === calc.tier ? ' checked' : ''}><span class="t-name">${t.name}</span><span class="t-units" data-units="${t.id}"></span><span class="t-total" data-total="${t.id}"></span></label>`).join('')}</div>
+  <div class="calc-in"><label><span id="unitsLabel"></span><input id="units" type="number" min="1" max="999999" value="${calc.n}" inputmode="numeric"></label>
+  <label>Units per pallet<input id="perPallet" type="number" min="1" max="99999" value="${calc.per || ''}" placeholder="Not set" inputmode="numeric"></label>
+  <label id="loadWrap" hidden>Pallets per container<input id="perLoad" type="number" min="1" max="99" inputmode="numeric"></label></div>
+  <div class="qty-presets" id="presets" role="group" aria-label="Quick quantities">${presetHTML('unit')}</div>
+  <div class="calc-out" aria-live="polite"><strong id="calcTotal"></strong><span id="calcMath"></span></div>
+  <p class="calc-note">Estimated in AUD. ${SHIP_NOTE}. No GST added. <span id="calcRate"></span></p>
+  <button type="submit" class="primary" id="include"></button></form>`;
+}
+function paintCalc() {
+  const {p, tier, n, per, load} = calc;
+  for (const t of TIERS) {
+    const units = tierUnits(t.id);
+    $('content').querySelector(`[data-units="${t.id}"]`).textContent = t.id === 'unit' ? 'List estimate, each'
+      : t.id === 'pallet' ? (per ? plural(per, 'unit') : 'Enter units per pallet')
+        : per ? `${plural(load[t.id], 'pallet')}, ${plural(units, 'unit')}` : `About ${plural(load[t.id], 'pallet')}`;
+    $('content').querySelector(`[data-total="${t.id}"]`).textContent = !units ? '' : p.cents ? money(lineCents(p, units, tierPack(t.id))) : 'On request';
+  }
+  const t = tierById(tier), units = quantity(tierUnits(tier) * n), known = tierUnits(tier) > 0, pack = tierPack(tier);
+  const rate = known ? VOLUME_RATES[tierOf(units, pack)] : 0;
+  $('unitsLabel').textContent = t.many;
+  $('loadWrap').hidden = !t.load;
+  if (t.load && document.activeElement !== $('perLoad')) $('perLoad').value = load[tier];
+  $('perPallet').classList.toggle('want', !known);
+  $('calcTotal').textContent = !known ? 'Pack size needed' : p.cents ? `Est. ${money(lineCents(p, units, pack))}` : 'Price on request';
+  $('calcMath').textContent = !known ? 'Enter the units per pallet, or ask us to confirm the pack size on your quote.'
+    : p.cents ? `${plural(units, 'unit')} × ${money(unitCents(p, units, pack))}${pack ? ` · ${packText(units, pack)}` : ''}` : plural(units, 'unit');
+  $('calcRate').textContent = rate ? `Includes the ${rate}% ${t.name.toLowerCase()} rate.` : 'Volume, pallet and container rates are confirmed on your written quote.';
+  $('include').textContent = !known ? `Request ${t.name.toLowerCase()} pricing` : units === 1 ? 'Add to quote cart' : `Add ${plural(units, 'unit')} to quote cart`;
+}
+function readCalc(el) {
+  const n = Math.floor(Number(el.value)) || 0;
+  if (el.name === 'tier') { calc.tier = el.value; $('presets').innerHTML = presetHTML(calc.tier); }
+  else if (el.id === 'units') calc.n = quantity(n);
+  else if (el.id === 'perPallet') calc.per = Math.min(99999, Math.max(0, n));
+  else if (el.id === 'perLoad') calc.load[calc.tier] = Math.min(99, Math.max(1, n));
+  paintCalc();
+}
+function submitCalc() {
+  const {p, tier, n} = calc, each = tierUnits(tier);
+  if (!each) {
+    quote([]);
+    const notes = $('request').elements.notes;
+    const ask = `Please quote ${plural(n, tierById(tier).one)} of ${p.name} (${p.sku}) and confirm the units per pallet.`;
+    if (!notes.value.includes(ask)) notes.value = [notes.value.trim(), ask].filter(Boolean).join('\n');
+    refresh();
+    return;
+  }
+  const pack = tierPack(tier);
+  if (pack) packs.set(p, pack);
+  add(p, quantity(each * n));
 }
 
-/* ---------- 10 Comparison ---------- */
-const MAX_COMPARE=4;
-let picked=[];
-// Listed details are grouped by topic and shown word for word. Nothing is converted or filled in.
+/* ---------- Photo lightbox: a native scroll-snap track, so touch swipes and button clicks share one mechanism ---------- */
+let lb = null;
+function openLightbox(p, i) {
+  const g = p.gallery;
+  lb = {p, i, goal: i, zoom: false, x: 50, y: 50, last: null};
+  $('lbTitle').textContent = p.name;
+  $('lbNote').textContent = photoNote(p);
+  $('lbTrack').innerHTML = g.map((x, k) => `<figure class="lb-slide"><img src="${escapeHTML(x.src)}" alt="${escapeHTML(p.name)} — ${escapeHTML(viewLabel(g, k))}" draggable="false" decoding="async"></figure>`).join('');
+  $('lbThumbs').innerHTML = thumbs(p, i, 'data-lb');
+  for (const id of ['lbPrev', 'lbNext', 'lbCount', 'lbThumbs']) $(id).hidden = g.length < 2;
+  $('lightbox').showModal();
+  $('lbClose').focus();
+  showSlide(i, true);
+}
+function showSlide(i, instant = false) {
+  const n = lb.p.gallery.length, to = wrap(i, n), track = $('lbTrack');
+  setZoom(false);
+  lb.i = to;
+  // Ignore scroll positions passed on the way to the chosen photo. Already there means there is nothing to wait for.
+  lb.goal = Math.abs(track.scrollLeft - to * track.clientWidth) < 2 ? null : to;
+  track.scrollTo({left: to * track.clientWidth, behavior: instant || to !== i ? 'instant' : motion()});
+  paintLightbox();
+}
+function paintLightbox() {
+  const g = lb.p.gallery;
+  $('lbCount').textContent = `${lb.i + 1} of ${g.length}`;
+  $('lbCap').textContent = viewLabel(g, lb.i);
+  [...$('lbTrack').children].forEach((slide, k) => slide.setAttribute('aria-hidden', k !== lb.i));
+  [...$('lbThumbs').children].forEach((thumb, k) => {
+    thumb.setAttribute('aria-current', k === lb.i);
+    if (k === lb.i) thumb.scrollIntoView({block: 'nearest', inline: 'nearest'});
+  });
+}
+function setZoom(on, x = 50, y = 50) {
+  lb.zoom = on;
+  $('lbStage').classList.toggle('zoomed', on);
+  $('lbZoom').textContent = on ? 'Zoom out' : 'Zoom in';
+  panTo(x, y);
+}
+function panTo(x, y) {
+  lb.x = Math.min(100, Math.max(0, x));
+  lb.y = Math.min(100, Math.max(0, y));
+  const img = $('lbTrack').children[lb.i]?.firstElementChild;
+  if (img) img.style.transformOrigin = `${lb.x}% ${lb.y}%`;
+}
+const lbPoint = e => {
+  const r = $('lbTrack').getBoundingClientRect();
+  return [(e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100];
+};
+
+/* ---------- Comparison ---------- */
+// Listed details are filed by topic and shown word for word. Nothing is converted or filled in.
 // "33 CFM at 8 bar" belongs under both flow rate and pressure, so a detail goes under every topic it covers.
 // Units are matched exactly, capitals included, so R134a gas is not read as 134 amps.
 const unit = list => new RegExp(`\\d[\\s-]?(?:${list})(?![\\w/²³]|\\sper\\s(?:hour|min))`);
 const TOPICS = [
-  ['Warranty',/\bwarranty\b|\bguarantee\b/i],
-  ['Power',unit('kW|W|HP|hp')],
-  ['Electrical',/\d\s?(?:V|A|Ah|kVA|Hz|[Aa]mps?)\b|\b(?:[Ss]ingle|[Tt]hree|1|3)[- ][Pp]hase/],
-  ['Pressure',/\d\s?(?:m?bar|psi|[MkK]Pa)\b/i],
-  ['Flow rate',/\bCFM\b|\bLPM\b|\bair\s?flow\b|(?:L|m³)\/(?:min|hr?)\b/i],
-  ['Speed and work rate',/\brpm\b|\bmm\/s|\bm\/min\b|\bkm\/h\b|m²\s?(?:\/|per\s)h/i],
-  ['Load and weight',unit('kgf?|[Tt]onnes?|t|g')],
-  ['Volume',unit('L|m[Ll]|[Ll]itres?|[Gg]allons?')],
-  ['Temperature',/°[CF]\b/],
-  ['Size and range',unit('mm\\/m|mm|cm|m²|m³|m|[Ii]nch(?:es)?|[µμ]m|[Mm]icrons?')],
-  ['Standards',/\b(?:AS|NZS|AS\/NZS|ADR|ISO|EN|IEC)\s?\d(?!\d*\staper)|\bCE\b|\bIP\s?\d\d|\bATEX\b|\bIECEx\b|\b[Cc]ertif/],
-  ['Other details',/(?!)/]
+  ['Power', unit('kW|W|HP|hp')],
+  ['Electrical', /\d\s?(?:V|A|Ah|kVA|Hz|[Aa]mps?)\b|\b(?:[Ss]ingle|[Tt]hree|1|3)[- ][Pp]hase/],
+  ['Pressure', /\d\s?(?:m?bar|psi|[MkK]Pa)\b/i],
+  ['Flow rate', /\bCFM\b|\bLPM\b|\bair\s?flow\b|(?:L|m³)\/(?:min|hr?)\b/i],
+  ['Speed and work rate', /\brpm\b|\bmm\/s|\bm\/min\b|\bkm\/h\b|m²\s?(?:\/|per\s)h/i],
+  ['Load and weight', unit('kgf?|[Tt]onnes?|t|g')],
+  ['Volume', unit('L|m[Ll]|[Ll]itres?|[Gg]allons?')],
+  ['Temperature', /°[CF]\b/],
+  ['Size and range', unit('mm\\/m|mm|cm|m²|m³|m|[Ii]nch(?:es)?|[µμ]m|[Mm]icrons?')],
+  ['Standards', /\b(?:AS|NZS|AS\/NZS|ADR|ISO|EN|IEC)\s?\d(?!\d*\staper)|\bCE\b|\bIP\s?\d\d|\bATEX\b|\bIECEx\b|\b[Cc]ertif/],
+  ['Warranty', /\bwarranty\b|\bguarantee\b/i],
+  ['Other details', /(?!)/]
 ];
-function topicsOf(p){
-  const out={};
+function topicsOf(p) {
+  const out = {};
   // Commas separate details, except inside brackets and in runs of figures such as "24, 36, 48 and 80 V".
-  for(const part of p.specs.flatMap(s=>s.split(/[,;]\s+(?![^(]*\)|\d+(?:,\s|\s(?:and|or)\b))|\s\|\s/)).map(s=>s.trim()).filter(Boolean)){
-    const names=TOPICS.filter(([,test])=>test.test(part)).map(([name])=>name);
-    if(!names.length) names.push(/\bmotor\b/i.test(part)?'Power':'Other details');
-    for(const name of names) (out[name]??=[]).push(part);
+  for (const part of p.specs.flatMap(s => s.split(/[,;]\s+(?![^(]*\)|\d+(?:,\s|\s(?:and|or)\b))|\s\|\s/)).map(s => s.trim()).filter(Boolean)) {
+    const names = TOPICS.filter(([, test]) => test.test(part)).map(([name]) => name);
+    if (!names.length) names.push(/\bmotor\b/i.test(part) ? 'Power' : 'Other details');
+    for (const name of names) (out[name] ??= []).push(part);
   }
   return out;
 }
-function toggleCompare(sku){
-  if(picked.includes(sku)) picked=picked.filter(s=>s!==sku);
-  else if(picked.length>=MAX_COMPARE) return announce(`You can compare ${MAX_COMPARE} products at a time. Remove one first.`,{label:'Open comparison',act:openCompare});
-  else picked.push(sku);
+const cmp = {qty: 1, only: false};
+function toggleCompare(p, on) {
+  if (on && !compare.includes(p.id)) {
+    if (compare.length >= COMPARE_MAX) {
+      toast(`You can compare up to ${COMPARE_MAX} products. Remove one first.`, {label: 'Open comparison', run: openCompare});
+      return paintCompare();
+    }
+    compare.push(p.id);
+    say(`${p.name} added to compare. ${compare.length} of ${COMPARE_MAX}.`);
+  } else if (!on) compare = compare.filter(id => id !== p.id);
   paintCompare();
-  announce(picked.includes(sku)?`${plainName(items.get(sku))} added to compare. ${picked.length} of ${MAX_COMPARE} chosen.`:`${plainName(items.get(sku))} removed from compare.`,{quiet:true});
 }
-function paintCompare(){
-  store.set(COMPARE_KEY,picked);
-  for(const el of document.querySelectorAll('[data-do=compare]')){
-    const p=items.get(el.closest('[data-sku]').dataset.sku), on=String(picked.includes(p.sku));
-    if(el.getAttribute('aria-pressed')!==on){const had=el===document.activeElement; el.insertAdjacentHTML('afterend',compareButton(p)); const now=el.nextElementSibling; el.remove(); if(had) now.focus({preventScroll:true})}
+function paintCompare({save = true} = {}) {
+  const n = compare.length;
+  $('tray').hidden = !n;
+  document.body.classList.toggle('has-tray', n > 0);
+  $('trayItems').innerHTML = compare.map(id => products[id]).map(p => `<li><img src="${escapeHTML(p.gallery[0].src)}" alt=""><button type="button" data-uncompare="${p.id}" aria-label="Remove ${escapeHTML(p.name)} from compare">×</button></li>`).join('');
+  $('trayText').textContent = n === 1 ? 'Add another product to compare' : `${n} of ${COMPARE_MAX} products to compare`;
+  for (const box of document.querySelectorAll('[data-compare]')) box.checked = compare.includes(+box.dataset.compare);
+  if (save) store.set(COMPARE_KEY, compare.map(id => products[id].sku));
+}
+function compareRows(items) {
+  const rows = [];
+  const row = (label, cells, keys = cells) => rows.push({label, cells, same: items.length > 1 && keys.every(k => k === keys[0])});
+  const priced = items.map(p => p.cents).filter(Boolean), low = Math.min(...priced), spread = priced.length > 1 && Math.max(...priced) > low;
+  row('Est. unit price', items.map(p => `<b class="cmp-price">${price(p)}</b>` + (!spread || !p.cents ? '' : p.cents === low ? '<small class="best">Lowest estimate</small>'
+    : `<small>${money(p.cents - low)} more${p.cents < low * 3 ? ` (${Math.round((p.cents / low - 1) * 100) || '<1'}%)` : ''}</small>`)), items.map(p => p.cents));
+  if (cmp.qty > 1) row(`Est. total for ${cmp.qty.toLocaleString('en-AU')}`, items.map(p => `<b class="cmp-price">${lineTotal(p, cmp.qty)}</b>`));
+  row('SKU', items.map(p => `<code>${escapeHTML(p.sku)}</code>`));
+  row('Division', items.map(p => escapeHTML(p.category)));
+  const topics = items.map(topicsOf);
+  for (const [name] of TOPICS) {
+    if (!topics.some(t => t[name])) continue;
+    row(name, topics.map(t => t[name] ? `<ul>${t[name].map(s => `<li>${escapeHTML(s)}</li>`).join('')}</ul>` : '<span class="none">Not listed</span>'));
   }
-  $('tray').hidden=!picked.length;
-  $('tray').innerHTML=picked.length?`<div class="tray-items">${picked.map(sku=>{const p=items.get(sku); return `<button type="button" data-do="uncompare" data-id="${esc(sku)}" aria-label="Remove ${title(p)} from compare">${thumb(p)}${icon('close')}</button>`}).join('')}</div>
-    <button type="button" class="solid" data-do="open-compare">${picked.length>1?`Compare ${picked.length} products`:'Choose one more'}</button><button type="button" class="link" data-do="clear-compare">Clear</button>`:'';
-  if($('compare').open) drawCompare();
+  return rows;
 }
-function openCompare(){drawCompare(); openDialog('compare')}
-function drawCompare(){
-  const list=picked.map(sku=>items.get(sku)), low=Math.min(...list.map(p=>p.price_num)), topics=list.map(topicsOf), onlyDiff=$('compare-diff')?.checked;
-  const rows=[
-    ['Est. price each',list.map(p=>`<b class="cmp-price">${money(p.price_num)}</b><small>${list.length<2?'':p.price_num===low?'Lowest price here':`${money(p.price_num-low)} more than the lowest`}</small><small class="ship-note">${SHIP_NOTE}</small>`),list.map(p=>p.price_num)],
-    ['Division',list.map(p=>esc(p.category)),list.map(p=>p.category)],
-    ...TOPICS.map(([name])=>[name,topics.map(t=>t[name]?t[name].map(esc).join('<br>'):'<span class="muted">Not listed</span>'),topics.map(t=>(t[name]||[]).join())]).filter(([,,raw])=>raw.some(Boolean)),
-    ['About',list.map(p=>esc(p.blurb)),list.map(p=>p.blurb)]
-  ].filter(([,,raw])=>!onlyDiff||new Set(raw).size>1);
-  $('compare').innerHTML=`<div class="dlg-head"><h2 id="compare-title">Compare products</h2>${closeButton}</div><p class="sr" role="status" data-live></p>
-    <div class="cmp-tools">${list.length<MAX_COMPARE?`<div class="field" data-combo><input id="compare-add" type="text" aria-label="Add a product to compare" placeholder="Add a product by name or SKU"></div>`:`<p>${MAX_COMPARE} products chosen, the most you can compare at once.</p>`}
-    ${list.length>1?`<label class="check"><input type="checkbox" id="compare-diff"${onlyDiff?' checked':''}><span>Only show differences</span></label>`:''}</div>
-    ${list.length?`<div class="cmp-scroll" tabindex="0" role="region" aria-label="Comparison table"><table class="cmp"><thead><tr><td></td>${list.map(p=>`<th scope="col" data-sku="${esc(p.sku)}">${thumb(p)}<button type="button" class="title" data-do="detail">${title(p)}</button><code>${esc(p.sku)}</code><button type="button" class="link" data-do="uncompare" data-id="${esc(p.sku)}">Remove</button></th>`).join('')}</tr></thead>
-      <tbody>${rows.map(([name,cells])=>`<tr><th scope="row">${name}</th>${cells.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}
-      <tr><th scope="row">Quantity</th>${list.map(p=>`<td data-sku="${esc(p.sku)}"><div data-buy>${qtyControl(1,{label:`Quantity of ${title(p)}`})}<button type="button" class="solid" data-do="add">Add to quote cart</button></div></td>`).join('')}</tr></tbody></table></div>`
-    :'<div class="empty"><h3>Nothing to compare yet</h3><p>Add up to four products above, or choose Compare on any product in the catalogue.</p></div>'}`;
-  if($('compare-add')) suggest($('compare-add'),{find:t=>productsFor(t).filter(o=>!picked.includes(o.p.sku)),pick:({p})=>{toggleCompare(p.sku); $('compare-add')?.focus()}});
-  if($('compare-diff')) $('compare-diff').onchange=()=>{drawCompare(); $('compare-diff').focus()};
+function compareHTML() {
+  const items = compare.map(id => products[id]);
+  if (!items.length) return `<p class="panel-lead">Nothing to compare yet. Tick Compare on any product, then open it here.</p><div class="actions"><button type="button" class="btn-quiet" id="browse">Browse the catalogue</button></div>`;
+  const last = items[items.length - 1];
+  const options = products.filter(p => p.division_slug === last.division_slug && !compare.includes(p.id)).sort((a, b) => a.name.localeCompare(b.name, 'en'));
+  return `<div class="cmp-bar"><label>Quantity<input type="number" id="cmpQty" min="1" max="999999" value="${cmp.qty}" inputmode="numeric"></label>
+  ${items.length < COMPARE_MAX && options.length ? `<label class="cmp-pick">Add from ${escapeHTML(last.category)}<select id="cmpAdd"><option value="">Choose a product</option>${options.map(p => `<option value="${p.id}">${escapeHTML(p.name)}</option>`).join('')}</select></label>` : ''}
+  ${items.length > 1 ? `<label class="cmp"><input type="checkbox" id="cmpOnly"${cmp.only ? ' checked' : ''}>Only show differences</label>` : ''}</div>
+  <div class="cmp-scroll" tabindex="0" role="region" aria-label="Product comparison">${compareTable(items)}</div>
+  <p class="fine">Estimated unit prices in AUD, confirmed on your quote. ${SHIP_NOTE}. No GST added. Specifications are shown as listed.</p>`;
 }
-
-/* ---------- 11 Product details and photo viewer ---------- */
-let view={p:null,i:0};
-const wrap = (i,n) => ((i%n)+n)%n;
-function galleryHTML(){
-  const {p,i}=view, g=p.gallery;
-  if(!g.length) return `<div class="stage">${picture(p)}</div>`;
-  return `<div class="stage"><button type="button" data-do="zoom" aria-label="Open this photo full screen">${picture(p,i)}<span class="open-full">${icon('expand')}Full screen</span></button>
-    ${p.photocap?`<small class="tag">${esc(p.photocap)}</small>`:''}${g.length>1?arrows():''}</div>
-    ${thumbs()}<p class="photo-note">${esc(p.photo_note||'')}</p>`;
+function compareTable(items) {
+  const rows = compareRows(items), shownRows = cmp.only ? rows.filter(r => !r.same) : rows;
+  return `<table class="cmp-table" style="--n:${items.length}">
+  <thead><tr><td></td>${items.map(p => `<th scope="col"><img src="${escapeHTML(p.gallery[0].src)}" alt=""><button type="button" class="linkish" data-cmp-open="${p.id}">${escapeHTML(p.name)}</button><button type="button" class="btn-text" data-uncompare="${p.id}">Remove<span class="sr-only"> ${escapeHTML(p.name)}</span></button></th>`).join('')}</tr></thead>
+  <tbody>${shownRows.map(r => `<tr${r.same ? ' class="same"' : ''}><th scope="row">${r.label}</th>${r.cells.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+  <tfoot><tr><td></td>${items.map(p => `<td><button type="button" class="primary" data-cmp-add="${p.id}">Add ${cmp.qty > 1 ? cmp.qty.toLocaleString('en-AU') + ' ' : ''}to quote<span class="sr-only">: ${escapeHTML(p.name)}</span></button></td>`).join('')}</tr></tfoot></table>`;
 }
-const arrows = () => `<button type="button" class="slide prev" data-do="turn" data-n="-1" aria-label="Previous photo">${icon('left')}</button><button type="button" class="slide next" data-do="turn" data-n="1" aria-label="Next photo">${icon('right')}</button>`;
-const thumbs = () => view.p.gallery.length<2?'':`<div class="thumbs" role="group" aria-label="Photos of this product">${view.p.gallery.map((im,k)=>`<button type="button" data-do="photo" data-n="${k}" aria-pressed="${k===view.i}"><img src="${esc(im.src)}" alt="" width="640" height="480">${esc(im.view)}</button>`).join('')}</div>`;
-function openDetail(sku,i=0){
-  const p=items.get(sku);
-  if(!p) return;
-  view={p,i:Math.min(Number(i)||0,Math.max(0,p.gallery.length-1))};
-  $('detail').innerHTML=`<div class="dlg-head">${meta(p)}${closeButton}</div><p class="sr" role="status" data-live></p>
-    <div class="detail-grid" data-sku="${esc(p.sku)}"><div id="gallery">${galleryHTML()}</div>
-    <div class="detail-text">${p.badge?`<small class="tag badge">${esc(p.badge)}</small>`:''}<h2 id="detail-title">${title(p)}</h2><p>${esc(p.blurb)}</p>
-    <h3>Listed specifications</h3>${specs(p.specs)}${price(p)}
-    <div class="buy" data-buy>${qtyControl()}<button type="button" class="primary" data-do="add">Add to quote cart</button><button type="button" data-do="quick">Quote this quantity</button></div>
-    <div class="card-links">${compareButton(p)}<button type="button" class="link" data-do="bulk-price">Work out a bulk order</button></div>
-    <p class="detail-links"><a href="/products/${esc(p.sku.toLowerCase())}/">Full product page</a><a href="${storefront(p.division_slug)}" target="_blank" rel="noopener">${esc(p.category)} storefront</a></p></div></div>`;
-  openDialog('detail');
+function openCompare() {
+  openPanel('Compare products', compareHTML(), 'compare');
 }
-function turnTo(i,focus){
-  view.i=wrap(i,view.p.gallery.length);
-  if($('lightbox').open) drawLightbox();
-  if($('detail').open) $('gallery').innerHTML=galleryHTML();
-  const box=$($('lightbox').open?'lightbox':'detail');
-  if(focus) box.querySelector(focus)?.focus({preventScroll:true});
-  box.querySelector('.thumbs [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
-  announce(`Photo ${view.i+1} of ${view.p.gallery.length}: ${view.p.gallery[view.i].view}`,{quiet:true});
-}
-function openLightbox(){drawLightbox(); $('lightbox').showModal(); $('lightbox').querySelector('[data-do=magnify]').focus()}
-function drawLightbox(){
-  const {p,i}=view, n=p.gallery.length;
-  $('lightbox').innerHTML=`<div class="lb-bar"><p><b>${title(p)}</b><span>${esc(p.gallery[i].view)}${n>1?`, photo ${i+1} of ${n}`:''}</span></p><button type="button" data-do="magnify" aria-pressed="false">Zoom in</button>${closeButton}</div><p class="sr" role="status" data-live></p>
-    <div class="lb-stage" data-do="magnify"><img src="${esc(p.gallery[i].src)}" alt="${esc(altFor(p,i))}" draggable="false"></div>${n>1?arrows():''}
-    <div class="lb-foot">${thumbs()}<p class="photo-note">${esc([p.photocap,p.photo_note].filter(Boolean).join('. '))}</p></div>`;
-}
-function magnify(e){
-  const stage=$('lightbox').querySelector('.lb-stage'), on=!stage.classList.contains('zoomed'), b=$('lightbox').querySelector('button[data-do=magnify]');
-  const r=stage.getBoundingClientRect(), fx=e?.clientX?(e.clientX-r.left)/r.width:.5, fy=e?.clientX?(e.clientY-r.top)/r.height:.5;
-  stage.classList.toggle('zoomed',on);
-  b.setAttribute('aria-pressed',on);
-  b.textContent=on?'Zoom out':'Zoom in';
-  if(on) panTo(stage,fx,fy);
-}
-function panTo(stage,fx,fy){stage.scrollLeft=fx*(stage.scrollWidth-stage.clientWidth); stage.scrollTop=fy*(stage.scrollHeight-stage.clientHeight)}
-
-/* ---------- 12 Trade details and forms ---------- */
-const DETAIL_FIELDS=['Company name','Your ABN','Contact name','Email','Phone','Delivery city and country','Trade account reference'];
-const MISSING={'Company name':'Enter your company name.','Contact name':'Enter a contact name.','Email':'Enter an email address.','Name':'Enter your name.','Company':'Enter your company name.','Message':'Tell us what you need.'};
-// Every ABN carries a check digit pair, so typing mistakes can be caught without looking it up.
-function validAbn(text){
-  const d=text.replace(/\D/g,'');
-  return d.length===11&&[10,1,3,5,7,9,11,13,15,17,19].reduce((s,w,i)=>s+w*(Number(d[i])-(i?0:1)),0)%89===0;
-}
-const tidyAbn = text => text.replace(/\D/g,'').replace(/^(\d\d)(\d{3})(\d{3})(\d{3})$/,'$1 $2 $3 $4');
-function fieldError(el,text){
-  el.closest('label').querySelector('.err')?.remove();
-  text?el.setAttribute('aria-invalid','true'):el.removeAttribute('aria-invalid');
-  if(text) el.insertAdjacentHTML('afterend',`<small class="err">${esc(text)}</small>`);
-}
-function checkField(el){
-  const v=el.value.trim();
-  const text=el.required&&!v?MISSING[el.name]||'Fill in this field.'
-    :el.type==='email'&&v&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'Enter the full email address, including the part after the @ sign.'
-    :el.name==='Your ABN'&&v&&!validAbn(v)?'Check this ABN. It needs 11 digits, and these do not add up to a valid number.':'';
-  fieldError(el,text);
-  if(!text&&el.name==='Your ABN'&&v) el.value=tidyAbn(v);
-  return !text;
-}
-const checkForm = form => [...form.elements].filter(el=>el.name).map(checkField).every(Boolean);
-const clearErrors = form => {for(const el of form.elements) if(el.name) fieldError(el,'')};
-function focusError(form){
-  const el=form.querySelector('[aria-invalid=true]');
-  el?.focus({preventScroll:true});
-  el?.closest('label').scrollIntoView({block:'center',behavior:glide()});
+function renderCompare(focusId) {
+  const scroll = $('content').querySelector('.cmp-scroll'), left = scroll?.scrollLeft || 0, top = scroll?.scrollTop || 0;
+  $('content').innerHTML = compareHTML();
+  $('content').querySelector('.cmp-scroll')?.scrollTo(left, top);
+  ($(focusId) || $('content').querySelector('[data-uncompare]') || $('close')).focus();
 }
 
-const savedDetails = () => {const d=store.get(DETAILS_KEY,null); return d&&typeof d==='object'?d:null};
-function fillDetails(){
-  const d=savedDetails();
-  if(d){
-    for(const name of DETAIL_FIELDS){const el=$('fields').elements[name]; if(!el.value.trim()&&typeof d[name]==='string') el.value=d[name]}
-    for(const [to,from] of [['Name','Contact name'],['Company','Company name'],['Email','Email']]){const el=$('enquiry-form').elements[to]; if(!el.value.trim()&&typeof d[from]==='string') el.value=d[from]}
-  }
-  $('account-state').textContent=d?.['Company name']||'Save once, reuse on quotes';
-  $('account-forget').hidden=!d;
+/* ---------- Quote cart ---------- */
+function add(p, q) {
+  cart.set(p, quantity((cart.get(p) || 0) + q));
+  sync();
+  const name = p.name.length > 72 ? p.name.slice(0, 69) + '…' : p.name;
+  toast(`Added ${q.toLocaleString('en-AU')} × ${name}`, VIEW_CART);
 }
-function saveDetails(form){
-  const d={};
-  for(const name of DETAIL_FIELDS) d[name]=form.elements[name].value.trim();
-  return store.set(DETAILS_KEY,d);
+function sync({save = true} = {}) {
+  const rows = lines(), units = rows.reduce((sum, row) => sum + row.q, 0), sum = total(rows);
+  $('count').textContent = units > 99999 ? '99,999+' : units.toLocaleString('en-AU');
+  $('estimate').innerHTML = `<span>Est. ${sum}</span><span>Excludes shipping</span>`;
+  $('cart').setAttribute('aria-label', `Trade Quote Cart, ${plural(units, 'unit')}, estimated ${sum}. ${SHIP_NOTE}`);
+  for (const p of packs.keys()) if (!cart.has(p)) packs.delete(p);
+  if (save) store.set(CART_KEY, rows.map(({p, q}) => packs.has(p) ? [p.sku, q, packs.get(p)] : [p.sku, q]));
 }
-function rememberDetails(){if($('remember').checked&&$('fields').elements['Company name'].value.trim()&&saveDetails($('fields'))) fillDetails()}
-function openAccount(){
-  const d=savedDetails()||buyer();
-  for(const name of DETAIL_FIELDS) $('account-form').elements[name].value=typeof d[name]==='string'?d[name]:'';
-  clearErrors($('account-form'));
-  $('account-status').textContent='';
-  $('account-forget').hidden=!savedDetails();
-  openDialog('account');
-}
-function submitAccount(e){
-  e.preventDefault();
-  if(!checkForm(e.target)) return focusError(e.target);
-  const ok=saveDetails(e.target);
-  for(const name of DETAIL_FIELDS) $('fields').elements[name].value=e.target.elements[name].value;
-  if(ok) fillDetails();
-  $('account-status').className='full '+(ok?'ok':'err');
-  $('account-status').textContent=ok?'Saved. Your next quote is already filled in.':'This browser is blocking storage, so these details last only while this page is open.';
-}
-function forgetAccount(){
-  store.drop(DETAILS_KEY);
-  $('account-form').reset();
-  for(const name of DETAIL_FIELDS) $('fields').elements[name].value='';
-  for(const name of ['Name','Company','Email']) $('enquiry-form').elements[name].value='';
-  fillDetails();
-  $('account-status').className='full ok';
-  $('account-status').textContent='Removed from this browser.';
-  $('account-form').elements['Company name'].focus();
-}
-
-const enquiryText = () => ['Trade enquiry for Factory Business Automation','',...Array.from(new FormData($('enquiry-form')),([k,v])=>`${k}: ${String(v).trim()}`),'','Every Voice Pty Ltd (ABN 37 696 098 218) issues an ABN Invoice. This is not a GST Tax Invoice. No GST is added.'].join('\r\n');
-async function sendEnquiry(copyOnly){
-  const form=$('enquiry-form'), status=$('enq-status');
-  if(!checkForm(form)){status.className='full err'; status.textContent='Check the highlighted fields.'; return focusError(form)}
-  const text=enquiryText(), {url,long}=mailto('Trade enquiry: '+form.elements.Company.value.trim(),text), copied=(copyOnly||long)&&await copyText(text);
-  status.className='full ok';
-  if((copyOnly||long)&&!copied){
-    $('enq-manual').hidden=false; $('enq-manual').value=text; $('enq-manual').select();
-    status.textContent=`Copy the text below, then email it to ${EMAIL}.`;
-  }else status.textContent=copyOnly?`Copied. Paste it into an email to ${EMAIL}.`
-    :long?'Your message is copied. Paste it into the email that is opening, then send it.'
-    :`Your email app is opening. If nothing happens, use Copy enquiry and email ${EMAIL}.`;
-  if(!copyOnly) location.href=url;
-}
-
-/* ---------- 13 Menus and page events ---------- */
-function buildMenus(){
-  const count=id=>divisions.filter(d=>d.department===id).reduce((s,d)=>s+d.count,0);
-  $('mega-cols').innerHTML=departments.map(dep=>{
-    const list=divisions.filter(d=>d.department===dep.id);
-    return `<section class="mega-col"><div class="mega-head"><button type="button" class="mega-dep" data-do="department" data-id="${dep.id}" aria-pressed="false">${esc(dep.name)}<small>${plural(count(dep.id),'product')}</small></button><button type="button" class="mega-more" data-do="unfold" aria-expanded="false" aria-label="Show ${esc(dep.name)} divisions">${icon('down')}</button></div>
-      <ul>${list.map(d=>`<li data-row="${esc(d.slug)}"><a class="mega-div" href="/divisions/${esc(d.slug)}/" data-division="${esc(d.slug)}"><span>${esc(d.name)}</span><small>${d.count}<span class="sr"> products</span></small></a><a class="mega-out" href="${esc(storefront(d.slug))}" target="_blank" rel="noopener" title="Open the ${esc(d.name)} storefront" aria-label="Open the ${esc(d.name)} storefront in a new tab">${icon('out')}</a></li>`).join('')}</ul></section>`;
-  }).join('');
-  buildRibbon();
-  $('departments-grid').innerHTML=departments.map(dep=>{
-    const p=items.get(dep.photo)||products.find(x=>x.department===dep.id);
-    return `<button type="button" class="department" data-do="department" data-id="${dep.id}" aria-pressed="false">${p?thumb(p):''}<span><b>${esc(dep.name)}</b><small>${plural(divisions.filter(d=>d.department===dep.id).length,'division')}, ${plural(count(dep.id),'product')}</small></span></button>`;
-  }).join('');
-  $('industry-grid').innerHTML=industries.map(x=>`<button type="button" data-do="industry" data-id="${x.id}" aria-pressed="false"><span>${esc(x.name)}</span><small>${plural(divisions.filter(d=>x.slugs.includes(d.slug)).reduce((s,d)=>s+d.count,0),'product')}</small></button>`).join('');
-  readout();
-}
-// The line at the foot of the menu describes whichever division is under the pointer or has focus.
-function readout(slug){
-  const d=divisions.find(x=>x.slug===slug);
-  $('mega-readout').innerHTML=d?`${d.photo?thumb(d.photo):''}<p><b>${esc(d.name)}</b>${plural(d.count,'product')}, est. ${money(d.min)} to ${money(d.max)}</p><a class="mega-visit" href="${esc(storefront(d.slug))}" target="_blank" rel="noopener" tabindex="-1">${esc(storefront(d.slug).replace('https://',''))}${icon('out')}</a>`
-    :`<p><b>${plural(products.length,'product')} in ${plural(divisions.length,'division')}</b>Point to a division to see its price range and storefront.</p>`;
-}
-// The ribbon under the header lists every division in the catalogue data, in department order.
-// "Commercial" and "Industrial" are read out but not shown, so more divisions fit on the line.
-function buildRibbon(){
-  const order=[...departments.map(d=>d.id),'other'];
-  $('ribbon-track').innerHTML=order.flatMap(id=>divisions.filter(d=>d.department===id).map((d,i)=>{
-    const [,lead='',rest]=d.name.match(/^((?:Commercial|Industrial) )?(.*)$/);
-    return `<li${i?'':' class="first"'}><a class="chip" href="/divisions/${esc(d.slug)}/" data-division="${esc(d.slug)}" title="${esc(d.name)}: ${plural(d.count,'product')}">${lead?`<span class="sr">${lead}</span>`:''}${esc(rest)}<small>${d.count}<span class="sr"> products</span></small></a></li>`;
-  })).join('');
-  ribbonEdges();
-}
-function ribbonEdges(){
-  const t=$('ribbon-track'), [back,on]=$('ribbon').querySelectorAll('.ribbon-arrow');
-  back.disabled=t.scrollLeft<2;
-  on.disabled=t.scrollLeft>t.scrollWidth-t.clientWidth-2;
-  t.classList.toggle('more-left',!back.disabled);
-  t.classList.toggle('more-right',!on.disabled);
-}
-// Lights the chip for the chosen division and brings it into view. Home is lit when no division is chosen.
-function paintRibbon(){
-  const t=$('ribbon-track');
-  for(const home of document.querySelectorAll('[data-home]')){
-    if(division) home.removeAttribute('aria-current');
-    else home.setAttribute('aria-current','page');
-  }
-  for(const a of t.querySelectorAll('.chip')){
-    if(a.dataset.division!==division){a.removeAttribute('aria-current'); continue}
-    a.setAttribute('aria-current','true');
-    const box=t.getBoundingClientRect(), r=a.getBoundingClientRect();
-    if(r.left<box.left+30||r.right>box.right-30) t.scrollTo({left:t.scrollLeft+r.left-box.left-(box.width-r.width)/2,behavior:glide()});
+// Reads every shape the cart has been saved in: [[sku, qty, pack?]], [{sku, qty}] and {sku: qty}. Unknown SKUs are skipped.
+function readCart() {
+  const saved = store.get(CART_KEY);
+  const rows = Array.isArray(saved) ? saved : saved && typeof saved === 'object' ? Object.entries(saved) : [];
+  cart.clear();
+  packs.clear();
+  for (const row of rows) {
+    const [sku, q, pack] = Array.isArray(row) ? row : [row?.sku, row?.qty ?? row?.quantity ?? row?.q, row?.pack];
+    const p = findSku(sku);
+    if (!p || !(Number(q) > 0)) continue;
+    cart.set(p, quantity((cart.get(p) || 0) + Number(q)));
+    if (pack?.per > 0) packs.set(p, {per: quantity(pack.per), ...(tierById(pack.box).load && pack.load > 0 ? {box: pack.box, load: quantity(pack.load)} : {})});
   }
 }
-function goHome(){
-  menu(false);
-  if(ready&&($('search').value||department||industry||division)) setScope({text:''},{scroll:false});
-  try{history.replaceState(null,'','/')}catch{}
-  scrollTo({top:0,behavior:longList()?'instant':glide()});
+function readCompare() {
+  const saved = store.get(COMPARE_KEY);
+  const ids = (Array.isArray(saved) ? saved : []).map(x => findSku(typeof x === 'string' ? x : x?.sku)?.id).filter(id => id !== undefined);
+  compare = [...new Set(ids)].slice(0, COMPARE_MAX);
 }
-function menu(open){
-  if(open===!$('mega').hidden) return;
-  if(open){
-    $('menu-button').focus({preventScroll:true});
-    $('mega').scrollTop=0;
+function drawerHTML(rows) {
+  if (!rows.length) {
+    return `<p class="panel-lead">Your quote cart is empty. Add products from the catalogue, or paste a list of SKUs with Quick Order.</p>
+    <div class="actions"><button type="button" class="primary" id="browse">Browse the catalogue</button><button type="button" class="btn-quiet" id="emptyPad">Quick Order by SKU</button>${cleared ? '<button type="button" class="btn-text" id="restore">Undo clear cart</button>' : ''}</div>`;
   }
-  $('mega').hidden=!open;
-  $('menu-button').setAttribute('aria-expanded',open);
-  document.documentElement.classList.toggle('menu-open',open);
+  return rows.map(({p, q}) => `<section class="line" data-id="${p.id}"><img src="${escapeHTML(p.gallery[0].src)}" alt="">
+  <div class="l-name"><strong>${escapeHTML(p.name)}</strong><small>${escapeHTML(p.sku)} · ${escapeHTML(p.category)}</small><small><span class="l-each">${price(p, q)}</span> each</small></div>
+  <button type="button" class="btn-text" data-remove aria-label="Remove ${escapeHTML(p.name)}">Remove</button>
+  <div class="l-qty"><div class="stepper"><button type="button" data-step="-1" aria-label="Decrease quantity">−</button><input aria-label="Quantity for ${escapeHTML(p.name)}" type="number" min="1" max="999999" value="${q}" inputmode="numeric"><button type="button" data-step="1" aria-label="Increase quantity">+</button></div>
+  <div class="l-sets" role="group" aria-label="Set quantity">${presets.map(n => `<button type="button" data-set="${n}">${n}</button>`).join('')}</div></div>
+  <div class="l-foot"><small class="l-pack">${packText(q, packs.get(p))}</small><p><strong class="l-sum">${lineTotal(p, q)}</strong><small class="ship-note">${SHIP_NOTE}</small></p></div></section>`).join('');
 }
-
-const near = (el,name) => el.closest(`[data-${name}]`)?.dataset[name];
-const amountIn = el => qty(el.closest('[data-buy]')?.querySelector('[data-qty] input')?.value);
-const actions = {
-  close:b=>b.closest('dialog').close(),
-  detail:b=>openDetail(near(b,'sku'),near(b,'idx')),
-  slide:b=>{const c=b.closest('.card'); slideCard(c,Number(c.dataset.idx)+Number(b.dataset.n))},
-  dot:b=>{const c=b.closest('.card'); slideCard(c,Number(b.dataset.n))},
-  turn:b=>turnTo(view.i+Number(b.dataset.n),`.slide.${b.dataset.n<0?'prev':'next'}`),
-  photo:b=>turnTo(Number(b.dataset.n),`.thumbs [data-n="${b.dataset.n}"]`),
-  zoom:openLightbox,
-  magnify:(b,e)=>{if(Date.now()-swipe.at>350) magnify(b.matches('button')?null:e)},
-  step:b=>{const i=b.closest('[data-qty]').querySelector('input'); setQty(i,qty(i.value)+Number(b.dataset.n))},
-  preset:b=>setQty(b.closest('[data-qty]').querySelector('input'),b.dataset.n),
-  add:b=>addToCart(near(b,'sku'),amountIn(b),b),
-  quick:b=>request([[near(b,'sku'),amountIn(b)]]),
-  cart:openCart,
-  request:()=>request(cart),
-  print:b=>printSheet(b.closest('#quote')?quoteItems:cart),
-  preview:()=>openPreview(cart),
-  remove:b=>{const sku=near(b,'sku'); change(sku,0); redrawCart(`${plainName(items.get(sku))} removed.`)},
-  untarget:b=>{targets.delete(near(b,'sku')); saveCart(); redrawCart('Target price removed.')},
-  clear:()=>{undo={cart:[...cart],targets:[...targets]}; cart.clear(); saveCart(); refresh(); redrawCart('Quote cart cleared.')},
-  undo:()=>{for(const [s,n] of undo.cart) cart.set(s,n); for(const [s,n] of undo.targets) targets.set(s,n); undo=null; saveCart(); refresh(); redrawCart('Quote cart restored.')},
-  goto:b=>{const to=$(b.dataset.id); document.querySelector('dialog[open]')?.close(); travel(to); to.focus({preventScroll:true})},
-  account:openAccount,
-  ask:askSales,
-  compare:b=>toggleCompare(near(b,'sku')),
-  uncompare:b=>{toggleCompare(b.dataset.id); ($('compare').open?$('compare').querySelector('.x'):$('tray').querySelector('button')||$('results')).focus({preventScroll:true})},
-  'open-compare':()=>picked.length>1?openCompare():toCatalogue(),
-  'clear-compare':()=>{picked=[]; paintCompare(); toResults()},
-  'bulk-price':()=>{const {p}=view; $('detail').close(); pickCalc(p.sku); travel($('calculator'),'center'); $('calc-qty').focus({preventScroll:true})},
-  'pad-remove':b=>{const tr=b.closest('tr'), next=tr.nextElementSibling||tr.previousElementSibling; tr.remove(); if(!next) padRow(); (next||$('pad-rows').firstElementChild).querySelector('.pad-sku').focus(); padTotal()},
-  'pad-fix':b=>{const tr=b.closest('tr'); tr.querySelector('.pad-sku').value=b.dataset.sku; checkRow(tr); tr.querySelector('.pad-qty').focus()},
-  rail:b=>{const r=$('featured-grid'); r.scrollBy({left:Number(b.dataset.dir)*Math.max(280,r.clientWidth*.75),behavior:glide()})},
-  ribbon:b=>{const t=$('ribbon-track'); t.scrollBy({left:Number(b.dataset.dir)*t.clientWidth*.75,behavior:glide()})},
-  everything:b=>{const listed=$('filters').contains(b); setScope({},{scroll:listed&&media('(max-width:980px)')}); if(!listed) toResults()},
-  department:b=>{const same=department===b.dataset.id&&!industry&&!division; menu(false); setScope({dep:same?'':b.dataset.id})},
-  industry:b=>setScope({ind:industry?.id===b.dataset.id?null:industries.find(x=>x.id===b.dataset.id)}),
-  division:b=>{const id=b.dataset.id; filterPanel(false); setScope({dep:department,ind:industry,div:division===id?'':id})},
-  unfilter:b=>{unfilter(b.dataset.id); $('results').scrollIntoView({block:'nearest'}); ($('active-filters').querySelector('button')||$('results')).focus({preventScroll:true})},
-  unfold:b=>{const col=b.closest('.mega-col'), open=col.classList.toggle('open'); b.setAttribute('aria-expanded',open)},
-  retry:b=>{
-    const place=$($('hero-sheet').contains(b)?'hero-sheet':'results');
-    $('hero-sheet').innerHTML='<div class="mini-wait"></div>';
-    $('products').innerHTML='';
-    $('results').textContent='Loading catalogue…';
-    place.focus({preventScroll:true});
-    start();
-  }
-};
-document.addEventListener('click',e=>{
-  const link=e.target.closest('a');
-  if(link&&!(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)){
-    if('home' in link.dataset){e.preventDefault(); goHome(); return}
-    if(link.dataset.division){e.preventDefault(); menu(false); setScope({div:link.dataset.division}); return}
-    if(link.closest('#mega')) menu(false);
-    // The browser follows section links by itself. Past a long list it needs help to land in the right place.
-    const to=link.getAttribute('href')?.startsWith('#')&&longList()&&$(link.hash.slice(1));
-    if(to) travel(to);
-  }
-  const b=e.target.closest('[data-do]');
-  if(b) actions[b.dataset.do]?.(b,e);
-  if(!e.target.closest('#mega,#menu-button')) menu(false);
-});
-// A click on the dimmed area closes a dialog, but only if the press started there too.
-let pressed=null;
-document.addEventListener('pointerdown',e=>{pressed=e.target});
-document.addEventListener('click',e=>{
-  if(e.target.nodeName!=='DIALOG'||pressed!==e.target) return;
-  const r=e.target.getBoundingClientRect();
-  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) e.target.close();
-});
-document.addEventListener('input',e=>{const box=e.target.closest('[data-qty]'); if(box) syncQty(box)});
-document.addEventListener('change',e=>{
-  const box=e.target.closest('[data-qty]');
-  if(!box) return;
-  e.target.value=qty(e.target.value);
-  syncQty(box);
-  const line=box.closest('.line');
-  if(!line) return;
-  const p=items.get(line.dataset.sku), n=qty(e.target.value);
-  change(p.sku,n);
-  line.querySelector('.line-total').textContent=money(lineTotal(p,n));
-  $('cart-total').textContent=money(total(cart));
-});
-document.addEventListener('keydown',e=>{
-  const typing=e.target.closest?.('input:not([type=checkbox]):not([type=radio]),textarea,select');
-  if(e.key==='/'&&!typing&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!document.querySelector('dialog[open]')){e.preventDefault(); $('search').focus(); return}
-  if(e.key==='Escape'&&!$('mega').hidden){menu(false); $('menu-button').focus(); return}
-  if(typing||!view.p||!($('detail').open||$('lightbox').open)) return;
-  const n=view.p.gallery.length, to={ArrowLeft:view.i-1,ArrowRight:view.i+1,Home:0,End:n-1}[e.key];
-  if(to!==undefined&&n>1){e.preventDefault(); turnTo(to,$('lightbox').open?'button[data-do=magnify]':'[data-do=zoom]')}
-  else if($('lightbox').open&&(e.key==='+'||e.key==='-')){e.preventDefault(); if(e.key==='+'!==$('lightbox').querySelector('.lb-stage').classList.contains('zoomed')) magnify()}
-});
-
-// Photo viewer: follow the mouse when zoomed, swipe between photos when not.
-const swipe={x:0,y:0,at:0};
-$('lightbox').addEventListener('pointermove',e=>{
-  const stage=e.target.closest('.lb-stage.zoomed');
-  if(!stage||e.pointerType!=='mouse') return;
-  const r=stage.getBoundingClientRect();
-  panTo(stage,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);
-});
-$('lightbox').addEventListener('close',()=>$('detail').querySelector('[data-do=zoom]')?.focus({preventScroll:true}));
-$('lightbox').addEventListener('touchstart',e=>{swipe.x=e.changedTouches[0].clientX; swipe.y=e.changedTouches[0].clientY},{passive:true});
-$('lightbox').addEventListener('touchend',e=>{
-  const dx=e.changedTouches[0].clientX-swipe.x, dy=e.changedTouches[0].clientY-swipe.y;
-  if(!e.target.closest('.lb-stage:not(.zoomed)')||view.p.gallery.length<2||Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.5) return;
-  swipe.at=Date.now();
-  turnTo(view.i+(dx<0?1:-1));
-});
-
-function filterPanel(open){$('filter-panel').classList.toggle('open',open); $('filter-toggle').setAttribute('aria-expanded',open)}
-$('filter-toggle').onclick=()=>filterPanel(!$('filter-panel').classList.contains('open'));
-$('menu-button').onclick=()=>menu($('mega').hidden);
-// A short pause before the readout changes lets the pointer cross other divisions on its way down to the storefront link.
-const readoutSoon=later(slug=>{if(slug) readout(slug)},110);
-$('mega').addEventListener('pointerover',e=>readoutSoon(e.target.closest('[data-row]')?.dataset.row));
-$('mega').addEventListener('focusin',e=>{if(!e.target.closest('#mega-readout')) readout(e.target.closest('[data-row]')?.dataset.row)});
-// The glow in the header, menu and ribbon follows the mouse. The styles draw it from these two values.
-const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-for(const id of ['site-header','ribbon']) $(id).addEventListener('pointermove',e=>{
-  if(reducedMotion.matches) return;
-  const el=e.pointerType==='mouse'&&e.target.closest('.mainnav a,.head-button,#menu-button,.mega-dep,.mega li,.chip');
-  if(!el) return;
-  const r=el.getBoundingClientRect();
-  el.style.setProperty('--mx',e.clientX-r.left+'px');
-  el.style.setProperty('--my',e.clientY-r.top+'px');
-},{passive:true});
-$('ribbon-track').addEventListener('scroll',ribbonEdges,{passive:true});
-new ResizeObserver(ribbonEdges).observe($('ribbon-track'));
-// A mouse wheel over the ribbon moves it sideways. At either end, or while the page is already moving, the page scrolls as normal.
-let pageMoved=0;
-addEventListener('scroll',()=>{pageMoved=Date.now()},{passive:true});
-$('ribbon-track').addEventListener('wheel',e=>{
-  const t=e.currentTarget, by=e.deltaY*(e.deltaMode?32:1);
-  if(e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY)||Date.now()-pageMoved<250) return;
-  if(by<0?t.scrollLeft<2:t.scrollLeft>t.scrollWidth-t.clientWidth-2) return;
-  e.preventDefault();
-  t.scrollLeft+=by;
-},{passive:false});
-$('site-header').addEventListener('focusout',e=>{if(e.relatedTarget&&!e.relatedTarget.closest('#mega,#menu-button')) menu(false)});
-$('account-button').onclick=openAccount;
-$('basket').onclick=openCart;
-$('dock').onclick=openCart;
-$('bulk').onclick=()=>request(cart);
-$('scope-quote').onclick=()=>{const info=scopeInfo(); if(info) request([],info)};
-$('more').onclick=()=>render();
-$('all').onclick=()=>render(matches.length);
-$('sort').onchange=filter;
-$('division-query').oninput=findDivision;
-const typed=later(()=>{if($('search').value!==filteredText) filter()},140);
-$('search').addEventListener('input',()=>{$('clear-search').hidden=!$('search').value; if(ready) typed()});
-$('clear-search').onclick=()=>{$('search').value=''; $('search').focus(); if(ready) filter()};
-suggest($('search'),{find:searchFor,pick:o=>o.go(),enter:()=>{if(ready){filter(); toCatalogue()}}});
-
-$('fields').addEventListener('input',e=>{if(e.target.name) fieldError(e.target,''); $('manual').hidden=true; noticeText()});
-$('fields').addEventListener('submit',e=>{e.preventDefault(); sendQuote()});
-$('copy').onclick=copyQuote;
-$('quote-print').onclick=()=>{rememberDetails(); printSheet(quoteItems)};
-$('account-form').addEventListener('submit',submitAccount);
-$('account-forget').onclick=forgetAccount;
-$('enquiry-form').addEventListener('submit',e=>{e.preventDefault(); sendEnquiry(false)});
-$('enq-copy').onclick=()=>sendEnquiry(true);
-for(const id of ['fields','account-form','enquiry-form']) $(id).addEventListener('focusout',e=>{if(e.target.name&&e.target.value.trim()) checkField(e.target)});
-for(const id of ['account-form','enquiry-form']) $(id).addEventListener('input',e=>{if(e.target.name) fieldError(e.target,'')});
-
-$('quick-order').addEventListener('submit',sendPad);
-$('pad-rows').addEventListener('input',e=>checkRow(e.target.closest('tr'),!e.target.matches('.pad-sku')));
-$('pad-rows').addEventListener('focusout',e=>{if(e.target.matches('.pad-sku')) checkRow(e.target.closest('tr'))});
-$('pad-rows').addEventListener('keydown',e=>{
-  if(e.key!=='Enter'||!e.target.matches('.pad-qty')) return;
-  e.preventDefault();
-  (e.target.closest('tr').nextElementSibling||padRow()).querySelector('.pad-sku').focus();
-});
-$('pad-rows').addEventListener('paste',e=>{
-  const text=e.clipboardData?.getData('text')||'';
-  if(!/[\n\t]/.test(text.trim())) return;
-  e.preventDefault();
-  fillPad(parseList(text));
-});
-$('pad-add').onclick=()=>padRow().querySelector('.pad-sku').focus();
-$('pad-clear').onclick=()=>{clearPad(); $('pad-rows').querySelector('.pad-sku').focus()};
-$('pad-load').onclick=()=>{
-  const rows=parseList($('pad-text').value);
-  if(!rows.length) return $('pad-text').focus();
-  fillPad(rows);
-  $('pad-rows').querySelector('[data-state=bad] .pad-sku,.pad-sku').focus();
-};
-
-$('calc-units').innerHTML=qtyControl(10,{id:'calc-qty',label:'Units'});
-$('calculator').addEventListener('input',paintCalc);
-$('calculator').addEventListener('change',paintCalc);
-$('calculator').addEventListener('submit',addCalc);
-suggest($('calc-product'),{find:productsFor,pick:({p})=>{pickCalc(p.sku); $('calc-qty').focus()}});
-
-// Keep two open tabs in agreement instead of letting the older one overwrite the newer cart.
-addEventListener('storage',e=>{
-  if(!ready) return;
-  if(e.key===CART_KEY||e.key===TARGET_KEY||e.key===null){loadCart(); refresh(); if($('drawer').open) drawCart()}
-  if(e.key===DETAILS_KEY||e.key===null) fillDetails();
-});
-
-/* ---------- 14 Start-up ---------- */
-let moved=false;
-for(const type of ['wheel','touchmove','keydown','pointerdown']) addEventListener(type,()=>{moved=true},{once:true,passive:true});
-
-// These sections have nothing to show without the catalogue, so they step aside if it fails to load.
-const CATALOGUE_SECTIONS=['departments','best-sellers','industries'];
-
-async function load(name){
-  const r=await fetch(`/data/${name}.json`);
-  if(!r.ok) throw Error(`${name}.json returned ${r.status}`);
-  return r.json();
+function footHTML(rows) {
+  return !rows.length ? '' : `<div class="row"><b>Estimated subtotal</b><button type="button" class="btn-text" id="clear">Clear cart</button></div>
+  <div class="price" id="subtotal">${total(rows)}<small>Confirmed on your written quote. No GST added.</small><small class="ship-note">${SHIP_NOTE}</small></div>
+  <button type="submit" form="request" class="primary" id="formal">Request a written quote</button>
+  <div class="cart-more"><button type="button" class="btn-quiet" id="cartSheet">Print or save as PDF</button><button type="button" class="btn-quiet" id="cartCsv">Download spreadsheet</button><button type="button" class="btn-quiet" id="cartCopy">Copy summary</button></div>`;
 }
-async function init(){
-  const [list,categories]=await Promise.all([load('products'),load('categories')]);
-  products=list;
-  list.forEach((p,idx)=>{
-    p.idx=idx;
-    p.department=groupFor(p.division_slug);
-    p.gallery=galleryOf(p);
-    p.specs=mendSpecs(p);
-    p.key=keyOf(p.sku);
-    p.lower=plainName(p).toLowerCase();
-    p.search=[p.sku,p.name,p.category,p.division_slug,p.department,p.blurb,...p.specs].join(' ').toLowerCase();
-    items.set(p.sku,p);
-    bySku.set(p.key,p);
-  });
-  divisions=categories.map(c=>{
-    const own=products.filter(p=>p.division_slug===c.slug), prices=own.map(p=>p.price_num);
-    return {...c,department:groupFor(c.slug),count:own.length,min:Math.min(...prices),max:Math.max(...prices),photo:own.find(p=>p.featured)||own[0]};
-  }).filter(d=>d.count);
-  ready=true;
-  $('hero-products').textContent=num(products.length);
-  $('hero-divisions').textContent=num(divisions.length);
-  loadCart();
-  const wanted=store.get(COMPARE_KEY,[]);
-  picked=Array.isArray(wanted)?wanted.filter(s=>items.has(s)).slice(0,MAX_COMPARE):[];
-  buildMenus();
-  $('featured-grid').innerHTML=products.filter(p=>p.featured).sort((a,b)=>a.featured_rank-b.featured_rank).map(card).join('');
-  for(const id of CATALOGUE_SECTIONS) $(id).hidden=false;
-  $('best-sellers').hidden=!$('featured-grid').children.length;
-  const filtered=readUrl();
-  paintScope();
+function drawer({form = false} = {}) {
+  setRequest({rows: lines()});
+  $('foot').innerHTML = footHTML(order);
+  openPanel('Trade quote cart', drawerHTML(order), 'drawer');
+  if (form && order.length) toForm();
+}
+function updateLine(el) {
+  const line = el.closest('.line');
+  const p = products[line?.dataset.id];
+  if (!p) return;
+  if (el.hasAttribute('data-remove')) cart.delete(p);
+  else {
+    const q = quantity(el.dataset.set ?? (el.dataset.step ? (cart.get(p) || 1) + Number(el.dataset.step) : el.value));
+    cart.set(p, q);
+    line.querySelector('input').value = q;
+    line.querySelector('.l-sum').textContent = lineTotal(p, q);
+    line.querySelector('.l-each').textContent = price(p, q);
+    line.querySelector('.l-pack').textContent = packText(q, packs.get(p));
+  }
+  sync();
+  if (!cart.size) return drawer();
+  if (!cart.has(p)) {
+    // Keep keyboard focus in the cart after its button disappears.
+    const next = line.nextElementSibling?.matches('.line') ? line.nextElementSibling : line.previousElementSibling;
+    line.remove();
+    (next?.querySelector('[data-remove]') || $('close')).focus();
+  }
+  order = lines();
+  $('subtotal').firstChild.nodeValue = total(order);
   refresh();
-  filter();
-  paintCompare();
-  for(const tr of $('pad-rows').children) checkRow(tr);
-  pickCalc(items.has('RP-SELECTIVE-BAY')?'RP-SELECTIVE-BAY':products[0].sku);
-  // Sections above the target grow while loading, so return to where the link was pointing.
-  if(!moved){
-    const target=location.hash.length>1&&$(decodeURIComponent(location.hash.slice(1)));
-    if(target) target.scrollIntoView({behavior:'instant',block:'start'});
-    else if(filtered) $('catalogue').scrollIntoView({behavior:'instant',block:'start'});
+}
+
+/* ---------- Trade account: details kept on this device ---------- */
+const ACCOUNT_FIELDS = [
+  ['company', 'Company Name', 'autocomplete="organization" required', 'Company name'],
+  ['tax', 'ABN / Tax ID', 'autocomplete="off"', 'Your ABN'],
+  ['contact', 'Contact Name', 'autocomplete="name" required', 'Contact name'],
+  ['email', 'Email', 'type="email" autocomplete="email" required', 'Email'],
+  ['phone', 'Phone', 'type="tel" autocomplete="tel"', 'Phone'],
+  ['delivery', 'Delivery Suburb, Postcode & Country', 'autocomplete="off"', 'Delivery city and country'],
+  ['reference', 'Trade Account Reference (if you have one)', 'autocomplete="off"', 'Trade account reference']
+];
+let sessionAccount = null; // used only when the browser refuses to store anything
+function loadAccount() {
+  const saved = store.get(ACCOUNT_KEY);
+  if (saved && typeof saved === 'object' && !Array.isArray(saved)) return saved;
+  const old = store.get(OLD_ACCOUNT_KEY);
+  if (!old || typeof old !== 'object' || Array.isArray(old)) return sessionAccount;
+  // Details saved by the previous version of the site carry over once, then live under the new name.
+  const account = Object.fromEntries(ACCOUNT_FIELDS.map(([name,,, was]) => [name, String(old[was] ?? old[name] ?? '').trim()]));
+  if (!Object.values(account).some(Boolean)) return null;
+  if (store.set(ACCOUNT_KEY, account)) store.drop(OLD_ACCOUNT_KEY);
+  return account;
+}
+function saveAccount(details) {
+  const account = {...loadAccount(), ...details};
+  const kept = store.set(ACCOUNT_KEY, account);
+  sessionAccount = account;
+  fillForms(true);
+  return kept;
+}
+function forgetAccount() {
+  store.drop(ACCOUNT_KEY);
+  store.drop(OLD_ACCOUNT_KEY);
+  sessionAccount = null;
+  for (const [name] of ACCOUNT_FIELDS) if ($('request').elements[name]) $('request').elements[name].value = '';
+  $('request').elements.ordertype.value = '';
+  $('request').elements.remember.checked = false;
+  for (const name of ['name', 'company', 'email', 'phone']) $('enqForm').elements[name].value = '';
+  renderAccountStatus();
+}
+// Saved details fill the quote and enquiry forms. Anything already typed there stays, unless the buyer has just saved new details.
+function fillForms(replace = false) {
+  const account = loadAccount();
+  if (!account) return;
+  const put = (form, name, value) => {
+    const el = form.elements[name];
+    if (replace ? value !== undefined : value && !el.value.trim()) el.value = value;
+  };
+  for (const name of ['company', 'tax', 'contact', 'email', 'phone', 'delivery', 'ordertype']) put($('request'), name, account[name]);
+  for (const [name, from] of [['name', 'contact'], ['company', 'company'], ['email', 'email'], ['phone', 'phone']]) put($('enqForm'), name, account[from]);
+  $('request').elements.remember.checked = true;
+  renderAccountStatus();
+}
+function renderAccountStatus() {
+  const account = loadAccount();
+  $('accountStatus').hidden = !account?.company;
+  $('accountStatus').textContent = account?.company ? `${account.company} is saved on this device. Quote and enquiry forms fill themselves in.` : '';
+  $('accountOpen').textContent = account?.company ? 'View or edit trade details' : 'Open a Trade Account';
+}
+function saveAccountChoice() {
+  const f = $('request').elements;
+  if (f.remember.checked) saveAccount(Object.fromEntries(['company', 'tax', 'contact', 'email', 'phone', 'delivery', 'ordertype'].map(name => [name, f[name].value.trim()])));
+  else {
+    store.drop(ACCOUNT_KEY);
+    store.drop(OLD_ACCOUNT_KEY);
+    sessionAccount = null;
+    renderAccountStatus();
   }
 }
-function start(){
-  init().catch(err=>{
-    console.error(err);
-    ready=false;
-    const text=`<h3>The catalogue did not load</h3><p>Check your connection and try again. You can also open the <a href="/products/">full product list</a>, use the division links at the foot of this page, or email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`;
-    $('results').textContent='The catalogue did not load.';
-    const again='<div class="actions"><button type="button" class="solid" data-do="retry">Try again</button></div>';
-    $('products').innerHTML=`<div class="empty">${text}${again}</div>`;
-    $('mega-cols').innerHTML=`<div>${text}</div>`;
-    $('ribbon-track').innerHTML='<li><a class="chip" href="/products/">Open the full product list</a></li>';
-    ribbonEdges();
-    $('hero-sheet').innerHTML=`<div class="mini-fail">${text}${again}</div>`;
-    for(const id of CATALOGUE_SECTIONS) $(id).hidden=true;
-  });
+function accountHTML(editing) {
+  const account = loadAccount();
+  if (account?.company && !editing) {
+    return `<p class="panel-lead">These details fill in every quote, quote sheet and enquiry on this device. They are only sent to us when you email a request.</p>
+    <dl class="acct">${ACCOUNT_FIELDS.filter(([name]) => account[name]).map(([name, label]) => `<div><dt>${escapeHTML(label.replace(' (if you have one)', ''))}</dt><dd>${escapeHTML(account[name])}</dd></div>`).join('')}</dl>
+    <div class="actions"><button type="button" class="primary" id="acctEdit">Edit details</button><button type="button" class="btn-quiet" id="acctEmail">Email registration request</button><button type="button" class="btn-text" id="acctForget">Forget saved details</button></div>`;
+  }
+  const values = account || Object.fromEntries(ACCOUNT_FIELDS.map(([name]) => [name, $('request').elements[name]?.value || '']));
+  return `<p class="panel-lead">Save your business details once and every quote, quote sheet and enquiry fills itself in. They stay on this device until you email us a request.</p>
+  <form id="accountForm" class="rfq-form">${ACCOUNT_FIELDS.map(([name, label, attrs]) => `<label${name === 'reference' ? ' class="rfq-wide"' : ''}>${escapeHTML(label)}<input name="${name}" ${attrs} value="${escapeHTML(values[name] || '')}"></label>`).join('')}
+  <p class="acct-status" id="acctStatus" role="status"></p>
+  <div class="actions"><button class="primary">${account ? 'Save changes' : 'Save trade details'}</button>${account?.company ? '<button type="button" id="acctCancel">Cancel</button>' : ''}${account ? '<button type="button" class="linkish" id="acctForget">Forget saved details</button>' : ''}</div>
+  <p class="rfq-legal">Every Voice Pty Ltd (ABN 37 696 098 218) issues ABN invoices, not GST tax invoices, until GST-registered. No GST is added.</p></form>`;
 }
-clearPad();
-fillDetails();
-start();
+function openAccount(editing = false) {
+  openPanel('Trade account', accountHTML(editing), 'account');
+  if ($('accountForm')) {
+    checkAbn($('accountForm').elements.tax);
+    [...$('accountForm').elements].find(el => el.name && !el.value)?.focus({preventScroll:true});
+  }
+}
+function submitAccount() {
+  const f = $('accountForm').elements;
+  const kept = saveAccount(Object.fromEntries(ACCOUNT_FIELDS.map(([name]) => [name, f[name].value.trim()])));
+  if (!kept) {
+    $('acctStatus').textContent = 'This browser is blocking storage, so these details last only while this page is open.';
+    return;
+  }
+  openAccount();
+  toast('Trade details saved on this device.');
+}
+function emailAccount() {
+  const account = loadAccount();
+  const rows = ACCOUNT_FIELDS.filter(([name]) => account[name]).map(([name, label]) => `${label.replace(' (if you have one)', '')}: ${account[name]}`);
+  location.href = mailLink(`${BRAND} | Trade account registration — ${account.company}`,
+    [`Please register this business as a ${BRAND} trade account for repeat quotes and stockist pricing.`, '', ...rows, '', LEGAL].join('\r\n'));
+}
+// Every ABN carries a check digit pair, so a typing mistake shows up without looking it up. Overseas tax IDs pass through.
+function checkAbn(el) {
+  const digits = el.value.replace(/\D/g, '');
+  const wrong = digits.length === 11 && !/[a-z]/i.test(el.value)
+    && [10, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19].reduce((sum, weight, i) => sum + weight * (Number(digits[i]) - (i ? 0 : 1)), 0) % 89 !== 0;
+  el.setCustomValidity(wrong ? 'Check this ABN. These 11 digits do not add up to a valid number.' : '');
+  return digits.length === 11 && !wrong && !/[a-z]/i.test(el.value) ? digits.replace(/^(\d\d)(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3 $4') : el.value;
+}
+
+/* ---------- Written quote request ---------- */
+// Same items on the same day give the same reference, so a printed sheet can be matched to its email.
+function quoteRef(rows) {
+  let hash = 2166136261;
+  for (const ch of rows.map(({p, q}) => `${p.sku}*${q}`).sort().join('|')) hash = Math.imul(hash ^ ch.codePointAt(0), 16777619);
+  const now = new Date(), two = n => String(n).padStart(2, '0');
+  return `TQ-${now.getFullYear()}${two(now.getMonth() + 1)}${two(now.getDate())}-${(hash >>> 0).toString(36).toUpperCase().padStart(7, '0').slice(-5)}`;
+}
+const qtyText = (p, q) => q + (packText(q, packs.get(p)) ? ` (${packText(q, packs.get(p))})` : '');
+function summary() {
+  const f = $('request').elements;
+  const pairs = [
+    ['Company', f.company.value],
+    ['ABN / Tax ID', f.tax.value],
+    ['Contact', f.contact.value],
+    ['Email', f.email.value],
+    ['Phone', f.phone.value],
+    ['Delivery', f.delivery.value],
+    ['Trade account reference', loadAccount()?.reference || ''],
+    ['Order type', f.ordertype.value],
+    ['Required by', f.needed.value],
+    ['Notes', f.notes.value]
+  ].filter(([, value]) => String(value).trim()).map(([label, value]) => `${label}: ${String(value).trim()}`);
+  const intro = quoteKind === 'industry'
+    ? `Please quote the full ${quoteIndustry.name} range (${quoteIndustry.count} products) from ${BRAND}.`
+    : `Please provide a ${BRAND} trade quote.`;
+  const itemLines = order.length ? [
+    `Reference: ${quoteRef(order)}`,
+    `Estimated subtotal: ${total(order)}. ${SHIP_NOTE}.`,
+    'SKU | Product | Division | Quantity | Est. unit price | Est. line total',
+    ...order.map(({p, q}) => [p.sku, p.name, p.category, qtyText(p, q), price(p, q), lineTotal(p, q)].join(' | ')),
+    ''
+  ] : [];
+  return [intro, '', ...pairs, '', ...itemLines, 'Please confirm price, volume rates, stock, lead time and freight.', LEGAL].join('\r\n');
+}
+function subjectLine() {
+  const company = $('request').elements.company.value.trim();
+  const base = quoteKind === 'industry' ? `${BRAND} | ${quoteIndustry.name} stockist quote` : `${BRAND} | Trade quote`;
+  return company ? `${base} — ${company}` : base;
+}
+const mailLink = (subject, body) => `mailto:${SALES}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+function refresh() {
+  clearTimeout(timer);
+  for (const id of ['copy', 'cartCopy']) if ($(id)) $(id).textContent = 'Copy summary';
+  $('manual').hidden = true;
+  $('csv').hidden = $('formSheet').hidden = !order.length;
+  $('notice').textContent = mailLink(subjectLine(), summary()).length > MAIL_LIMIT
+    ? `This request is long, so we copy the summary for you to paste into the email to ${SALES}.`
+    : 'This opens your email app so you can review the request before it sends.';
+}
+const REQUIRED = ['company', 'contact', 'email'];
+const firstMissing = () => REQUIRED.map(name => $('request').elements[name]).find(el => !el.value.trim() || !el.checkValidity());
+// One request form serves the cart, single items, stockist ranges and general quotes. Notes are kept apart for each.
+function setRequest({rows = [], industry = null} = {}) {
+  const notes = $('request').elements.notes;
+  drafts.set(quoteKey, notes.value);
+  quoteKind = industry ? 'industry' : 'trade';
+  quoteIndustry = industry;
+  quoteKey = industry?.id || 'trade';
+  notes.value = drafts.get(quoteKey) || (industry ? `Full ${industry.name} range.` : '');
+  order = rows;
+  fillForms();
+  refresh();
+}
+function toForm() {
+  $('request').scrollIntoView({block:'start', behavior:motion()});
+  (firstMissing() || $('request').elements.notes).focus({preventScroll:true});
+}
+function quote(rows, industry = null) {
+  setRequest({rows, industry});
+  const lead = industry
+    ? `<p class="panel-lead">Ask for stockist pricing across ${industry.count} products in ${industry.group.length} divisions. Add your delivery location and expected volumes in Notes.</p>`
+    : rows.length
+      ? `<div class="items"><table><thead><tr><th>SKU</th><th>Product</th><th>Qty</th><th>Est. unit</th></tr></thead><tbody>
+        ${rows.map(({p, q}) => `<tr><td>${escapeHTML(p.sku)}</td><td>${escapeHTML(p.name)}</td><td>${escapeHTML(qtyText(p, q))}</td><td>${price(p, q)}</td></tr>`).join('')}
+        </tbody></table></div><p class="panel-lead">Estimated subtotal <b>${total(rows)}</b>, confirmed on your written quote. No GST added. ${SHIP_NOTE}.</p>`
+      : '<p class="panel-lead">Tell us the products and quantities you need in Notes. Pallet and container rates are confirmed on the quote. To quote exact items, <button type="button" class="linkish" id="emptyPad">paste your SKUs into Quick Order</button> instead.</p>';
+  openPanel(industry ? 'Stockist quote' : 'Trade quote', lead, 'quote');
+}
+// "Request a bulk quote" continues with the cart when there is one.
+const bulkQuote = () => !ready && !loadFailed ? notReady() : cart.size ? drawer({form: true}) : quote([]);
+
+function csvCell(value) {
+  let cell = String(value ?? '');
+  if (/^[=+\-@]/.test(cell)) cell = "'" + cell;
+  return /[",\r\n]/.test(cell) ? `"${cell.replace(/"/g, '""')}"` : cell;
+}
+function downloadCsv(rows = order) {
+  const packed = rows.some(({p, q}) => packText(q, packs.get(p)));
+  const header = ['SKU', 'Product', 'Division', 'Quantity', 'Est unit AUD (excl. shipping)', 'Est line AUD (excl. shipping)', 'Shipping', 'GST', ...(packed ? ['Pack size given by buyer'] : [])];
+  const body = rows.map(({p, q}) => [
+    p.sku, p.name, p.category, q,
+    p.cents ? (unitCents(p, q) / 100).toFixed(2) : '',
+    p.cents ? (lineCents(p, q) / 100).toFixed(2) : '',
+    SHIP_NOTE, 'No GST added',
+    ...(packed ? [packText(q, packs.get(p))] : [])
+  ].map(csvCell).join(','));
+  // The byte-order mark makes Excel read ×, — and ² correctly.
+  const blob = new Blob(['\ufeff' + [header.join(','), ...body].join('\r\n')], {type:'text/csv;charset=utf-8'});
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `factory-business-automation-quote-${quoteRef(rows)}.csv`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+
+/* ---------- Printed quote sheet ---------- */
+function sheetHTML(rows) {
+  const f = $('request').elements, value = name => f[name].value.trim();
+  const needed = value('needed') ? new Date(value('needed') + 'T00:00').toLocaleDateString('en-AU', {dateStyle: 'long'}) : '';
+  const field = (label, text) => `<div><dt>${label}</dt><dd>${escapeHTML(text) || '<span class="rule"></span>'}</dd></div>`;
+  // Page margin boxes put the reference and page number on every sheet in browsers that support them.
+  return `<style>@page{@bottom-left{content:"${BRAND} quote sheet ${quoteRef(rows)}";font:8pt Barlow,sans-serif;color:#516175}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt Barlow,sans-serif;color:#516175}}</style>
+  <header class="sh-head"><div class="sh-brand"><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2 36V15L14 8v10L26 11v8l5-3V4h6v32zM8 25v6h5v-6zm9 0v6h5v-6zm9 0v6h5v-6z"/></svg><p><b>${BRAND}</b>Industrial B2B Supply</p></div>
+  <div class="sh-title"><h1>Commercial Quote Sheet</h1><p>Reference <b>${quoteRef(rows)}</b></p><p>Date <b>${new Date().toLocaleDateString('en-AU', {dateStyle: 'long'})}</b></p></div></header>
+  <div class="sh-parties"><section><h2>Supplier</h2><p><b>Every Voice Pty Ltd</b><br>ABN 37 696 098 218 · ACN 696 098 218<br>Business name: ${BRAND}<br>Brisbane, QLD, Australia<br>${SALES}<br>${SITE}</p></section>
+  <section><h2>Prepared for</h2><dl>${field('Company', value('company'))}${field('ABN / Tax ID', value('tax'))}${field('Contact', [value('contact'), value('email'), value('phone')].filter(Boolean).join('\n'))}${field('Delivery to', value('delivery'))}${needed ? field('Required by', needed) : ''}${value('ordertype') ? field('Order type', value('ordertype')) : ''}</dl></section></div>
+  <table><thead><tr><th>Item</th><th>SKU</th><th>Description</th><th>Qty</th><th>Est. unit (AUD)</th><th>Est. total (AUD)</th></tr></thead>
+  <tbody>${rows.map(({p, q}, i) => `<tr><td>${i + 1}</td><td>${escapeHTML(p.sku)}</td><td><b>${escapeHTML(p.name)}</b><small>${escapeHTML(p.category)}${packText(q, packs.get(p)) ? ` · ${escapeHTML(packText(q, packs.get(p)))}, pack size given by buyer` : ''}</small></td><td>${q.toLocaleString('en-AU')}</td><td>${price(p, q)}</td><td>${lineTotal(p, q)}</td></tr>`).join('')}</tbody></table>
+  <dl class="sh-totals"><div><dt>Estimated subtotal</dt><dd>${total(rows)}</dd></div><div><dt>Shipping</dt><dd>Excluded. AU sea/air freight quoted per order</dd></div><div><dt>GST</dt><dd>No GST added</dd></div><div class="sum"><dt>Estimated total (excludes shipping)</dt><dd>${total(rows)}</dd></div></dl>
+  ${value('notes') ? `<section class="sh-notes"><h2>Buyer notes</h2><p>${escapeHTML(value('notes'))}</p></section>` : ''}
+  <section class="sh-terms"><h2>Terms</h2><ol><li>Prices are estimates in Australian dollars until confirmed on a written quote.</li><li>${SHIP_NOTE}.</li><li>Stock, lead time, and any volume, pallet or container rate are confirmed in writing before you pay.</li><li>Not registered for GST — no GST added. Every Voice Pty Ltd issues ABN invoices (not GST tax invoices) until GST-registered.</li><li>Payment of an approved invoice is through Stripe.</li></ol></section>
+  <dl class="sh-sign">${['Approved by', 'Purchase order no.', 'Date'].map(label => `<div><dd><span class="rule"></span></dd><dt>${label}</dt></div>`).join('')}</dl>
+  <p class="sh-send">To confirm this quote, email it to ${SALES} with the reference above.</p>`;
+}
+const pageTitle = document.title;
+function stageSheet(rows) {
+  $('sheet').innerHTML = sheetHTML(rows);
+  document.body.classList.add('printing');
+  document.title = `${BRAND} quote sheet ${quoteRef(rows)}`; // becomes the suggested PDF file name
+}
+function clearSheet() {
+  document.body.classList.remove('printing');
+  document.title = pageTitle;
+  $('sheet').replaceChildren();
+}
+function printSheet(rows) {
+  if (!rows.length) return;
+  stageSheet(rows);
+  print();
+}
+
+/* ---------- Quick order ---------- */
+// Reads "SKU, 4", "4 x SKU", "SKU 1,200", "SKU (5 pcs)", "SKU<tab>4<tab>description" and similar lines from a pasted list.
+// A number after the SKU wins over one before it, because the first column is often only a line number.
+const COUNT = /^(?:qty|quantity|x|×)?[\s:=]*(\d{1,3}(?:,\d{3})+|\d+)\s*(?:x|×|ea|each|pcs?|pieces?|units?|off)?$/i;
+function parseOrder(text) {
+  const matched = new Map(), missed = [];
+  text.split(/\r?\n/).forEach((raw, index) => {
+    const line = raw.replace(/["()[\]]/g, ' ').trim();
+    if (!line) return;
+    // Thousands separators go first, so splitting at commas cannot turn 1,200 into 1.
+    const cells = (line.includes('\t') ? line.split('\t') : line.replace(/(^|\s)(\d{1,3}(?:,\d{3})+)(?=\s|$)/g, (m, gap, n) => gap + n.replaceAll(',', '')).split(/[,;|]+|\s+/)).map(s => s.trim()).filter(Boolean);
+    const counts = cells.map(c => c.match(COUNT));
+    const start = Math.max(0, cells.findIndex((c, i) => !counts[i] && !/^(?:x|×|qty|quantity)[:=]?$/i.test(c)));
+    let first = cells.findIndex(c => findSku(c)), last = first;
+    // A SKU typed with spaces: join neighbouring cells until they make one.
+    if (first < 0) for (let end = cells.length; end > start && first < 0; end--) if (findSku(cells.slice(start, end).join(''))) { first = start; last = end - 1; }
+    const p = first < 0 ? null : findSku(cells.slice(first, last + 1).join(''));
+    if (!p && !/\d/.test(line) && /\b(sku|part|code|item|qty|quantity|product|description)\b/i.test(line)) return; // a heading row
+    const [from, to] = p ? [first, last] : [start, start];
+    const found = counts.find((m, i) => m && i > to) || counts.find((m, i) => m && i < from);
+    const amount = found ? Number(found[1].replaceAll(',', '')) : 1;
+    if (!amount) return; // people paste whole price lists with a 0 beside whatever they do not want
+    if (p) matched.set(p, quantity((matched.get(p) || 0) + amount));
+    else missed.push({index, raw: raw.trim(), code: cells.filter((c, i) => !counts[i]).join(' ') || line, q: quantity(amount)});
+  });
+  return {matched: Array.from(matched, ([p, q]) => ({p, q})), missed};
+}
+let padText = '', padTimer;
+function openQuickOrder() {
+  if (!ready) return notReady();
+  openPanel('Quick Order by SKU', `<p class="panel-lead">Copy the SKU and quantity columns from a spreadsheet and paste them here, or type one product per line. Commas, tabs and spaces all work.</p>
+  <textarea id="pad" rows="6" spellcheck="false" autocapitalize="characters" autocomplete="off" aria-label="SKUs and quantities, one product per line" placeholder="AC-7KW-SCR, 2&#10;RP-SELECTIVE-BAY, 10">${escapeHTML(padText)}</textarea>
+  <p id="padDone" class="account-status" hidden></p>
+  <div id="padReport"></div>
+  <div class="actions pad-actions"><button type="button" class="primary" id="padGo"></button><button type="button" class="btn-quiet" id="padCart" hidden>View quote cart</button><button type="button" class="btn-text" id="padClear">Clear list</button></div>`, 'pad');
+  paintPad();
+  $('pad').focus();
+}
+function paintPad() {
+  const {matched, missed} = parseOrder(padText), units = matched.reduce((sum, {q}) => sum + q, 0);
+  $('padReport').innerHTML = (matched.length ? `<div class="items pad-items"><table><thead><tr><th>SKU</th><th>Product</th><th>Qty</th><th>Est. total</th></tr></thead><tbody>${matched.map(({p, q}) =>
+    `<tr><td>${escapeHTML(p.sku)}</td><td>${escapeHTML(p.name)}</td><td>${q.toLocaleString('en-AU')}</td><td>${lineTotal(p, q)}</td></tr>`).join('')}</tbody></table></div>
+    <p class="panel-lead"><b>Est. ${total(matched)}</b> for ${plural(units, 'unit')}. No GST added. ${SHIP_NOTE}.</p>` : '')
+    + (missed.length ? `<div class="pad-miss"><p><b>${missed.length === 1 ? '1 line has no matching SKU' : `${missed.length} lines have no matching SKU`}</b></p><ul>${missed.map(({index, raw, code}, i) => {
+      const near = i < 25 && nearest(code);
+      return `<li><span>${escapeHTML(raw)}</span>${near ? ` <button type="button" class="linkish" data-fix="${index}" data-sku="${escapeHTML(near.sku)}">Use ${escapeHTML(near.sku)}<span class="fix-name">, ${escapeHTML(near.name)}</span></button>` : ''}</li>`;
+    }).join('')}</ul></div>` : '');
+  $('padGo').disabled = !matched.length;
+  $('padGo').textContent = matched.length ? `Add ${plural(matched.length, 'product')} to quote cart` : 'Add to quote cart';
+  $('padClear').hidden = !padText.trim();
+  return {matched, missed};
+}
+function runPad() {
+  const {matched, missed} = parseOrder(padText);
+  if (!matched.length) return $('pad').focus();
+  for (const {p, q} of matched) cart.set(p, quantity((cart.get(p) || 0) + q));
+  sync();
+  // Lines that did not match stay in the box to be fixed.
+  $('pad').value = padText = missed.map(m => m.raw).join('\n');
+  paintPad();
+  const done = `Added ${plural(matched.length, 'product')} to your quote cart.${missed.length ? ' The lines below still need a valid SKU.' : ''}`;
+  $('padDone').hidden = $('padCart').hidden = false;
+  $('padDone').textContent = done;
+  say(done);
+  (missed.length ? $('pad') : $('padCart')).focus();
+}
+function fixPad(button) {
+  const rows = padText.split(/\r?\n/), index = +button.dataset.fix;
+  const miss = parseOrder(padText).missed.find(m => m.index === index);
+  rows[index] = `${button.dataset.sku}, ${miss?.q || 1}`;
+  $('pad').value = padText = rows.join('\n');
+  paintPad();
+  ($('padReport').querySelector('[data-fix]') || $('padGo')).focus();
+}
+
+/* ---------- Events ---------- */
+function cardClick(e) {
+  const button = e.target.closest('button');
+  if (!button) return;
+  if (button.id === 'reset') {
+    $('divFind').value = '';
+    return apply({clearSearch:true});
+  }
+  if (button.dataset.near) return openDetail(products[button.dataset.near]);
+  const art = button.closest('article');
+  const p = products[art?.dataset.id];
+  if (!p) return;
+  const q = () => quantity(art.querySelector('[data-qty]')?.value || 1);
+  if (button.dataset.slide) return setCardSlide(art, p, +art.dataset.idx + Number(button.dataset.slide));
+  if (button.dataset.slideTo !== undefined) return setCardSlide(art, p, +button.dataset.slideTo);
+  if (button.dataset.action === 'division') return apply({dept: p.department, slug: p.division_slug, scroll:true, clearSearch:true});
+  if (button.dataset.action === 'add') return add(p, q());
+  openDetail(p, +art.dataset.idx || 0);
+}
+
+$('search').addEventListener('input', () => { runFilter(); renderSuggest(); });
+$('search').addEventListener('keydown', e => {
+  const open = !$('suggest').hidden;
+  const items = open ? [...$('suggest').children] : [];
+  if (e.key === 'ArrowDown' && items.length) {
+    e.preventDefault();
+    sugIndex = (sugIndex + 1) % items.length;
+    paintSug();
+  } else if (e.key === 'ArrowUp' && items.length) {
+    e.preventDefault();
+    sugIndex = (sugIndex - 1 + items.length) % items.length;
+    paintSug();
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    if (open && sugIndex >= 0) chooseSuggest(products[items[sugIndex].dataset.id]);
+    else { hideSuggest(); toCatalogue(); }
+  } else if (e.key === 'Escape' && open) {
+    e.preventDefault();
+    hideSuggest();
+  }
+});
+$('searchClear').onclick = () => {
+  $('search').value = '';
+  hideSuggest();
+  runFilter();
+  toggleClear();
+  $('search').focus();
+};
+$('suggest').addEventListener('mousedown', e => e.preventDefault());
+$('suggest').onclick = e => {
+  const item = e.target.closest('[data-id]');
+  if (item) chooseSuggest(products[item.dataset.id]);
+};
+$('sort').onchange = runFilter;
+// Move focus to the first new product, so keyboard users carry on from there when the button goes away.
+const showMore = size => {
+  const first = shown;
+  append(size);
+  productGrid.children[first]?.querySelector('h3 button').focus({preventScroll:true});
+};
+$('more').onclick = () => showMore();
+$('all').onclick = () => showMore(matches.length);
+$('viewGrid').onclick = () => setView('grid');
+$('viewList').onclick = () => setView('list');
+$('deptChips').onclick = e => {
+  const button = e.target.closest('button');
+  if (!button) return;
+  const id = button.dataset.dept || '';
+  apply({dept: id && id === active && !niche ? '' : id});
+};
+$('deptGrid').onclick = e => {
+  const card = e.target.closest('[data-dept]');
+  if (!card) return;
+  const id = card.dataset.dept;
+  apply({dept: id === active && !division && !niche ? '' : id, scroll:true});
+};
+$('industryGrid').onclick = e => {
+  const item = industries.find(entry => entry.id === e.target.closest('[data-industry]')?.dataset.industry);
+  if (item) apply({industry: niche?.id === item.id ? null : item, scroll:true});
+};
+$('allIndustries').onclick = () => apply({scroll:true});
+$('filters').onclick = e => {
+  const pill = e.target.closest('button');
+  if (!pill || pill.hidden) return;
+  const slug = pill.dataset.slug || '';
+  apply({dept:active, industry:niche, slug: slug && slug === division ? '' : slug});
+};
+$('divFind').addEventListener('input', applyDivFind);
+$('divFind').addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  e.preventDefault();
+  const first = [...$('filters').querySelectorAll('button')].find(button => button.dataset.slug && !button.hidden);
+  if (first && $('divFind').value.trim()) first.click();
+});
+$('activeFilters').onclick = e => {
+  const button = e.target.closest('[data-clear]');
+  if (!button) return;
+  const kind = button.dataset.clear;
+  if (kind === 'all') {
+    $('divFind').value = '';
+    apply({clearSearch:true});
+  } else apply({
+    dept: kind === 'dept' || kind === 'industry' ? '' : active,
+    industry: kind === 'industry' ? null : niche,
+    slug: kind === 'q' ? division : '',
+    clearSearch: kind === 'q'
+  });
+  // The chip that had focus is gone, so carry on from the next one.
+  ($('activeFilters').querySelector('button') || $('catTitle')).focus({preventScroll:true});
+};
+$('browseBtn').onclick = () => setBrowse($('browseMenu').hidden);
+$('browseGrid').onclick = e => {
+  const button = e.target.closest('[data-slug]');
+  if (!button) return;
+  setBrowse(false);
+  apply({dept: button.dataset.dept || '', slug: button.dataset.slug, scroll:true, clearSearch:true});
+};
+$('browseMenu').addEventListener('click', e => { if (e.target.closest('a')) setBrowse(false); });
+document.addEventListener('click', e => {
+  if (!$('browseMenu').hidden && !e.target.closest('#browseMenu') && !e.target.closest('#browseBtn')) setBrowse(false);
+  if (!e.target.closest('.search')) hideSuggest();
+});
+document.addEventListener('keydown', e => {
+  const typing = e.target.closest?.('input,select,textarea');
+  if (e.key === '/' && !typing && !$('panel').open && !$('lightbox').open && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    e.preventDefault();
+    $('search').focus();
+    $('search').select();
+    return;
+  }
+  if (e.key === 'Escape') {
+    if (!$('suggest').hidden) { hideSuggest(); return; }
+    if (!$('browseMenu').hidden) { setBrowse(false); $('browseBtn').focus(); return; }
+  }
+  if (!detail || !$('panel').open || $('lightbox').open || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || typing) return;
+  e.preventDefault();
+  setDetailSlide(detail.i + (e.key === 'ArrowRight' ? 1 : -1));
+});
+document.addEventListener('input', e => { if (e.target.matches?.('[data-qty]')) updateCardTotal(e.target); });
+$('heroBrowse').addEventListener('click', () => {
+  if (!ready) return;
+  $('divFind').value = '';
+  apply({clearSearch:true});
+});
+$('close').onclick = () => $('panel').close();
+$('panel').onclose = () => { if (!$('panel').open) detail = calc = null; };
+// Close on a click outside, but not when a text selection only ends there.
+let pressed = null;
+$('panel').onpointerdown = e => { pressed = e.target; };
+$('panel').onclick = e => {
+  if (e.target !== $('panel') || pressed !== $('panel')) return;
+  const rect = e.target.getBoundingClientRect();
+  if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) $('panel').close();
+};
+productGrid.onclick = cardClick;
+$('featuredGrid').onclick = cardClick;
+$('cart').onclick = () => { if (ready) drawer(); };
+$('content').oninput = e => {
+  if (calc && e.target.closest('#calc')) return readCalc(e.target);
+  if (e.target.id === 'pad') {
+    padText = e.target.value;
+    clearTimeout(padTimer);
+    padTimer = setTimeout(() => {
+      if (mode() !== 'pad') return;
+      const {matched, missed} = paintPad();
+      if (padText.trim()) { $('padDone').hidden = true; say(`${plural(matched.length, 'product')} matched${missed.length ? `, ${plural(missed.length, 'line')} not found` : ''}.`); }
+    }, 180);
+    return;
+  }
+  if (e.target.name === 'tax') return void checkAbn(e.target);
+  // Repaint while typing, not on blur, so the click that follows still lands on its button.
+  if (e.target.id !== 'cmpQty') return;
+  cmp.qty = quantity(e.target.value);
+  $('content').querySelector('.cmp-scroll').innerHTML = compareTable(compare.map(id => products[id]));
+};
+$('content').onsubmit = e => {
+  e.preventDefault();
+  if (e.target.id === 'accountForm') submitAccount();
+  else if (calc) submitCalc();
+};
+$('content').onchange = e => {
+  const el = e.target;
+  if (el.id === 'units' && calc) { el.value = calc.n; return; }
+  if (el.id === 'perPallet' && calc) { el.value = calc.per || ''; return; }
+  if (el.id === 'perLoad' && calc) { el.value = calc.load[calc.tier]; return; }
+  if (el.id === 'cmpAdd') { if (el.value) toggleCompare(products[el.value], true); return renderCompare('cmpAdd'); }
+  if (el.id === 'cmpOnly') { cmp.only = el.checked; return renderCompare('cmpOnly'); }
+  if (el.id === 'cmpQty') { el.value = cmp.qty; return; }
+  if (el.name === 'tax') { el.value = checkAbn(el); return; }
+  updateLine(el);
+};
+$('content').onclick = e => {
+  const button = e.target.closest('button');
+  if (!button) return;
+  if (button.dataset.action === 'division' && detail?.p) {
+    const p = detail.p;
+    $('panel').close();
+    return apply({dept: p.department, slug: p.division_slug, scroll:true, clearSearch:true});
+  }
+  if (button.dataset.vslide) return setDetailSlide(detail.i + Number(button.dataset.vslide));
+  if (button.dataset.vthumb !== undefined) return setDetailSlide(+button.dataset.vthumb);
+  if (button.dataset.preset && $('units')) { $('units').value = button.dataset.preset; return readCalc($('units')); }
+  if (button.dataset.cmpOpen) return openDetail(products[button.dataset.cmpOpen]);
+  if (button.dataset.cmpAdd) return add(products[button.dataset.cmpAdd], cmp.qty);
+  if (button.dataset.uncompare) { toggleCompare(products[button.dataset.uncompare], false); return renderCompare(); }
+  if (button.dataset.fix) return fixPad(button);
+  switch (button.id) {
+    case 'vopen': return openLightbox(detail.p, detail.i);
+    case 'oneQuote': return quote([{p: calc.p, q: quantity((tierUnits(calc.tier) || 1) * calc.n)}]);
+    case 'restore':
+      for (const {p, q} of cleared.rows) cart.set(p, q);
+      for (const [p, pack] of cleared.packs) packs.set(p, pack);
+      cleared = null;
+      sync();
+      return drawer();
+    case 'browse': $('panel').close(); return toCatalogue();
+    case 'emptyPad': return openQuickOrder();
+    case 'padGo': return runPad();
+    case 'padCart': return drawer();
+    case 'padClear': $('pad').value = padText = ''; $('padDone').hidden = $('padCart').hidden = true; paintPad(); return $('pad').focus();
+    case 'acctEdit': return openAccount(true);
+    case 'acctCancel': return openAccount();
+    case 'acctEmail': return emailAccount();
+    case 'acctForget': forgetAccount(); openAccount(true); return toast('Saved details removed from this device.');
+    case 'include': return;
+  }
+  updateLine(button);
+};
+$('foot').onclick = async e => {
+  const button = e.target.closest('button');
+  if (!button) return;
+  if (button.id === 'formal') {
+    // First press takes a new buyer to the form. Once the details are in, the same button sends the request.
+    const missing = firstMissing(), box = missing?.getBoundingClientRect();
+    if (missing && (box.top < 60 || box.bottom > $('foot').getBoundingClientRect().top)) { e.preventDefault(); toForm(); }
+    return;
+  }
+  if (button.id === 'cartSheet') return printSheet(lines());
+  if (button.id === 'cartCsv') return downloadCsv(lines());
+  if (button.id === 'cartCopy') return copyAndTell();
+  if (button.id === 'clear') { cleared = {rows: lines(), packs: new Map(packs)}; cart.clear(); sync(); drawer(); }
+};
+$('bulk').onclick = $('catQuote').onclick = bulkQuote;
+$('nicheRfq').onclick = () => quote([], niche);
+for (const id of ['padOpen', 'padOpen2', 'padOpen3']) $(id).onclick = openQuickOrder;
+$('accountOpen').onclick = () => openAccount();
+document.body.addEventListener('click', e => {
+  const kind = e.target.closest('[data-open]')?.dataset.open;
+  if (kind === 'pad') openQuickOrder();
+  else if (kind === 'account') openAccount();
+  else if (kind === 'quote') bulkQuote();
+});
+
+// Hero drawing: plain clicks filter the catalogue here, anything else follows the storefront link.
+document.querySelector('.site').addEventListener('click', e => {
+  const space = e.target.closest('a[data-slug]');
+  if (!space || !ready || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  const slug = space.dataset.slug;
+  $('divFind').value = '';
+  apply({dept: departmentOf(slug), slug, scroll:true, clearSearch:true});
+});
+
+document.addEventListener('change', e => {
+  if (e.target.matches?.('[data-compare]')) toggleCompare(products[e.target.dataset.compare], e.target.checked);
+});
+$('trayGo').onclick = openCompare;
+$('trayClear').onclick = () => { compare = []; paintCompare(); say('Comparison cleared.'); };
+$('trayItems').onclick = e => {
+  const button = e.target.closest('[data-uncompare]');
+  if (!button) return;
+  toggleCompare(products[button.dataset.uncompare], false);
+  if (compare.length) $('trayGo').focus();
+};
+
+$('lbClose').onclick = () => $('lightbox').close();
+$('lightbox').onclose = () => {
+  if (lb && detail?.p === lb.p) setDetailSlide(lb.i);
+  lb = null;
+  $('lbTrack').replaceChildren();
+};
+$('lbPrev').onclick = () => showSlide(lb.i - 1);
+$('lbNext').onclick = () => showSlide(lb.i + 1);
+$('lbZoom').onclick = () => setZoom(!lb.zoom);
+$('lbThumbs').onclick = e => {
+  const thumb = e.target.closest('[data-lb]');
+  if (thumb) showSlide(+thumb.dataset.lb);
+};
+$('lightbox').addEventListener('keydown', e => {
+  const step = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[e.key];
+  if (!step || !lb) return;
+  e.preventDefault();
+  if (lb.zoom) panTo(lb.x + step[0] * 12, lb.y + step[1] * 12);
+  else if (step[0]) showSlide(lb.i + step[0]);
+});
+$('lbTrack').addEventListener('scroll', () => {
+  if (!lb) return;
+  const i = Math.round($('lbTrack').scrollLeft / $('lbTrack').clientWidth);
+  if (lb.goal !== null) { if (i === lb.goal) lb.goal = null; return; }
+  if (i !== lb.i && lb.p.gallery[i]) { lb.i = i; paintLightbox(); }
+}, {passive:true});
+$('lbTrack').addEventListener('click', e => {
+  if (e.target.tagName === 'IMG') setZoom(!lb.zoom, ...lbPoint(e));
+  else $('lightbox').close();
+});
+$('lbTrack').addEventListener('pointerdown', e => { if (lb) { lb.goal = null; lb.last = [e.clientX, e.clientY]; } });
+$('lbTrack').addEventListener('pointermove', e => {
+  if (!lb?.zoom) return;
+  if (e.pointerType === 'mouse') return panTo(...lbPoint(e));
+  const [x, y] = lb.last || [e.clientX, e.clientY];
+  panTo(lb.x - (e.clientX - x) / $('lbTrack').clientWidth * 110, lb.y - (e.clientY - y) / $('lbTrack').clientHeight * 110);
+  lb.last = [e.clientX, e.clientY];
+});
+addEventListener('resize', () => { if (lb) showSlide(lb.i, true); });
+
+$('formSheet').onclick = () => printSheet(order);
+// Ctrl+P from the cart or quote form prints the quote sheet instead of the page behind it.
+addEventListener('beforeprint', () => {
+  if (document.body.classList.contains('printing')) return;
+  const rows = mode() === 'drawer' ? lines() : mode() === 'quote' ? order : [];
+  if (rows.length) stageSheet(rows);
+});
+addEventListener('afterprint', clearSheet);
+$('request').oninput = e => {
+  if (e.target.name === 'tax') checkAbn(e.target);
+  refresh();
+};
+$('request').onchange = e => { if (e.target.name === 'tax') e.target.value = checkAbn(e.target); };
+$('request').onsubmit = async e => {
+  e.preventDefault();
+  saveAccountChoice();
+  const link = mailLink(subjectLine(), summary());
+  if (link.length <= MAIL_LIMIT) { location.href = link; return; }
+  // Too long for an email link: copy the summary first, because the email asks the buyer to paste it.
+  if (!await copySummary()) return;
+  $('notice').textContent = 'Summary copied. Paste it into the email that opens, then send.';
+  location.href = mailLink(subjectLine(), `${BRAND} trade request${order.length ? ` ${quoteRef(order)}` : ''}. Paste the copied summary into this email before sending.`);
+};
+// Copies text. If the browser refuses, shows it selected in the given box so it can be copied by hand.
+async function copyText(value, box) {
+  try { await navigator.clipboard.writeText(value); return true; }
+  catch {
+    box.hidden = false;
+    box.value = value;
+    box.select();
+    if (!document.execCommand?.('copy')) return false;
+    box.hidden = true;
+    return true;
+  }
+}
+async function copySummary() {
+  const done = await copyText(summary(), $('manual'));
+  if (!done) $('notice').textContent = `Copy the selected summary below and email it to ${SALES}.`;
+  return done;
+}
+async function copyAndTell() {
+  if (!await copySummary()) return;
+  for (const id of ['copy', 'cartCopy']) if ($(id)) $(id).textContent = 'Copied';
+  say('Quote summary copied.');
+  clearTimeout(timer);
+  timer = setTimeout(refresh, 2500);
+}
+$('copy').onclick = copyAndTell;
+$('csv').onclick = () => downloadCsv();
+document.querySelector('.rail-btns').addEventListener('click', e => {
+  const button = e.target.closest('[data-rail]');
+  if (button) $('featuredGrid').scrollBy({left: $('featuredGrid').clientWidth * 0.85 * Number(button.dataset.rail), behavior:motion()});
+});
+// Keep two open tabs in agreement instead of letting the older one overwrite the newer cart.
+addEventListener('storage', e => {
+  if (!ready) return;
+  const every = e.key === null;
+  if (every || e.key === CART_KEY) { readCart(); sync({save:false}); if (mode() === 'drawer') drawer(); }
+  if (every || e.key === COMPARE_KEY) { readCompare(); paintCompare({save:false}); if (mode() === 'compare') renderCompare(); }
+  if (every || e.key === ACCOUNT_KEY) { fillForms(); renderAccountStatus(); }
+});
+addEventListener('resize', measureHeader);
+document.fonts?.ready?.then(measureHeader);
+if (store.get(VIEW_KEY) === 'list') setView('list');
+measureHeader();
+fillForms();
+renderAccountStatus();
+
+/* ---------- Trade enquiries ---------- */
+{
+  const form = $('enqForm'), status = $('enqNotice');
+  let wait;
+  const check = () => {
+    const data = Object.fromEntries(['name', 'company', 'email', 'phone', 'message'].map(name => [name, form.elements[name].value.trim()]));
+    for (const field of form.elements) field.removeAttribute('aria-invalid');
+    const fail = (name, message) => {
+      const field = form.elements[name];
+      field.setAttribute('aria-invalid', 'true');
+      field.setAttribute('aria-describedby', 'enqNotice');
+      field.focus();
+      status.textContent = message;
+      return null;
+    };
+    const missing = [['name', 'your name'], ['company', 'your company'], ['email', 'your email address'], ['message', 'a message']].find(([name]) => !data[name]);
+    if (missing) return fail(missing[0], `Enter ${missing[1]}.`);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return fail('email', 'Enter an email address like name@company.com.');
+    return data;
+  };
+  const subject = data => `${BRAND} | Trade enquiry — ${data.company}`;
+  const body = data => [`Name: ${data.name}`, `Company: ${data.company}`, `Email: ${data.email}`, ...(data.phone ? [`Phone: ${data.phone}`] : []), '', 'Message / Product Interest:', data.message, '', LEGAL].join('\r\n');
+  const copyEnquiry = data => copyText([`To: ${SALES}`, `Subject: ${subject(data)}`, '', body(data)].join('\r\n'), $('enqManual'));
+  form.addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); $('enqManual').hidden = true; });
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const data = check();
+    if (!data) return;
+    const link = mailLink(subject(data), body(data));
+    if (link.length <= MAIL_LIMIT) {
+      status.textContent = 'Opening your email app so you can review the enquiry before it sends.';
+      location.href = link;
+      return;
+    }
+    if (!await copyEnquiry(data)) { status.textContent = `Copy the selected text and email it to ${SALES}.`; return; }
+    status.textContent = 'This enquiry is long, so it has been copied. Paste it into the email that opens, then send.';
+    location.href = mailLink(subject(data), 'Paste the copied enquiry into this email before sending.');
+  };
+  $('enqCopy').onclick = async () => {
+    const data = check();
+    if (!data) return;
+    if (!await copyEnquiry(data)) { status.textContent = `Copy the selected text and email it to ${SALES}.`; return; }
+    $('enqCopy').textContent = 'Copied';
+    status.textContent = `Enquiry copied. Paste it into an email to ${SALES}.`;
+    clearTimeout(wait);
+    wait = setTimeout(() => { $('enqCopy').textContent = 'Copy Enquiry'; }, 2500);
+  };
+}
+
+/* ---------- Start-up ---------- */
+let moved = false;
+for (const type of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(type, () => { moved = true; }, {once:true, passive:true});
+async function load() {
+  const get = async file => {
+    const response = await fetch('/data/' + file + '.json');
+    if (!response.ok) throw Error(file);
+    return response.json();
+  };
+  // Division names also sit on every product, so a missing category list is not fatal.
+  const [data, categories] = await Promise.all([get('products'), get('categories').catch(() => [])]);
+  const names = new Map(categories.map(c => [c.slug, c.name]));
+  const counts = new Map();
+  for (const p of data) {
+    const slug = p.division_slug;
+    if (!names.has(slug)) names.set(slug, p.category || slug || 'Other');
+    counts.set(slug, (counts.get(slug) || 0) + 1);
+  }
+  divisions = Array.from(names, ([slug, name]) => ({slug, name, department: departmentOf(slug), count: counts.get(slug) || 0}));
+  products = data.map((p, id) => {
+    const item = {...p, id, name: plainName(p.name), category: p.category || names.get(p.division_slug), blurb: p.blurb || '', specs: p.specs || [],
+      department: departmentOf(p.division_slug), cents: Math.round(Number(p.price_num || 0) * 100) || 0, key: keyOf(p.sku)};
+    item.specs = mendSpecs(item);
+    item.search = [p.sku, item.key, item.name, item.category, names.get(p.division_slug), p.division_slug, p.division_full_name, item.blurb, ...item.specs].join(' ').toLowerCase();
+    item.gallery = galleryOf(p);
+    item.tier = item.featured ? 0 : /best seller/i.test(item.badge || '') ? 1 : item.gallery.length > 1 ? 2 : 3;
+    item.featured_rank = item.featured ? Number(item.featured_rank) || 99 : 99;
+    return item;
+  });
+  skuIndex.clear();
+  for (const p of products) if (!skuIndex.has(p.key)) skuIndex.set(p.key, p);
+  const figures = {products: data.length, divisions: divisions.length, departments: deptList().length, industries: industries.length};
+  for (const [id, value] of [['productCount', figures.products], ['divisionCount', figures.divisions], ['deptCount', figures.departments], ['industryCount', figures.industries], ['storeCount', figures.divisions]]) $(id).textContent = value;
+  for (const el of document.querySelectorAll('[data-figure]')) el.textContent = figures[el.dataset.figure];
+  $('year').textContent = new Date().getFullYear();
+  const flagship = products.filter(p => p.featured).sort((a, b) => a.featured_rank - b.featured_rank);
+  $('featuredGrid').innerHTML = flagship.map(card).join('');
+  $('best-sellers').hidden = !flagship.length;
+  renderHub();
+  renderIndustries();
+  renderBrowse();
+  renderDeptChips();
+  readCart();
+  readCompare();
+  sync({save:false});
+  paintCompare({save:false});
+  // The drawing and the storefront cards carry printed counts, so keep them in step with the catalogue.
+  for (const {slug, count} of divisions) {
+    const bay = document.querySelector(`.site a[data-slug="${CSS.escape(slug)}"]`), shop = document.querySelector(`.storefront-card[data-slug="${CSS.escape(slug)}"] .storefront-count`);
+    if (shop) shop.textContent = count;
+    if (!bay) continue;
+    bay.querySelector('tspan').textContent = count;
+    bay.setAttribute('aria-label', bay.getAttribute('aria-label').replace(/\d+(?= products)/, count));
+  }
+  for (const id of ['cart', 'bulk', 'padOpen', 'padOpen2', 'padOpen3', 'accountOpen', 'catQuote']) $(id).disabled = false;
+
+  // Links from before the redesign used other names for some settings, so both spellings work.
+  const params = new URLSearchParams(location.search), asked = (...names) => names.map(n => params.get(n)).find(Boolean) || '';
+  const askedQ = asked('q'), askedDiv = asked('division'), askedDept = asked('dept', 'department'), askedSku = asked('sku');
+  const askedSort = {low: 'price-asc', high: 'price-desc'}[asked('sort')] || asked('sort');
+  if (askedQ && !$('search').value.trim()) $('search').value = askedQ;
+  if ([...$('sort').options].some(o => o.value === askedSort)) $('sort').value = askedSort;
+  const slug = divisions.some(d => d.slug === askedDiv) ? askedDiv : '';
+  const industry = !slug && industries.find(item => item.id === asked('industry')) || null;
+  const dept = slug ? departmentOf(slug) : !industry && deptList().some(d => d.id === askedDept) ? askedDept : '';
+  apply({dept, industry, slug, scroll: Boolean((askedQ || slug || dept || industry) && !askedSku && !location.hash && !moved)});
+  ready = true;
+  if (askedSku && findSku(askedSku)) openDetail(findSku(askedSku));
+  else if (location.hash === '#quick-order') openQuickOrder();
+  else if (location.hash === '#how-it-works') $('how-to-order').scrollIntoView();
+  // The sections above just filled in, so a link straight to one of the lower sections needs a second look.
+  else if (location.hash.length > 1 && !moved) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+load().catch(() => {
+  loadFailed = true;
+  document.body.classList.add('load-failed');
+  $('results').textContent = 'The catalogue did not load.';
+  for (const id of ['best-sellers', 'departments', 'industries']) $(id).hidden = true;
+  for (const id of ['bulk', 'accountOpen']) $(id).disabled = false;
+  const help = `<a href="">refresh the page</a>, <a href="/products/">browse the full product list</a>, or email <a href="mailto:${SALES}">${SALES}</a>.`;
+  productGrid.innerHTML = `<p class="empty">You can still order: ${help}</p>`;
+  $('browseGrid').innerHTML = `<p class="bm-loading">Divisions did not load. ${help}</p>`;
+});
