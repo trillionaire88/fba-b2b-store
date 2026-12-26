@@ -15080,23 +15080,7 @@
     "images": [
       {
         "src": "img/products/silicone-molds-au/MC-SIL-20KG.jpg",
-        "label": "Studio view"
-      },
-      {
-        "src": "img/products/silicone-molds-au/MC-SIL-20KG-extra.jpg",
-        "label": "New photo"
-      },
-      {
-        "src": "img/products/silicone-molds-au/MC-SIL-20KG-back.jpg",
-        "label": "Rear view"
-      },
-      {
-        "src": "img/products/silicone-molds-au/MC-SIL-20KG-side.jpg",
-        "label": "Other side"
-      },
-      {
-        "src": "img/products/silicone-molds-au/MC-SIL-20KG-use.jpg",
-        "label": "In use"
+        "label": "Front studio view"
       }
     ]
   },
