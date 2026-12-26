@@ -240,6 +240,7 @@ function toCatalogue(){
 function paintScope(){
   for(const b of document.querySelectorAll('[data-do=department]')) b.setAttribute('aria-pressed',b.dataset.id===department);
   for(const b of document.querySelectorAll('[data-do=industry]')) b.setAttribute('aria-pressed',b.dataset.id===industry?.id);
+  paintRibbon();
   const info=scopeInfo();
   $('scope').hidden=!info;
   if(info){
@@ -1023,8 +1024,9 @@ function buildMenus(){
   $('mega-cols').innerHTML=departments.map(dep=>{
     const list=divisions.filter(d=>d.department===dep.id);
     return `<section class="mega-col"><div class="mega-head"><button type="button" class="mega-dep" data-do="department" data-id="${dep.id}" aria-pressed="false">${esc(dep.name)}<small>${plural(count(dep.id),'product')}</small></button><button type="button" class="mega-more" data-do="unfold" aria-expanded="false" aria-label="Show ${esc(dep.name)} divisions">${icon('down')}</button></div>
-      <ul>${list.map(d=>`<li><a href="/divisions/${esc(d.slug)}/" data-division="${esc(d.slug)}">${esc(d.name)}<small>${d.count}</small></a></li>`).join('')}</ul></section>`;
+      <ul>${list.map(d=>`<li data-row="${esc(d.slug)}"><a class="mega-div" href="/divisions/${esc(d.slug)}/" data-division="${esc(d.slug)}"><span>${esc(d.name)}</span><small>${d.count}<span class="sr"> products</span></small></a><a class="mega-out" href="${esc(storefront(d.slug))}" target="_blank" rel="noopener" title="Open the ${esc(d.name)} storefront" aria-label="Open the ${esc(d.name)} storefront in a new tab">${icon('out')}</a></li>`).join('')}</ul></section>`;
   }).join('');
+  buildRibbon();
   $('departments-grid').innerHTML=departments.map(dep=>{
     const p=items.get(dep.photo)||products.find(x=>x.department===dep.id);
     return `<button type="button" class="department" data-do="department" data-id="${dep.id}" aria-pressed="false">${p?thumb(p):''}<span><b>${esc(dep.name)}</b><small>${plural(divisions.filter(d=>d.department===dep.id).length,'division')}, ${plural(count(dep.id),'product')}</small></span></button>`;
@@ -1035,11 +1037,52 @@ function buildMenus(){
 // The line at the foot of the menu describes whichever division is under the pointer or has focus.
 function readout(slug){
   const d=divisions.find(x=>x.slug===slug);
-  $('mega-readout').innerHTML=d?`${d.photo?thumb(d.photo):''}<p><b>${esc(d.name)}</b>${plural(d.count,'product')}, est. ${money(d.min)} to ${money(d.max)}</p>`
-    :`<p><b>${plural(products.length,'product')} in ${plural(divisions.length,'division')}</b>Point to a division to see its price range.</p>`;
+  $('mega-readout').innerHTML=d?`${d.photo?thumb(d.photo):''}<p><b>${esc(d.name)}</b>${plural(d.count,'product')}, est. ${money(d.min)} to ${money(d.max)}</p><a class="mega-visit" href="${esc(storefront(d.slug))}" target="_blank" rel="noopener" tabindex="-1">${esc(storefront(d.slug).replace('https://',''))}${icon('out')}</a>`
+    :`<p><b>${plural(products.length,'product')} in ${plural(divisions.length,'division')}</b>Point to a division to see its price range and storefront.</p>`;
+}
+// The ribbon under the header lists every division in the catalogue data, in department order.
+// "Commercial" and "Industrial" are read out but not shown, so more divisions fit on the line.
+function buildRibbon(){
+  const order=[...departments.map(d=>d.id),'other'];
+  $('ribbon-track').innerHTML=order.flatMap(id=>divisions.filter(d=>d.department===id).map((d,i)=>{
+    const [,lead='',rest]=d.name.match(/^((?:Commercial|Industrial) )?(.*)$/);
+    return `<li${i?'':' class="first"'}><a class="chip" href="/divisions/${esc(d.slug)}/" data-division="${esc(d.slug)}" title="${esc(d.name)}: ${plural(d.count,'product')}">${lead?`<span class="sr">${lead}</span>`:''}${esc(rest)}<small>${d.count}<span class="sr"> products</span></small></a></li>`;
+  })).join('');
+  ribbonEdges();
+}
+function ribbonEdges(){
+  const t=$('ribbon-track'), [back,on]=$('ribbon').querySelectorAll('.ribbon-arrow');
+  back.disabled=t.scrollLeft<2;
+  on.disabled=t.scrollLeft>t.scrollWidth-t.clientWidth-2;
+  t.classList.toggle('more-left',!back.disabled);
+  t.classList.toggle('more-right',!on.disabled);
+}
+// Lights the chip for the chosen division and brings it into view. Home is lit when no division is chosen.
+function paintRibbon(){
+  const t=$('ribbon-track');
+  for(const home of document.querySelectorAll('[data-home]')){
+    if(division) home.removeAttribute('aria-current');
+    else home.setAttribute('aria-current','page');
+  }
+  for(const a of t.querySelectorAll('.chip')){
+    if(a.dataset.division!==division){a.removeAttribute('aria-current'); continue}
+    a.setAttribute('aria-current','true');
+    const box=t.getBoundingClientRect(), r=a.getBoundingClientRect();
+    if(r.left<box.left+30||r.right>box.right-30) t.scrollTo({left:t.scrollLeft+r.left-box.left-(box.width-r.width)/2,behavior:glide()});
+  }
+}
+function goHome(){
+  menu(false);
+  if(ready&&($('search').value||department||industry||division)) setScope({text:''},{scroll:false});
+  try{history.replaceState(null,'','/')}catch{}
+  scrollTo({top:0,behavior:longList()?'instant':glide()});
 }
 function menu(open){
   if(open===!$('mega').hidden) return;
+  if(open){
+    $('menu-button').focus({preventScroll:true});
+    $('mega').scrollTop=0;
+  }
   $('mega').hidden=!open;
   $('menu-button').setAttribute('aria-expanded',open);
   document.documentElement.classList.toggle('menu-open',open);
@@ -1079,6 +1122,7 @@ const actions = {
   'pad-remove':b=>{const tr=b.closest('tr'), next=tr.nextElementSibling||tr.previousElementSibling; tr.remove(); if(!next) padRow(); (next||$('pad-rows').firstElementChild).querySelector('.pad-sku').focus(); padTotal()},
   'pad-fix':b=>{const tr=b.closest('tr'); tr.querySelector('.pad-sku').value=b.dataset.sku; checkRow(tr); tr.querySelector('.pad-qty').focus()},
   rail:b=>{const r=$('featured-grid'); r.scrollBy({left:Number(b.dataset.dir)*Math.max(280,r.clientWidth*.75),behavior:glide()})},
+  ribbon:b=>{const t=$('ribbon-track'); t.scrollBy({left:Number(b.dataset.dir)*t.clientWidth*.75,behavior:glide()})},
   everything:b=>{const listed=$('filters').contains(b); setScope({},{scroll:listed&&media('(max-width:980px)')}); if(!listed) toResults()},
   department:b=>{const same=department===b.dataset.id&&!industry&&!division; menu(false); setScope({dep:same?'':b.dataset.id})},
   industry:b=>setScope({ind:industry?.id===b.dataset.id?null:industries.find(x=>x.id===b.dataset.id)}),
@@ -1097,6 +1141,7 @@ const actions = {
 document.addEventListener('click',e=>{
   const link=e.target.closest('a');
   if(link&&!(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)){
+    if('home' in link.dataset){e.preventDefault(); goHome(); return}
     if(link.dataset.division){e.preventDefault(); menu(false); setScope({div:link.dataset.division}); return}
     if(link.closest('#mega')) menu(false);
     // The browser follows section links by itself. Past a long list it needs help to land in the right place.
@@ -1158,8 +1203,32 @@ $('lightbox').addEventListener('touchend',e=>{
 function filterPanel(open){$('filter-panel').classList.toggle('open',open); $('filter-toggle').setAttribute('aria-expanded',open)}
 $('filter-toggle').onclick=()=>filterPanel(!$('filter-panel').classList.contains('open'));
 $('menu-button').onclick=()=>menu($('mega').hidden);
-$('mega').addEventListener('pointerover',e=>{const a=e.target.closest('[data-division]'); if(a) readout(a.dataset.division)});
-$('mega').addEventListener('focusin',e=>readout(e.target.closest('[data-division]')?.dataset.division));
+// A short pause before the readout changes lets the pointer cross other divisions on its way down to the storefront link.
+const readoutSoon=later(slug=>{if(slug) readout(slug)},110);
+$('mega').addEventListener('pointerover',e=>readoutSoon(e.target.closest('[data-row]')?.dataset.row));
+$('mega').addEventListener('focusin',e=>{if(!e.target.closest('#mega-readout')) readout(e.target.closest('[data-row]')?.dataset.row)});
+// The glow in the header, menu and ribbon follows the mouse. The styles draw it from these two values.
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+for(const id of ['site-header','ribbon']) $(id).addEventListener('pointermove',e=>{
+  if(reducedMotion.matches) return;
+  const el=e.pointerType==='mouse'&&e.target.closest('.mainnav a,.head-button,#menu-button,.mega-dep,.mega li,.chip');
+  if(!el) return;
+  const r=el.getBoundingClientRect();
+  el.style.setProperty('--mx',e.clientX-r.left+'px');
+  el.style.setProperty('--my',e.clientY-r.top+'px');
+},{passive:true});
+$('ribbon-track').addEventListener('scroll',ribbonEdges,{passive:true});
+new ResizeObserver(ribbonEdges).observe($('ribbon-track'));
+// A mouse wheel over the ribbon moves it sideways. At either end, or while the page is already moving, the page scrolls as normal.
+let pageMoved=0;
+addEventListener('scroll',()=>{pageMoved=Date.now()},{passive:true});
+$('ribbon-track').addEventListener('wheel',e=>{
+  const t=e.currentTarget, by=e.deltaY*(e.deltaMode?32:1);
+  if(e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY)||Date.now()-pageMoved<250) return;
+  if(by<0?t.scrollLeft<2:t.scrollLeft>t.scrollWidth-t.clientWidth-2) return;
+  e.preventDefault();
+  t.scrollLeft+=by;
+},{passive:false});
 $('site-header').addEventListener('focusout',e=>{if(e.relatedTarget&&!e.relatedTarget.closest('#mega,#menu-button')) menu(false)});
 $('account-button').onclick=openAccount;
 $('basket').onclick=openCart;
@@ -1285,6 +1354,8 @@ function start(){
     const again='<div class="actions"><button type="button" class="solid" data-do="retry">Try again</button></div>';
     $('products').innerHTML=`<div class="empty">${text}${again}</div>`;
     $('mega-cols').innerHTML=`<div>${text}</div>`;
+    $('ribbon-track').innerHTML='<li><a class="chip" href="/products/">Open the full product list</a></li>';
+    ribbonEdges();
     $('hero-sheet').innerHTML=`<div class="mini-fail">${text}${again}</div>`;
     for(const id of CATALOGUE_SECTIONS) $(id).hidden=true;
   });
